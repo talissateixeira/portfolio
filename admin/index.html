@@ -1928,6 +1928,63 @@
   #aba-prospeccao .prosp-email-avatar { background: var(--preto); color: var(--creme, #fff); }
   #aba-prospeccao .prosp-email-corpo { padding: 22px 26px; }
   #aba-prospeccao .prosp-email-de strong { font-weight: 500; }
+
+  /* === Precificação (fase 2) === */
+  .crm-stat-pessego { background: rgba(232, 140, 90, 0.13); } .crm-stat-pessego .crm-stat-rot::before { background: #D9772F; }
+  #aba-precificacao .prosp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  #aba-precificacao .crm-stat-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .orc-switch { margin-bottom: 18px; }
+  .orc-switch .seg-btn.ativo { background: var(--preto); color: var(--creme, #fff); box-shadow: none; }
+  #orc-view-montar[hidden], #orc-view-tabela[hidden], #orc-view-pacotes[hidden], #orc-msg-whats[hidden], #orc-msg-insta[hidden], #orc-msg-email[hidden], #orc-msg-enviei[hidden] { display: none !important; }
+  .orc-grade { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  @media (max-width: 960px) { .orc-grade { grid-template-columns: 1fr; } }
+  .orc-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .orc-tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .orc-duas, .orc-tres { grid-template-columns: 1fr; } }
+  .orc-item-linha, .orc-tab-linha { display: grid; grid-template-columns: minmax(0, 1fr) 70px 120px 28px; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .orc-tab-linha { grid-template-columns: minmax(0, 1fr) 110px 110px 28px; }
+  .orc-tab-pct { grid-template-columns: minmax(0, 1fr) 120px 28px; }
+  .orc-tab-cab { display: grid; grid-template-columns: minmax(0, 1fr) 110px 110px 28px; gap: 8px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--texto-suave); margin-bottom: 6px; }
+  .orc-item-linha select, .orc-item-linha input, .orc-tab-linha input, .orc-pacote select, .orc-pacote input { width: 100%; min-width: 0; border: 1px solid var(--borda); border-radius: 10px; background: var(--branco); padding: 9px 10px; font: inherit; font-size: 0.88rem; color: var(--preto); }
+  .orc-preco { display: flex; align-items: center; gap: 4px; border: 1px solid var(--borda); border-radius: 10px; background: var(--branco); padding: 0 8px; }
+  .orc-preco span { font-size: 0.8rem; color: var(--texto-suave); }
+  .orc-preco input { border: 0 !important; padding: 9px 2px !important; background: transparent !important; }
+  .orc-x { border: 0; background: none; color: var(--texto-suave); font-size: 1.2rem; cursor: pointer; border-radius: 8px; height: 30px; }
+  .orc-x:hover { background: rgba(38,34,32,0.06); color: var(--preto); }
+  .orc-mais { border: 1px dashed var(--borda); background: none; border-radius: 100px; padding: 6px 14px; font: inherit; font-size: 0.82rem; color: var(--texto); cursor: pointer; margin: 2px 0 6px; }
+  .orc-mais:hover { border-color: var(--acento, #5C7564); }
+  .orc-vazio { font-size: 0.86rem; color: var(--texto-suave); margin: 2px 0 10px; }
+  .orc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .orc-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 100px; background: rgba(38,34,32,0.05); font-size: 0.84rem; cursor: pointer; }
+  .orc-chip span { font-size: 0.74rem; color: var(--texto-suave); }
+  .orc-chip-lilas { background: rgba(124, 99, 186, 0.12); color: #5B4A93; }
+  .orc-resumo { position: sticky; top: 20px; }
+  .orc-res-linha { display: flex; justify-content: space-between; gap: 12px; font-size: 0.86rem; padding: 7px 0; border-bottom: 1px solid var(--borda); }
+  .orc-res-linha em { font-style: normal; color: var(--texto-suave); font-size: 0.76rem; margin-left: 4px; }
+  .orc-res-linha strong { font-weight: 600; white-space: nowrap; }
+  .orc-res-linha.desc strong { color: var(--sucesso); }
+  .orc-total { display: flex; justify-content: space-between; align-items: center; background: rgba(124, 99, 186, 0.12); border-radius: 16px; padding: 18px 20px; margin: 14px 0; }
+  .orc-total .crm-stat-rot { color: #5B4A93; }
+  .orc-total .crm-stat-rot::before { background: #7C63BA; }
+  .orc-total strong { font-size: 1.7rem; color: var(--preto); }
+  .orc-resumo-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .orc-nota { font-size: 0.8rem; color: var(--texto-suave); line-height: 1.5; margin: 12px 0 0; }
+  .orc-pacotes-topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .orc-pacotes-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .orc-pacote { border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 8px; --cor-pac: #5B4A93; background: rgba(124, 99, 186, 0.12); }
+  .orc-pacote-pessego { background: rgba(232, 140, 90, 0.13); --cor-pac: #B9612A; }
+  .orc-pacote-azul { background: var(--fundo-azul, rgba(70,120,190,0.12)); --cor-pac: #3D6FA8; }
+  .orc-pacote-verde { background: var(--fundo-sucesso); --cor-pac: var(--sucesso); }
+  .orc-pacote-topo, .orc-pacote-item { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 8px; align-items: center; }
+  .orc-pacote-item { grid-template-columns: minmax(0, 1fr) 64px 28px; }
+  .orc-pacote-nome { font-weight: 700 !important; font-size: 1rem !important; border: 0 !important; }
+  .orc-pacote input, .orc-pacote select { border: 0; }
+  .orc-pacote-campos { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+  .orc-pacote-campos label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--cor-pac); margin-bottom: 4px; }
+  .orc-pacote-total { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(38,34,32,0.1); padding-top: 12px; margin-top: 4px; }
+  .orc-pacote-total span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cor-pac); }
+  .orc-pacote-total strong { font-size: 1.35rem; color: var(--preto); }
+  .orc-pacote-usar { border: 0; background: var(--preto); color: var(--creme, #fff); border-radius: 100px; padding: 8px 12px; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
   /* === MOTOR DO CRM (2026-12) === cards de próximo passo, modais e sequências */
   #modal-crm-mensagem [hidden], #modal-crm-resposta [hidden], .crm-motor [hidden], #prosp-sel-vazio[hidden] { display: none !important; }
   #cartoes-resumo-leads { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
@@ -2088,6 +2145,10 @@
       <button class="nav-item" data-aba="prospeccao" title="Prospecção">
         <span class="icone"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
         <span class="rotulo-nav">Prospecção</span>
+      </button>
+      <button class="nav-item" data-aba="precificacao" title="Precificação">
+        <span class="icone"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+        <span class="rotulo-nav">Precificação</span>
       </button>
     </nav>
 
@@ -2494,6 +2555,93 @@
             <tbody id="prosp-historico-corpo"></tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABA PRECIFICAÇÃO ===================== -->
+    <section class="aba" id="aba-precificacao">
+      <div class="prosp-cards" id="orc-cards"></div>
+      <div class="leads-view-switch orc-switch" role="group" aria-label="Precificação">
+        <button type="button" class="seg-btn ativo" data-orc-view="montar">Montar orçamento</button>
+        <button type="button" class="seg-btn" data-orc-view="tabela">Tabela de preços</button>
+        <button type="button" class="seg-btn" data-orc-view="pacotes">Pacotes prontos</button>
+      </div>
+
+      <div class="orc-grade" id="orc-view-montar">
+        <div class="prosp-bloco">
+          <div class="prosp-bloco-cab"><span class="prosp-bloco-num">1</span><h3>Montar orçamento</h3></div>
+          <div class="orc-duas">
+            <div><div class="prosp-rot">Pra qual oportunidade</div><select id="orc-lead" class="campo-busca prosp-campo"></select></div>
+            <div><div class="prosp-rot">Começar de um pacote <span>opcional</span></div><select id="orc-pacote" class="campo-busca prosp-campo"></select></div>
+          </div>
+          <div class="prosp-rot">Itens <span>quantidade e preço de cada (vazio = preço da tabela)</span></div>
+          <div id="orc-itens"></div>
+          <button type="button" class="orc-mais" id="orc-add-item">+ Adicionar item</button>
+          <div class="orc-duas">
+            <div><div class="prosp-rot">Direito de uso</div><select id="orc-direito" class="campo-busca prosp-campo"></select></div>
+            <div><div class="prosp-rot">Exclusividade</div><select id="orc-exclus" class="campo-busca prosp-campo"></select></div>
+            <div><div class="prosp-rot">Prazo de entrega <span>dias úteis</span></div><input type="number" min="1" id="orc-prazo" class="campo-busca prosp-campo"></div>
+            <div><div class="prosp-rot">Desconto <span>%</span></div><input type="number" min="0" max="100" id="orc-desconto" class="campo-busca prosp-campo" placeholder="0"></div>
+            <div><div class="prosp-rot">Pagamento</div><input type="text" id="orc-pagamento" class="campo-busca prosp-campo"></div>
+            <div><div class="prosp-rot">Orçamento vale até</div><input type="date" id="orc-validade" class="campo-busca prosp-campo"></div>
+          </div>
+          <div class="orc-chips">
+            <label class="orc-chip"><input type="checkbox" id="orc-expressa"> Entrega expressa <span id="orc-expressa-rot"></span></label>
+            <label class="orc-chip orc-chip-lilas"><input type="checkbox" id="orc-mostrar-valores" checked> Mostrar o valor de cada item na mensagem</label>
+          </div>
+        </div>
+
+        <div class="prosp-bloco orc-resumo">
+          <div class="prosp-bloco-cab"><span class="prosp-bloco-num">2</span><h3>Resumo</h3></div>
+          <div id="orc-resumo-linhas"></div>
+          <div class="orc-total"><span class="crm-stat-rot">Total</span><strong id="orc-total">R$ 0,00</strong></div>
+          <div class="orc-resumo-acoes">
+            <button type="button" class="botao prosp-btn-disparar" id="orc-ver">Ver mensagem</button>
+            <button type="button" class="botao botao-secundario" id="orc-salvar">Salvar na oportunidade</button>
+            <button type="button" class="link-acao" id="orc-limpar">Começar de novo</button>
+          </div>
+          <p class="orc-nota">Salvar coloca o escopo e o valor na oportunidade. Na mensagem, "Já enviei" marca a proposta como enviada e começa os lembretes da proposta.</p>
+        </div>
+      </div>
+
+      <div id="orc-view-tabela" hidden>
+        <div class="orc-grade">
+          <div class="prosp-bloco">
+            <div class="prosp-bloco-cab"><h3>Itens e preços</h3></div>
+            <p class="orc-nota" style="margin-top:0;">"A partir de 2" é o preço de cada unidade quando a marca leva 2 ou mais (o combo). Deixe vazio se não tiver.</p>
+            <div id="orc-tab-itens"></div>
+            <button type="button" class="orc-mais" data-tab-add="itens">+ Item</button>
+          </div>
+          <div class="prosp-bloco">
+            <div class="prosp-bloco-cab"><h3>Direito de uso</h3></div>
+            <p class="orc-nota" style="margin-top:0;">Quanto soma em cima do valor dos conteúdos.</p>
+            <div id="orc-tab-direitos"></div>
+            <button type="button" class="orc-mais" data-tab-add="direitos">+ Opção</button>
+            <div class="prosp-bloco-cab" style="margin-top:18px;"><h3>Exclusividade</h3></div>
+            <div id="orc-tab-exclus"></div>
+            <button type="button" class="orc-mais" data-tab-add="exclusividades">+ Opção</button>
+          </div>
+        </div>
+        <div class="prosp-bloco" style="margin-top:18px;">
+          <div class="prosp-bloco-cab"><h3>Padrões do orçamento</h3></div>
+          <div class="orc-duas orc-tres">
+            <div><div class="prosp-rot">Prazo de entrega <span>dias úteis</span></div><input type="number" min="1" id="orc-tab-prazo" class="campo-busca prosp-campo"></div>
+            <div><div class="prosp-rot">Proposta vale por <span>dias</span></div><input type="number" min="1" id="orc-tab-validade" class="campo-busca prosp-campo"></div>
+            <div><div class="prosp-rot">Alterações inclusas</div><input type="number" min="0" id="orc-tab-alteracoes" class="campo-busca prosp-campo"></div>
+            <div><div class="prosp-rot">Pagamento</div><input type="text" id="orc-tab-pagamento" class="campo-busca prosp-campo"></div>
+            <div><div class="prosp-rot">Entrega expressa <span>% a mais</span></div><input type="number" min="0" id="orc-tab-expressa" class="campo-busca prosp-campo"></div>
+            <div><div class="prosp-rot">Expressa entrega em <span>dias úteis</span></div><input type="number" min="1" id="orc-tab-expressa-dias" class="campo-busca prosp-campo"></div>
+          </div>
+          <div class="prosp-acoes"><button type="button" class="botao prosp-btn-disparar" id="orc-tab-salvar">Salvar tabela</button></div>
+        </div>
+      </div>
+
+      <div id="orc-view-pacotes" hidden>
+        <div class="orc-pacotes-topo">
+          <p class="orc-nota" style="margin:0;">Combos prontos pra começar o orçamento com um clique. O valor já sai com o direito de uso e o desconto do pacote.</p>
+          <button type="button" class="botao prosp-btn-disparar crm-btn-mini" id="orc-novo-pacote">+ Novo pacote</button>
+        </div>
+        <div class="orc-pacotes-grade" id="orc-pacotes-grade"></div>
       </div>
     </section>
 
@@ -3456,6 +3604,29 @@
   </div>
 </div>
 
+<div class="modal-fundo" id="modal-orc-mensagem" hidden>
+  <div class="modal-caixa" style="max-width:640px;">
+    <div class="crm-det-cab" style="margin-bottom:12px;">
+      <div><div class="crm-rot">Mensagem da proposta</div><h3 class="modal-titulo" style="margin:2px 0 0;" id="orc-msg-sub"></h3></div>
+      <button type="button" class="botao-icone" data-fechar-modal title="Fechar"><span class="icone"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span></button>
+    </div>
+    <div class="campo-form"><label>Assunto (se mandar por e-mail)</label><input type="text" id="orc-msg-assunto"></div>
+    <div class="campo-form"><label>Mensagem</label><textarea id="orc-msg-texto" rows="16" style="line-height:1.5;"></textarea></div>
+    <div class="crm-canais">
+      <button type="button" class="botao botao-secundario" id="orc-msg-copiar">Copiar</button>
+      <button type="button" class="botao botao-secundario" id="orc-msg-insta">Copiar e abrir Direct</button>
+      <button type="button" class="botao botao-secundario" id="orc-msg-whats">WhatsApp</button>
+      <button type="button" class="botao botao-secundario" id="orc-msg-email">E-mail</button>
+    </div>
+    <div class="modal-acoes">
+      <div class="modal-acoes-direita">
+        <button type="button" class="botao botao-secundario" data-fechar-modal>Fechar</button>
+        <button type="button" class="botao prosp-btn-disparar" id="orc-msg-enviei">Já enviei ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal-fundo" id="modal-crm-mensagem" hidden>
   <div class="modal-caixa crm-modal" style="max-width:760px;">
     <div class="crm-modal-cab">
@@ -3794,8 +3965,8 @@
   }
 
   // ---- Navegação (abas + gaveta no celular) ----
-  const TITULOS_ABA = { dashboard: "👋 Início", portfolio: "Suas Métricas", marcas: "Leads", prospeccao: "Prospecção", calendario: "Calendário", campanhas: "Campanhas", central: "Central de Conteúdo", producao: "Produção", checklist: "Checklist", roteiros: "Roteiros", transcricoes: "Transcrições", mensagens: "Mensagens" };
-  const CARREGADORES_ABA = { dashboard: carregarDashboard, portfolio: carregarPortfolio, marcas: carregarMarcas, prospeccao: carregarProspeccao, calendario: carregarCalendario, campanhas: carregarCampanhas, central: carregarCentral, producao: carregarProducao, checklist: carregarChecklist, roteiros: carregarRoteiros, transcricoes: carregarTranscricoes, mensagens: carregarMensagens };
+  const TITULOS_ABA = { dashboard: "👋 Início", portfolio: "Suas Métricas", marcas: "Leads", prospeccao: "Prospecção", precificacao: "Precificação", calendario: "Calendário", campanhas: "Campanhas", central: "Central de Conteúdo", producao: "Produção", checklist: "Checklist", roteiros: "Roteiros", transcricoes: "Transcrições", mensagens: "Mensagens" };
+  const CARREGADORES_ABA = { dashboard: carregarDashboard, portfolio: carregarPortfolio, marcas: carregarMarcas, prospeccao: carregarProspeccao, precificacao: carregarPrecificacao, calendario: carregarCalendario, campanhas: carregarCampanhas, central: carregarCentral, producao: carregarProducao, checklist: carregarChecklist, roteiros: carregarRoteiros, transcricoes: carregarTranscricoes, mensagens: carregarMensagens };
   const abasCarregadas = new Set();
 
   function abrirAba(nome) {
@@ -6030,7 +6201,7 @@
   async function iniciarSequenciaCrm(lead, seqId, opcoes) {
     opcoes = opcoes || {};
     const atual = estadoDoLead(lead);
-    const st = { seq: seqId, passo: 0, inicio: opcoes.inicio || null, enviados: atual.enviados || [], produto: atual.produto, ideia: atual.ideia, referencia: atual.referencia, perguntas: atual.perguntas || {}, canal: atual.canal || null };
+    const st = { seq: seqId, passo: 0, inicio: opcoes.inicio || null, enviados: atual.enviados || [], produto: atual.produto, ideia: atual.ideia, referencia: atual.referencia, perguntas: atual.perguntas || {}, canal: atual.canal || null, orcamento: atual.orcamento || null };
     const campos = {};
     const seq = seqId ? SEQUENCIAS_CRM[seqId] : null;
     if (!seq) { st.seq = null; campos.proximo_contato = null; }
@@ -6289,6 +6460,7 @@
       '<div class="crm-det-acoes">' +
         (pa ? '<button type="button" class="crm-det-ver" id="crm-det-ver">Ver mensagem</button><button type="button" class="crm-det-txt" id="crm-det-enviei">Já enviei</button>' : "") +
         '<button type="button" class="crm-det-txt" id="crm-det-respondeu">A marca respondeu</button>' +
+        (etapa !== "Fechado" && etapa !== "Perdido" ? '<button type="button" class="crm-det-txt" id="crm-det-orcamento">' + (st.orcamento ? "Ver orçamento (" + formatarMoeda(st.orcamento.total) + ")" : "Montar orçamento") + "</button>" : "") +
         (etapa !== "Proposta enviada" && etapa !== "Fechado" && etapa !== "Perdido" ? '<button type="button" class="crm-det-txt" id="crm-det-proposta">Enviei a proposta</button>' : "") +
       "</div>";
     const sel = document.getElementById("crm-det-seq");
@@ -6300,6 +6472,7 @@
     const bEnv = document.getElementById("crm-det-enviei"); if (bEnv) bEnv.addEventListener("click", () => jaEnveiCrm(lead, null));
     document.getElementById("crm-det-respondeu").addEventListener("click", () => { modalLeadDetalhe.hidden = true; abrirRespostaCrm(lead); });
     const bProp = document.getElementById("crm-det-proposta"); if (bProp) bProp.addEventListener("click", () => enviouPropostaCrm(lead));
+    const bOrc = document.getElementById("crm-det-orcamento"); if (bOrc) bOrc.addEventListener("click", () => abrirOrcamentoDoLead(lead));
   }
 
   // ---- Card do quadro no formato "próximo passo" ----
@@ -6318,7 +6491,7 @@
       '<div class="crm-card-barras">' + barras + "<em>" + (pa.i + 1) + " de " + pa.total + "</em></div></div>" + perg +
       '<button type="button" class="crm-card-ver" data-crm-acao="ver" data-id="' + m.id + '">Ver mensagem</button>' +
       '<div class="crm-card-acoes"><button type="button" class="crm-link" data-crm-acao="enviei" data-id="' + m.id + '">Já enviei ✓</button>' +
-      (etapa === "Qualificação" ? '<button type="button" class="crm-link" data-crm-acao="proposta" data-id="' + m.id + '">Enviei a proposta →</button>' : "") +
+      (etapa === "Qualificação" || etapa === "Negociação" ? '<button type="button" class="crm-link" data-crm-acao="orcamento" data-id="' + m.id + '">Enviar orçamento →</button>' : "") +
       '<button type="button" class="crm-link" data-crm-acao="respondeu" data-id="' + m.id + '">Respondeu →</button></div>';
   }
   function formatarDataCurtaCrm(iso) {
@@ -6336,6 +6509,7 @@
     else if (acao === "enviei") { b.disabled = true; await jaEnveiCrm(lead, null); }
     else if (acao === "respondeu") abrirRespostaCrm(lead);
     else if (acao === "proposta") enviouPropostaCrm(lead);
+    else if (acao === "orcamento") abrirOrcamentoDoLead(lead);
   });
 
   // Rótulo do follow-up pra listas (Leads, Início, push).
@@ -6404,6 +6578,457 @@
       mostrarToastFav("Agendei o follow-up de " + alvo.length + " marcas em Abordado: " + POR_DIA + " por dia útil, até " + formatarData(ultimoDia));
     }
   }
+
+  // ====================================================================
+  // PRECIFICAÇÃO (fase 2): tabela de preços, pacotes prontos e orçamento
+  // ligado à oportunidade. Tudo guardado em configuracoes:
+  //   precificacao_v1  -> { tabela, pacotes }
+  //   crm_lead_<id>    -> .orcamento (o último orçamento montado pra marca)
+  // ====================================================================
+  const PRECIFICACAO_PADRAO = {
+    tabela: {
+      itens: [
+        { id: "video", nome: "Vídeo UGC", preco: 250, combo: 200 },
+        { id: "foto", nome: "Foto do produto", preco: 50, combo: null },
+        { id: "variacao", nome: "Variação de gancho ou CTA", preco: 30, combo: null }
+      ],
+      direitos: [
+        { id: "12m", nome: "12 meses (redes e anúncios)", pct: 0 },
+        { id: "org", nome: "Só orgânico (sem anúncio)", pct: 0 },
+        { id: "24m", nome: "24 meses (redes e anúncios)", pct: 30 },
+        { id: "perp", nome: "Uso sem prazo", pct: 80 }
+      ],
+      exclusividades: [
+        { id: "sem", nome: "Sem exclusividade", pct: 0 },
+        { id: "30d", nome: "30 dias de exclusividade", pct: 20 },
+        { id: "90d", nome: "90 dias de exclusividade", pct: 40 }
+      ],
+      prazo: 7, pagamento: "50% na aprovação e 50% na entrega", validadeDias: 7,
+      expressaPct: 20, expressaDias: 2, alteracoes: 2
+    },
+    pacotes: [
+      { id: "p1", nome: "Vídeo avulso", itens: [{ item: "video", qtd: 1 }], direito: "12m", desconto: 0 },
+      { id: "p2", nome: "Combo 2 vídeos", itens: [{ item: "video", qtd: 2 }], direito: "12m", desconto: 0 },
+      { id: "p3", nome: "Combo completo", itens: [{ item: "video", qtd: 3 }, { item: "foto", qtd: 3 }], direito: "12m", desconto: 10 }
+    ]
+  };
+  let precificacao = null;
+  let orcAtual = null;
+  let orcLeadPendente = null;
+  const CORES_PACOTE = ["lilas", "pessego", "azul", "verde"];
+
+  function novoOrcamento() {
+    const t = precificacao.tabela;
+    return { itens: [], direito: (t.direitos[0] || {}).id || "", exclusividade: (t.exclusividades[0] || {}).id || "", prazo: t.prazo,
+      desconto: 0, pagamento: t.pagamento, validade: somarDiasCorridosISO(hojeISO(), t.validadeDias || 7), expressa: false, mostrarValores: true, pacote: "" };
+  }
+  async function carregarPrecificacaoDados() {
+    if (precificacao) return;
+    const { data } = await sb.from("configuracoes").select("valor").eq("chave", "precificacao_v1").maybeSingle();
+    try { precificacao = data && data.valor ? JSON.parse(data.valor) : null; } catch (e) { precificacao = null; }
+    if (!precificacao) precificacao = JSON.parse(JSON.stringify(PRECIFICACAO_PADRAO));
+  }
+  async function salvarPrecificacaoDados() {
+    await salvarSeguro("configuracoes", sb.from("configuracoes").upsert({ chave: "precificacao_v1", valor: JSON.stringify(precificacao), updated_at: new Date().toISOString() }));
+  }
+  const itemTabela = (id) => precificacao.tabela.itens.find(i => i.id === id);
+  const direitoTabela = (id) => precificacao.tabela.direitos.find(d => d.id === id) || { nome: "—", pct: 0 };
+  const exclusTabela = (id) => precificacao.tabela.exclusividades.find(d => d.id === id) || { nome: "Sem exclusividade", pct: 0 };
+  // Preço de cada unidade: o digitado na linha, senão o da tabela (combo a partir de 2).
+  function precoUnitOrc(linha) {
+    if (linha.preco != null && linha.preco !== "") return Number(linha.preco) || 0;
+    const it = itemTabela(linha.item); if (!it) return 0;
+    return Number(linha.qtd) >= 2 && it.combo ? Number(it.combo) : Number(it.preco) || 0;
+  }
+  function calcularOrc(o) {
+    const linhas = (o.itens || []).filter(l => itemTabela(l.item) && Number(l.qtd) > 0);
+    const sub = linhas.reduce((t, l) => t + precoUnitOrc(l) * Number(l.qtd), 0);
+    const dir = sub * (direitoTabela(o.direito).pct || 0) / 100;
+    const exc = sub * (o.exclusividade ? exclusTabela(o.exclusividade).pct || 0 : 0) / 100;
+    const expr = o.expressa ? (sub + dir + exc) * (precificacao.tabela.expressaPct || 0) / 100 : 0;
+    const bruto = sub + dir + exc + expr;
+    const desc = bruto * (Number(o.desconto) || 0) / 100;
+    return { linhas, sub, dir, exc, expr, bruto, desc, total: Math.round((bruto - desc) * 100) / 100,
+      qtd: linhas.reduce((t, l) => t + Number(l.qtd), 0) };
+  }
+  // "2 vídeos UGC + 3 fotos do produto"
+  function escopoOrc(o) {
+    return calcularOrc(o).linhas.map(l => {
+      const nome = itemTabela(l.item).nome;
+      return l.qtd + "x " + nome;
+    }).join(" + ");
+  }
+  function orcDoPacote(p) {
+    return Object.assign(novoOrcamento(), { itens: p.itens.map(i => ({ item: i.item, qtd: i.qtd, preco: null })), direito: p.direito || "", desconto: p.desconto || 0, pacote: p.id });
+  }
+
+  async function carregarPrecificacao() {
+    if (!Array.isArray(listaMarcas) || listaMarcas.length === 0) await carregarMarcas();
+    await carregarEstadoCrm();
+    await carregarPrecificacaoDados();
+    if (!orcAtual) orcAtual = novoOrcamento();
+    popularLeadsOrc();
+    if (orcLeadPendente) { const id = orcLeadPendente; orcLeadPendente = null; escolherLeadOrc(id); }
+    renderOrcamento();
+    renderTabelaPrecos();
+    renderPacotes();
+  }
+  function abrirOrcamentoDoLead(lead) {
+    if (!lead) return;
+    document.querySelectorAll(".modal-fundo").forEach(m => m.hidden = true);
+    if (abasCarregadas.has("precificacao") && precificacao) { abrirAba("precificacao"); setOrcView("montar"); popularLeadsOrc(); escolherLeadOrc(lead.id); renderOrcamento(); }
+    else { orcLeadPendente = lead.id; abrirAba("precificacao"); }
+  }
+
+  // ---------- Montar orçamento ----------
+  function popularLeadsOrc() {
+    const sel = document.getElementById("orc-lead");
+    const ordem = ["Qualificação", "Negociação", "Proposta enviada", "Abordado", "Lista"];
+    const abertos = listaMarcas.filter(m => ordem.includes(etapaDoLead(m.situacao)))
+      .sort((a, b) => ordem.indexOf(etapaDoLead(a.situacao)) - ordem.indexOf(etapaDoLead(b.situacao)) || String(a.marca).localeCompare(String(b.marca), "pt-BR"));
+    const atual = sel.value;
+    sel.innerHTML = '<option value="">Sem oportunidade (só calcular)</option>' +
+      abertos.map(m => '<option value="' + m.id + '">' + escH(m.marca) + " · " + escH(etapaDoLead(m.situacao)) + "</option>").join("");
+    if (atual && abertos.some(m => m.id === atual)) sel.value = atual;
+  }
+  function escolherLeadOrc(id) {
+    const sel = document.getElementById("orc-lead");
+    if (![...sel.options].some(o => o.value === id)) {
+      const lead = listaMarcas.find(m => m.id === id);
+      if (lead) sel.insertAdjacentHTML("beforeend", '<option value="' + lead.id + '">' + escH(lead.marca) + " · " + escH(etapaDoLead(lead.situacao)) + "</option>");
+    }
+    sel.value = id || "";
+    const lead = listaMarcas.find(m => m.id === id);
+    const salvo = lead ? estadoDoLead(lead).orcamento : null;
+    orcAtual = salvo ? Object.assign(novoOrcamento(), JSON.parse(JSON.stringify(salvo))) : novoOrcamento();
+  }
+  function opcoesHtml(lista, valor) {
+    return lista.map(x => '<option value="' + escH(x.id) + '"' + (x.id === valor ? " selected" : "") + ">" + escH(x.nome) + (x.pct ? " (+" + x.pct + "%)" : "") + "</option>").join("");
+  }
+  function renderOrcamento() {
+    if (!precificacao || !orcAtual) return;
+    const t = precificacao.tabela, o = orcAtual;
+    document.getElementById("orc-pacote").innerHTML = '<option value="">Montar do zero</option>' +
+      precificacao.pacotes.map(p => '<option value="' + p.id + '"' + (o.pacote === p.id ? " selected" : "") + ">" + escH(p.nome) + " · " + formatarMoeda(calcularOrc(orcDoPacote(p)).total) + "</option>").join("");
+    document.getElementById("orc-itens").innerHTML = o.itens.length ? o.itens.map((l, i) =>
+      '<div class="orc-item-linha" data-i="' + i + '">' +
+        '<select data-orc-campo="item">' + t.itens.map(it => '<option value="' + it.id + '"' + (it.id === l.item ? " selected" : "") + ">" + escH(it.nome) + "</option>").join("") + "</select>" +
+        '<input type="number" min="1" step="1" data-orc-campo="qtd" value="' + escH(l.qtd) + '" aria-label="Quantidade">' +
+        '<div class="orc-preco"><span>R$</span><input type="number" min="0" step="1" data-orc-campo="preco" value="' + (l.preco == null ? "" : escH(l.preco)) + '" placeholder="' + precoUnitOrc(Object.assign({}, l, { preco: null })) + '" aria-label="Preço de cada"></div>' +
+        '<button type="button" class="orc-x" data-orc-remover="' + i + '" title="Tirar">×</button>' +
+      "</div>").join("") : '<p class="orc-vazio">Nenhum item ainda. Escolha um pacote ou adicione itens.</p>';
+    document.getElementById("orc-direito").innerHTML = opcoesHtml(t.direitos, o.direito);
+    document.getElementById("orc-exclus").innerHTML = opcoesHtml(t.exclusividades, o.exclusividade);
+    document.getElementById("orc-prazo").value = o.prazo;
+    document.getElementById("orc-desconto").value = o.desconto || "";
+    document.getElementById("orc-pagamento").value = o.pagamento || "";
+    document.getElementById("orc-validade").value = o.validade || "";
+    document.getElementById("orc-expressa").checked = !!o.expressa;
+    document.getElementById("orc-expressa-rot").textContent = "(+" + (t.expressaPct || 0) + "%, até " + (t.expressaDias || 2) + " dias úteis)";
+    document.getElementById("orc-mostrar-valores").checked = o.mostrarValores !== false;
+    renderResumoOrc();
+  }
+  function renderResumoOrc() {
+    const o = orcAtual, c = calcularOrc(o), t = precificacao.tabela;
+    const dir = direitoTabela(o.direito), exc = exclusTabela(o.exclusividade);
+    const prazoTxt = o.expressa ? "até " + (t.expressaDias || 2) + " dias úteis" : (o.prazo || t.prazo) + " dias úteis";
+    const stat = (cls, rot, num, sub) => '<div class="crm-stat crm-stat-' + cls + '"><div class="crm-stat-rot">' + rot + '</div><div class="crm-stat-num">' + num + '</div><div class="crm-stat-sub">' + sub + "</div></div>";
+    document.getElementById("orc-cards").innerHTML =
+      stat("lilas", "Total do orçamento", formatarMoeda(c.total), c.qtd ? (o.desconto ? o.desconto + "% de desconto aplicado" : "Sem desconto") : "Monte abaixo") +
+      stat("pessego", "Conteúdos", c.qtd, c.qtd ? escH(escopoOrc(o)) : "Nenhum item ainda") +
+      stat("azul", "Direito de uso", escH(dir.nome.split(" (")[0]), escH(dir.nome.indexOf("(") > -1 ? dir.nome.slice(dir.nome.indexOf("(") + 1, -1) : (exc.pct ? exc.nome : "Sem exclusividade"))) +
+      stat("verde", "Entrega", prazoTxt, o.validade ? "Proposta vale até " + formatarData(o.validade) : "");
+    const linha = (rot, val, cls) => '<div class="orc-res-linha' + (cls ? " " + cls : "") + '"><span>' + rot + "</span><strong>" + val + "</strong></div>";
+    let html = "";
+    if (!c.linhas.length) html = '<p class="orc-vazio">O resumo aparece aqui.</p>';
+    else {
+      c.linhas.forEach(l => { html += linha(l.qtd + "x " + escH(itemTabela(l.item).nome) + ' <em>' + formatarMoeda(precoUnitOrc(l)) + " cada</em>", formatarMoeda(precoUnitOrc(l) * l.qtd)); });
+      if (c.dir) html += linha("Direito de uso · " + escH(dir.nome) + " (+" + dir.pct + "%)", formatarMoeda(c.dir));
+      else html += linha("Direito de uso · " + escH(dir.nome), "incluso");
+      if (c.exc) html += linha(escH(exc.nome) + " (+" + exc.pct + "%)", formatarMoeda(c.exc));
+      if (c.expr) html += linha("Entrega expressa (+" + t.expressaPct + "%)", formatarMoeda(c.expr));
+      if (c.desc) html += linha("Desconto (" + o.desconto + "%)", "− " + formatarMoeda(c.desc), "desc");
+    }
+    document.getElementById("orc-resumo-linhas").innerHTML = html;
+    document.getElementById("orc-total").textContent = formatarMoeda(c.total);
+    const temLead = !!document.getElementById("orc-lead").value;
+    document.getElementById("orc-ver").disabled = !c.linhas.length;
+    document.getElementById("orc-salvar").disabled = !c.linhas.length || !temLead;
+    document.getElementById("orc-salvar").title = temLead ? "" : "Escolha a oportunidade lá em cima pra salvar";
+  }
+  function lerFormOrc() {
+    const o = orcAtual;
+    document.querySelectorAll("#orc-itens .orc-item-linha").forEach(el => {
+      const l = o.itens[Number(el.dataset.i)]; if (!l) return;
+      l.item = el.querySelector('[data-orc-campo="item"]').value;
+      l.qtd = Math.max(1, parseInt(el.querySelector('[data-orc-campo="qtd"]').value, 10) || 1);
+      const p = el.querySelector('[data-orc-campo="preco"]').value;
+      l.preco = p === "" ? null : Number(p);
+    });
+    o.direito = document.getElementById("orc-direito").value;
+    o.exclusividade = document.getElementById("orc-exclus").value;
+    o.prazo = parseInt(document.getElementById("orc-prazo").value, 10) || precificacao.tabela.prazo;
+    o.desconto = Math.min(100, Math.max(0, Number(document.getElementById("orc-desconto").value) || 0));
+    o.pagamento = document.getElementById("orc-pagamento").value.trim();
+    o.validade = document.getElementById("orc-validade").value;
+    o.expressa = document.getElementById("orc-expressa").checked;
+    o.mostrarValores = document.getElementById("orc-mostrar-valores").checked;
+  }
+
+  function mensagemOrc(lead) {
+    const o = orcAtual, c = calcularOrc(o), t = precificacao.tabela;
+    const dir = direitoTabela(o.direito), exc = exclusTabela(o.exclusividade);
+    const contato = lead ? ((lead.contato_nome || "").trim().split(/\s+/)[0] || "") : "";
+    const marca = lead ? lead.marca : "[MARCA]";
+    const itens = c.linhas.map(l => {
+      const nome = itemTabela(l.item).nome;
+      return "• " + l.qtd + "x " + nome + (o.mostrarValores !== false ? " — " + formatarMoeda(precoUnitOrc(l) * l.qtd) : "");
+    });
+    const linhas = [
+      "Assunto: Proposta de conteúdo UGC · " + marca,
+      "",
+      "Oi" + (contato ? ", " + contato : "") + "! Tudo bem?",
+      "",
+      "Segue a proposta pra " + marca + ":",
+      ""
+    ].concat(itens).concat([
+      "• Direito de uso: " + dir.nome + (o.mostrarValores !== false && c.dir ? " — " + formatarMoeda(c.dir) : ""),
+    ]);
+    if (exc.pct) linhas.push("• " + exc.nome + (o.mostrarValores !== false ? " — " + formatarMoeda(c.exc) : ""));
+    linhas.push("• Entrega: " + (o.expressa ? "expressa, em até " + (t.expressaDias || 2) + " dias úteis" : (o.prazo || t.prazo) + " dias úteis") + " depois do roteiro aprovado" + (o.expressa && o.mostrarValores !== false && c.expr ? " — " + formatarMoeda(c.expr) : ""));
+    if (t.alteracoes) linhas.push("• " + t.alteracoes + " alterações inclusas");
+    linhas.push("");
+    linhas.push("Investimento: " + formatarMoeda(c.total) + (c.desc ? " (já com " + o.desconto + "% de desconto)" : ""));
+    if (o.pagamento) linhas.push("Pagamento: " + o.pagamento);
+    if (o.validade) linhas.push("Proposta válida até " + formatarData(o.validade) + ".");
+    linhas.push("", "Se fizer sentido, me fala que eu já começo pelo roteiro pra vocês aprovarem. Qualquer dúvida, é só me chamar!", "", "{{meu_nome}}");
+    return substituirMeusDados(linhas.join("\n"));
+  }
+
+  async function salvarOrcNaOportunidade(silencioso) {
+    const lead = listaMarcas.find(m => m.id === document.getElementById("orc-lead").value);
+    if (!lead) return null;
+    const c = calcularOrc(orcAtual);
+    const st = estadoDoLead(lead); delete st.derivado;
+    st.orcamento = Object.assign(JSON.parse(JSON.stringify(orcAtual)), { total: c.total, data: hojeISO() });
+    st.perguntas = Object.assign({}, st.perguntas || {}, { escopo: escopoOrc(orcAtual), valor: formatarMoeda(c.total) });
+    await salvarEstadoCrm(lead.id, st);
+    await salvarSeguro("marcas", sb.from("marcas").update({ valor_potencial: c.total }).eq("id", lead.id));
+    lead.valor_potencial = c.total;
+    if (!silencioso) { mostrarToastFav("Orçamento salvo em " + lead.marca + " · " + formatarMoeda(c.total)); aposMudancaCrm(); }
+    return lead;
+  }
+
+  // ---------- Tabela de preços ----------
+  function renderTabelaPrecos() {
+    const t = precificacao.tabela;
+    const linhaItem = (it, i) => '<div class="orc-tab-linha" data-i="' + i + '">' +
+      '<input type="text" data-tab="nome" value="' + escH(it.nome) + '" placeholder="Nome do item">' +
+      '<div class="orc-preco"><span>R$</span><input type="number" min="0" data-tab="preco" value="' + escH(it.preco) + '"></div>' +
+      '<div class="orc-preco"><span>R$</span><input type="number" min="0" data-tab="combo" value="' + (it.combo == null ? "" : escH(it.combo)) + '" placeholder="—"></div>' +
+      '<button type="button" class="orc-x" data-tab-remover="itens" data-i="' + i + '" title="Tirar">×</button></div>';
+    const linhaPct = (lista, x, i) => '<div class="orc-tab-linha orc-tab-pct" data-i="' + i + '">' +
+      '<input type="text" data-tab="nome" value="' + escH(x.nome) + '">' +
+      '<div class="orc-preco"><span>+</span><input type="number" min="0" data-tab="pct" value="' + escH(x.pct) + '"><span>%</span></div>' +
+      '<button type="button" class="orc-x" data-tab-remover="' + lista + '" data-i="' + i + '" title="Tirar">×</button></div>';
+    document.getElementById("orc-tab-itens").innerHTML = '<div class="orc-tab-cab"><span>Item</span><span>Preço</span><span>A partir de 2</span><span></span></div>' + t.itens.map(linhaItem).join("");
+    document.getElementById("orc-tab-direitos").innerHTML = t.direitos.map((x, i) => linhaPct("direitos", x, i)).join("");
+    document.getElementById("orc-tab-exclus").innerHTML = t.exclusividades.map((x, i) => linhaPct("exclusividades", x, i)).join("");
+    document.getElementById("orc-tab-prazo").value = t.prazo;
+    document.getElementById("orc-tab-pagamento").value = t.pagamento;
+    document.getElementById("orc-tab-validade").value = t.validadeDias;
+    document.getElementById("orc-tab-expressa").value = t.expressaPct;
+    document.getElementById("orc-tab-expressa-dias").value = t.expressaDias;
+    document.getElementById("orc-tab-alteracoes").value = t.alteracoes;
+  }
+  function lerTabelaPrecos() {
+    const t = precificacao.tabela;
+    const ler = (contId, lista, fn) => document.querySelectorAll("#" + contId + " .orc-tab-linha").forEach(el => { const x = lista[Number(el.dataset.i)]; if (x) fn(x, el); });
+    ler("orc-tab-itens", t.itens, (x, el) => {
+      x.nome = el.querySelector('[data-tab="nome"]').value.trim() || x.nome;
+      x.preco = Number(el.querySelector('[data-tab="preco"]').value) || 0;
+      const c = el.querySelector('[data-tab="combo"]').value; x.combo = c === "" ? null : Number(c);
+    });
+    const lerPct = (x, el) => { x.nome = el.querySelector('[data-tab="nome"]').value.trim() || x.nome; x.pct = Number(el.querySelector('[data-tab="pct"]').value) || 0; };
+    ler("orc-tab-direitos", t.direitos, lerPct);
+    ler("orc-tab-exclus", t.exclusividades, lerPct);
+    t.prazo = parseInt(document.getElementById("orc-tab-prazo").value, 10) || 7;
+    t.pagamento = document.getElementById("orc-tab-pagamento").value.trim();
+    t.validadeDias = parseInt(document.getElementById("orc-tab-validade").value, 10) || 7;
+    t.expressaPct = Number(document.getElementById("orc-tab-expressa").value) || 0;
+    t.expressaDias = parseInt(document.getElementById("orc-tab-expressa-dias").value, 10) || 2;
+    t.alteracoes = parseInt(document.getElementById("orc-tab-alteracoes").value, 10) || 0;
+  }
+
+  // ---------- Pacotes prontos ----------
+  function renderPacotes() {
+    const t = precificacao.tabela;
+    const alvo = document.getElementById("orc-pacotes-grade");
+    if (!precificacao.pacotes.length) { alvo.innerHTML = '<p class="orc-vazio">Nenhum pacote ainda. Crie o primeiro em "+ Novo pacote".</p>'; return; }
+    alvo.innerHTML = precificacao.pacotes.map((p, pi) => {
+      const cor = CORES_PACOTE[pi % CORES_PACOTE.length];
+      return '<div class="orc-pacote orc-pacote-' + cor + '" data-p="' + pi + '">' +
+        '<div class="orc-pacote-topo"><input type="text" class="orc-pacote-nome" data-pac="nome" value="' + escH(p.nome) + '"><button type="button" class="orc-x" data-pac-apagar="' + pi + '" title="Apagar pacote">×</button></div>' +
+        p.itens.map((l, li) => '<div class="orc-pacote-item" data-li="' + li + '"><select data-pac="item">' + t.itens.map(it => '<option value="' + it.id + '"' + (it.id === l.item ? " selected" : "") + ">" + escH(it.nome) + "</option>").join("") +
+          '</select><input type="number" min="1" data-pac="qtd" value="' + escH(l.qtd) + '"><button type="button" class="orc-x" data-pac-tirar="' + li + '" title="Tirar">×</button></div>').join("") +
+        '<button type="button" class="orc-mais" data-pac-item>+ Item</button>' +
+        '<div class="orc-pacote-campos"><div><label>Direito de uso</label><select data-pac="direito">' + opcoesHtml(t.direitos, p.direito) + '</select></div>' +
+        '<div><label>Desconto (%)</label><input type="number" min="0" max="100" data-pac="desconto" value="' + escH(p.desconto || 0) + '"></div></div>' +
+        '<div class="orc-pacote-total"><span>Sai por</span><strong>' + formatarMoeda(calcularOrc(orcDoPacote(p)).total) + "</strong></div>" +
+        '<button type="button" class="orc-pacote-usar" data-pac-usar="' + pi + '">Usar no orçamento →</button>' +
+      "</div>";
+    }).join("");
+  }
+  let timerPacotes = null;
+  function lerPacote(el) {
+    const p = precificacao.pacotes[Number(el.dataset.p)]; if (!p) return null;
+    p.nome = el.querySelector('[data-pac="nome"]').value.trim() || p.nome;
+    p.direito = el.querySelector('[data-pac="direito"]').value;
+    p.desconto = Math.min(100, Math.max(0, Number(el.querySelector('[data-pac="desconto"]').value) || 0));
+    el.querySelectorAll(".orc-pacote-item").forEach(it => {
+      const l = p.itens[Number(it.dataset.li)]; if (!l) return;
+      l.item = it.querySelector('[data-pac="item"]').value;
+      l.qtd = Math.max(1, parseInt(it.querySelector('[data-pac="qtd"]').value, 10) || 1);
+    });
+    return p;
+  }
+
+  function setOrcView(v) {
+    ["montar", "tabela", "pacotes"].forEach(n => { document.getElementById("orc-view-" + n).hidden = n !== v; });
+    document.querySelectorAll("[data-orc-view]").forEach(b => b.classList.toggle("ativo", b.dataset.orcView === v));
+    if (v === "montar" && precificacao) renderOrcamento();
+  }
+
+  // ---------- Fios ----------
+  document.querySelectorAll("[data-orc-view]").forEach(b => b.addEventListener("click", () => setOrcView(b.dataset.orcView)));
+  document.getElementById("orc-lead").addEventListener("change", (e) => { escolherLeadOrc(e.target.value); renderOrcamento(); });
+  document.getElementById("orc-pacote").addEventListener("change", (e) => {
+    const p = precificacao.pacotes.find(x => x.id === e.target.value);
+    if (!p) { orcAtual.pacote = ""; return; }
+    const manter = { validade: orcAtual.validade, pagamento: orcAtual.pagamento, mostrarValores: orcAtual.mostrarValores };
+    orcAtual = Object.assign(orcDoPacote(p), manter);
+    renderOrcamento();
+  });
+  document.getElementById("orc-add-item").addEventListener("click", () => {
+    lerFormOrc();
+    orcAtual.itens.push({ item: (precificacao.tabela.itens[0] || {}).id, qtd: 1, preco: null });
+    renderOrcamento();
+  });
+  const formOrc = document.getElementById("orc-view-montar");
+  formOrc.addEventListener("input", (e) => {
+    if (e.target.closest("#orc-lead, #orc-pacote")) return;
+    lerFormOrc();
+    if (e.target.matches('[data-orc-campo="qtd"], [data-orc-campo="item"]')) {
+      // atualiza o preço sugerido (combo) sem perder o foco do campo
+      document.querySelectorAll("#orc-itens .orc-item-linha").forEach(el => {
+        const l = orcAtual.itens[Number(el.dataset.i)];
+        if (l) el.querySelector('[data-orc-campo="preco"]').placeholder = precoUnitOrc(Object.assign({}, l, { preco: null }));
+      });
+    }
+    renderResumoOrc();
+  });
+  formOrc.addEventListener("change", (e) => { if (!e.target.closest("#orc-lead, #orc-pacote")) { lerFormOrc(); renderResumoOrc(); } });
+  formOrc.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-orc-remover]"); if (!b) return;
+    lerFormOrc(); orcAtual.itens.splice(Number(b.dataset.orcRemover), 1); renderOrcamento();
+  });
+  document.getElementById("orc-limpar").addEventListener("click", () => {
+    orcAtual = novoOrcamento(); document.getElementById("orc-lead").value = ""; renderOrcamento();
+  });
+  document.getElementById("orc-salvar").addEventListener("click", async () => { lerFormOrc(); await salvarOrcNaOportunidade(false); });
+
+  document.getElementById("orc-ver").addEventListener("click", () => {
+    lerFormOrc();
+    const lead = listaMarcas.find(m => m.id === document.getElementById("orc-lead").value);
+    const p = separarAssunto(mensagemOrc(lead));
+    document.getElementById("orc-msg-sub").textContent = lead ? lead.marca + " · " + formatarMoeda(calcularOrc(orcAtual).total) : "Sem oportunidade: só pra copiar";
+    document.getElementById("orc-msg-assunto").value = p.assunto || "";
+    document.getElementById("orc-msg-texto").value = p.corpo.trim();
+    document.getElementById("orc-msg-whats").hidden = !(lead && lead.telefone);
+    document.getElementById("orc-msg-insta").hidden = !(lead && lead.instagram);
+    document.getElementById("orc-msg-email").hidden = !(lead && lead.email);
+    document.getElementById("orc-msg-enviei").hidden = !lead;
+    document.getElementById("modal-orc-mensagem").hidden = false;
+  });
+  const leadDoOrc = () => listaMarcas.find(m => m.id === document.getElementById("orc-lead").value);
+  document.getElementById("orc-msg-copiar").addEventListener("click", (e) => copiarComAviso(e.currentTarget, document.getElementById("orc-msg-texto").value));
+  document.getElementById("orc-msg-whats").addEventListener("click", () => {
+    const lead = leadDoOrc(); if (!lead) return;
+    let fone = (lead.telefone || "").replace(/\D/g, ""); if (fone.length <= 11) fone = "55" + fone;
+    window.open("https://wa.me/" + fone + "?text=" + encodeURIComponent(document.getElementById("orc-msg-texto").value), "_blank");
+  });
+  document.getElementById("orc-msg-insta").addEventListener("click", async (e) => {
+    const lead = leadDoOrc(); if (!lead) return;
+    const handle = (lead.instagram || "").replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[@/?].*$/, "").replace(/^@/, "") || (lead.instagram || "").replace(/^@/, "");
+    await copiarComAviso(e.currentTarget, document.getElementById("orc-msg-texto").value);
+    window.open("https://ig.me/m/" + encodeURIComponent(handle), "_blank");
+  });
+  document.getElementById("orc-msg-email").addEventListener("click", () => {
+    const lead = leadDoOrc(); if (!lead) return;
+    window.open(gmailUrl(lead.email.trim(), document.getElementById("orc-msg-assunto").value, document.getElementById("orc-msg-texto").value), "_blank");
+  });
+  document.getElementById("orc-msg-enviei").addEventListener("click", async () => {
+    document.getElementById("modal-orc-mensagem").hidden = true;
+    const lead = await salvarOrcNaOportunidade(true);
+    if (lead) { await enviouPropostaCrm(lead); popularLeadsOrc(); document.getElementById("orc-lead").value = lead.id; renderResumoOrc(); }
+  });
+
+  document.getElementById("orc-tab-salvar").addEventListener("click", async () => {
+    lerTabelaPrecos(); await salvarPrecificacaoDados(); renderTabelaPrecos(); renderPacotes(); renderOrcamento();
+    mostrarToastFav("Tabela de preços salva ✓");
+  });
+  document.getElementById("orc-view-tabela").addEventListener("click", (e) => {
+    const add = e.target.closest("[data-tab-add]");
+    const rem = e.target.closest("[data-tab-remover]");
+    if (!add && !rem) return;
+    lerTabelaPrecos();
+    const t = precificacao.tabela;
+    if (add) {
+      const lista = add.dataset.tabAdd;
+      const id = lista.slice(0, 3) + Date.now().toString(36);
+      if (lista === "itens") t.itens.push({ id, nome: "Novo item", preco: 0, combo: null });
+      else t[lista].push({ id, nome: lista === "direitos" ? "Novo direito de uso" : "Nova exclusividade", pct: 0 });
+    } else {
+      const lista = rem.dataset.tabRemover;
+      if (t[lista].length <= 1) { alert("Deixe pelo menos uma opção."); return; }
+      t[lista].splice(Number(rem.dataset.i), 1);
+    }
+    renderTabelaPrecos();
+  });
+
+  document.getElementById("orc-novo-pacote").addEventListener("click", async () => {
+    precificacao.pacotes.push({ id: "p" + Date.now().toString(36), nome: "Novo pacote", itens: [{ item: (precificacao.tabela.itens[0] || {}).id, qtd: 1 }], direito: (precificacao.tabela.direitos[0] || {}).id, desconto: 0 });
+    renderPacotes(); await salvarPrecificacaoDados();
+  });
+  const gradePac = document.getElementById("orc-pacotes-grade");
+  gradePac.addEventListener("input", (e) => {
+    const el = e.target.closest(".orc-pacote"); if (!el) return;
+    const p = lerPacote(el);
+    if (p) el.querySelector(".orc-pacote-total strong").textContent = formatarMoeda(calcularOrc(orcDoPacote(p)).total);
+    clearTimeout(timerPacotes); timerPacotes = setTimeout(salvarPrecificacaoDados, 700);
+  });
+  gradePac.addEventListener("change", (e) => { const el = e.target.closest(".orc-pacote"); if (el) { lerPacote(el); renderPacotes(); salvarPrecificacaoDados(); } });
+  gradePac.addEventListener("click", async (e) => {
+    const el = e.target.closest(".orc-pacote"); if (!el) return;
+    const p = lerPacote(el); if (!p) return;
+    if (e.target.closest("[data-pac-apagar]")) {
+      if (!confirm("Apagar o pacote \"" + p.nome + "\"?")) return;
+      precificacao.pacotes.splice(Number(el.dataset.p), 1);
+    } else if (e.target.closest("[data-pac-item]")) {
+      p.itens.push({ item: (precificacao.tabela.itens[0] || {}).id, qtd: 1 });
+    } else if (e.target.closest("[data-pac-tirar]")) {
+      if (p.itens.length <= 1) return;
+      p.itens.splice(Number(e.target.closest("[data-pac-tirar]").dataset.pacTirar), 1);
+    } else if (e.target.closest("[data-pac-usar]")) {
+      await salvarPrecificacaoDados();
+      const manter = { validade: orcAtual.validade, pagamento: orcAtual.pagamento, mostrarValores: orcAtual.mostrarValores };
+      orcAtual = Object.assign(orcDoPacote(p), manter);
+      setOrcView("montar");
+      return;
+    } else return;
+    renderPacotes(); await salvarPrecificacaoDados();
+  });
+
 
   function baixarCsv(nomeArquivo, colunas, linhas) {
     const escapar = (valor) => '"' + String(valor == null ? "" : valor).replace(/"/g, '""') + '"';
