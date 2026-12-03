@@ -246,6 +246,8 @@
 
   .aba { display: none; }
   .aba.ativa { display: block; }
+  .central-moldura { border-radius: 18px; overflow: hidden; border: 1px solid rgba(0,0,0,.08); background: #F3F1EC; }
+  #central-frame { display: block; width: 100%; height: calc(100vh - 170px); min-height: 640px; border: 0; }
 
   /* ===== CARTÕES / ESTATÍSTICAS ===== */
   .stats-faixa {
@@ -1714,6 +1716,10 @@
         <span class="icone"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2"/></svg></span>
         <span class="rotulo-nav">Instagram</span>
       </button>
+      <button class="nav-item" data-aba="central" title="Central de Conteúdo">
+        <span class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3.5V7M12 17v3.5M3.5 12H7M17 12h3.5"/></svg></span>
+        <span class="rotulo-nav">Central</span>
+      </button>
     </nav>
 
     <nav class="nav-grupo">
@@ -2420,6 +2426,11 @@
     </section>
 
     <!-- ===================== ABA ROTEIROS ===================== -->
+    <section class="aba" id="aba-central">
+      <p class="portfolio-subtitulo" id="central-status">A sua Central de Conteúdo, com os números do Metricool e as pautas do radar. Ela se atualiza sozinha de segunda a sexta, às 8h.</p>
+      <div class="central-moldura"><iframe id="central-frame" title="Central de Conteúdo" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" allow="clipboard-write"></iframe></div>
+    </section>
+
     <section class="aba" id="aba-roteiros">
       <p class="portfolio-subtitulo">Monte o roteiro do vídeo e mande um link pra marca aprovar. Ela vê tudo numa página na sua cara e pode comentar — o comentário cai como notificação no seu celular.</p>
 
@@ -3308,8 +3319,8 @@
   }
 
   // ---- Navegação (abas + gaveta no celular) ----
-  const TITULOS_ABA = { dashboard: "👋 Início", portfolio: "Suas Métricas", marcas: "Leads", prospeccao: "Prospecção", calendario: "Calendário", campanhas: "Campanhas", conteudo: "Meu conteúdo no Instagram", producao: "Produção", checklist: "Checklist", roteiros: "Roteiros", transcricoes: "Transcrições", mensagens: "Mensagens" };
-  const CARREGADORES_ABA = { dashboard: carregarDashboard, portfolio: carregarPortfolio, marcas: carregarMarcas, prospeccao: carregarProspeccao, calendario: carregarCalendario, campanhas: carregarCampanhas, conteudo: carregarConteudo, producao: carregarProducao, checklist: carregarChecklist, roteiros: carregarRoteiros, transcricoes: carregarTranscricoes, mensagens: carregarMensagens };
+  const TITULOS_ABA = { dashboard: "👋 Início", portfolio: "Suas Métricas", marcas: "Leads", prospeccao: "Prospecção", calendario: "Calendário", campanhas: "Campanhas", conteudo: "Meu conteúdo no Instagram", central: "Central de Conteúdo", producao: "Produção", checklist: "Checklist", roteiros: "Roteiros", transcricoes: "Transcrições", mensagens: "Mensagens" };
+  const CARREGADORES_ABA = { dashboard: carregarDashboard, portfolio: carregarPortfolio, marcas: carregarMarcas, prospeccao: carregarProspeccao, calendario: carregarCalendario, campanhas: carregarCampanhas, conteudo: carregarConteudo, central: carregarCentral, producao: carregarProducao, checklist: carregarChecklist, roteiros: carregarRoteiros, transcricoes: carregarTranscricoes, mensagens: carregarMensagens };
   const abasCarregadas = new Set();
 
   function abrirAba(nome) {
@@ -8054,6 +8065,24 @@
   let mesConteudo = new Date().getMonth();
   let anoConteudo = new Date().getFullYear();
   let dragConteudo = null;
+
+  // ---- Central de Conteúdo (o painel do sistema que mora no Mac) ----
+  // O Mac grava a Central pronta na tabela central_pagina (script
+  // meu-sistema/dashboard/enviar-para-adm.py, rodado pelo radar). Aqui só lê,
+  // com o login, e mostra num quadro isolado (sandbox sem allow-same-origin:
+  // a página da Central não enxerga a sessão do adm).
+  async function carregarCentral() {
+    const status = document.getElementById("central-status");
+    const frame = document.getElementById("central-frame");
+    const { data, error } = await sb.from("central_pagina").select("html, atualizado_em").maybeSingle();
+    if (error || !data) {
+      status.textContent = error ? "Não consegui abrir a Central: " + error.message : "A Central ainda não foi enviada. No Mac, peça pro Claude: envia a Central pro adm.";
+      return;
+    }
+    const quando = new Date(data.atualizado_em).toLocaleString("pt-BR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+    status.textContent = "A sua Central de Conteúdo, com os números do Metricool e as pautas do radar. Última atualização: " + quando + ".";
+    frame.srcdoc = data.html;
+  }
 
   async function carregarConteudo() {
     // Preenche o select de etapa do modal uma vez só.
