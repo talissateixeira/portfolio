@@ -1663,43 +1663,112 @@
     .conteudo-titulo, .dashboard-saudacao-titulo { font-size: 2rem; }
   }
   /* ---- Central de Conteúdo ---- */
+  .subtab-btn-central { padding: 7px 14px; border-radius: 100px; border: 1px solid var(--borda); background: var(--branco); font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--texto-suave); cursor: pointer; }
+  .subtab-btn-central.ativo { background: var(--fundo-acento); border-color: var(--acento); color: var(--acento-escuro); }
+  #central-subtabs { margin-bottom: 24px; }
+  .central-painel { display: none; }
+  .central-painel.ativa { display: block; }
   .central-stat { cursor: default; }
-  .central-stat:hover { transform: none; box-shadow: var(--sombra-1); }
+  .central-stat:not([data-central-ir]):hover { transform: none; box-shadow: var(--sombra-1); }
+  .central-stat[data-central-ir] { cursor: pointer; }
   .central-stat b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .central-card { padding-bottom: 20px; }
+  .central-card { padding-bottom: 20px; margin-bottom: 20px; }
+  .dash-dir .central-card { margin-bottom: 0; }
+  .central-p { font-size: 14px; color: var(--texto-suave); line-height: 1.5; margin: 0 0 16px; }
   .central-meta-num { margin: 6px 0 10px; font-size: 15px; color: var(--texto-suave); }
   .central-meta-num b { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--texto); }
   .central-barra { height: 9px; }
-  .central-graf { width: 100%; height: 90px; display: block; }
-  .central-graf polyline { fill: none; stroke: var(--acento); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-  .central-graf-eixo { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--texto-suave); margin-top: 4px; }
+  .central-graf-eixo { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--texto-suave); margin-top: 6px; }
   .central-linha { cursor: default; }
+  .central-acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .central-pauta-dia { cursor: default; }
+  .central-redes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; align-content: start; }
+  .central-rede { margin: 0; font: inherit; color: var(--texto); text-align: left; border: 0; cursor: pointer; display: flex; flex-direction: column; gap: 4px; border-radius: 20px; box-shadow: var(--sombra-1); }
+  .central-rede:hover { box-shadow: var(--sombra-2); }
+  .central-rede-nome { font-size: 13px; font-weight: 600; color: var(--texto-suave); display: flex; align-items: center; gap: 7px; }
+  .central-rede-nome i, .central-split-leg i, .central-cal-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+  .central-rede b { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; }
+  .central-rede small { font-size: 12px; color: var(--texto-suave); }
+  .central-seg-redes { display: inline-flex; margin: 4px 0 8px; flex-wrap: wrap; }
   .central-pautas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .central-pautas-desc { margin-top: 14px; }
   .central-pauta { margin: 0; border-radius: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .central-pauta.descartada { opacity: .65; }
+  .central-pauta .central-acoes { margin-top: auto; padding-top: 6px; }
   .central-pauta-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .central-pauta-fonte { font-size: 12px; color: var(--texto-suave); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .central-pauta-fonte a { color: inherit; }
   .central-pauta-t { margin: 6px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
   .central-pauta-a { margin: 0; font-size: 14px; color: var(--texto); line-height: 1.45; }
-  .central-pauta-p { margin: 0 0 6px; font-size: 13px; color: var(--texto-suave); line-height: 1.45; flex: 1; }
-  .central-copiar { align-self: flex-start; font-size: 13px; padding: 8px 14px; }
+  .central-pauta-p { margin: 0; font-size: 13px; color: var(--texto-suave); line-height: 1.45; }
+  .central-copiar { font-size: 13px; padding: 8px 14px; }
   .central-pill-radar { color: var(--azul); background: var(--fundo-azul); }
-  .central-kcapa { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; margin-bottom: 8px; }
-  .central-teste { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); background: var(--fundo-sutil); border-radius: 999px; padding: 1px 6px; vertical-align: 2px; }
   .central-tabela a { color: var(--texto); text-decoration: none; font-weight: 500; }
   .central-tabela a:hover { color: var(--acento-escuro); }
   .central-sub { display: block; font-size: 12px; color: var(--texto-suave); }
-  .central-vs { font-weight: 600; color: var(--texto-suave); }
+  .central-vs { font-weight: 600; color: var(--texto-suave); white-space: nowrap; }
   .central-vs.sobe { color: var(--pill-hoje); }
   .central-vs.desce { color: var(--pill-atrasado); }
-  .central-legenda-tab { font-size: 12px; color: var(--texto-suave); margin: 12px 0 0; }
+  .central-legenda-tab { font-size: 12px; color: var(--texto-suave); margin: 12px 0 0; line-height: 1.45; }
+  .central-mes-nav { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; text-transform: capitalize; }
+  .central-mes-nav .botao { padding: 4px 11px; font-size: 15px; }
+  .central-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 6px; text-align: center; }
+  .central-cal b { font-size: 11px; font-weight: 600; color: var(--texto-suave); padding: 4px 0; }
+  .central-dia { font: inherit; font-size: 13px; color: var(--texto); background: none; border: 1.5px solid transparent; border-radius: 10px; padding: 6px 0 3px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .central-dia:hover { background: var(--hover-sutil); }
+  .central-dia.hoje { background: var(--acento); color: #fff; font-weight: 600; }
+  .central-dia.agendado { border: 1.5px dashed var(--acento); }
+  .central-dia.sel:not(.hoje) { background: var(--fundo-acento); }
+  .central-pontos { display: flex; gap: 2px; height: 5px; }
+  .central-pontos i { width: 5px; height: 5px; border-radius: 50%; }
+  .central-cal-leg { font-size: 12px; color: var(--texto-suave); margin: 10px 0 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .central-leg-ag { display: inline-block; width: 12px; height: 10px; border: 1.5px dashed var(--acento); border-radius: 3px; }
+  .central-leg-sem { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: repeating-linear-gradient(45deg, var(--borda) 0 2px, transparent 2px 4px); }
+  .central-split { display: flex; gap: 3px; height: 9px; border-radius: 5px; overflow: hidden; margin: 4px 0 8px; }
+  .central-split-leg { display: flex; gap: 14px; font-size: 12.5px; color: var(--texto-suave); flex-wrap: wrap; }
+  .central-split-leg span { display: flex; align-items: center; gap: 6px; }
+  .central-resumo-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
+  .central-barras { display: flex; align-items: flex-end; gap: 3px; height: 150px; border-bottom: 1px solid var(--borda); }
+  .central-barra-dia { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 1px; height: 100%; min-width: 0; }
+  .central-barra-dia span { flex: 1; max-width: 12px; border-radius: 3px 3px 0 0; min-height: 0; }
+  .central-barra-dia span.neg { opacity: .45; }
+  .central-es { display: flex; gap: 3px; height: 130px; }
+  .central-es-dia { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; min-width: 0; }
+  .central-es-dia .ent { width: 70%; max-width: 16px; background: var(--acento); border-radius: 3px 3px 0 0; }
+  .central-es-dia .sai { width: 70%; max-width: 16px; background: var(--erro); border-radius: 0 0 3px 3px; opacity: .75; }
+  .central-es-dia .sem { position: absolute; inset: 30% 15%; border-radius: 3px; background: repeating-linear-gradient(45deg, var(--borda) 0 2px, transparent 2px 4px); }
+  .central-es-dia::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--borda); }
+  .central-leitura { cursor: default; margin-bottom: 20px; }
+  .central-fatos { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 16px; }
+  .central-fatos div { display: flex; flex-direction: column; }
+  .central-fatos b { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .central-fatos small { font-size: 12px; color: var(--texto-suave); }
+  .central-tambem { margin: 14px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--texto-suave); }
+  .central-filtros { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .central-kcol-sub { font-size: 12px; color: var(--texto-suave); margin: -4px 4px 2px; line-height: 1.4; }
+  .central-kcapa { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; margin-bottom: 8px; }
+  .central-kroteiro { display: block; font-size: 12.5px; line-height: 1.45; color: var(--texto); background: var(--fundo-sutil); border-radius: 8px; padding: 9px 10px; margin-bottom: 8px; }
+  .central-kroteiro small { display: block; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); margin-bottom: 4px; }
+  .central-kfalta { display: block; font-size: 12px; color: var(--pill-atrasado); margin-top: 6px; line-height: 1.4; }
+  .central-ap { display: flex; gap: 6px; margin-top: 10px; }
+  .central-ap span { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 4px 10px; background: var(--fundo-sutil); color: var(--texto-suave); cursor: pointer; }
+  .central-ap span.on { background: var(--fundo-pill-hoje); color: var(--pill-hoje); }
+  .central-ap span.nao.on { background: var(--fundo-pill-atrasado); color: var(--pill-atrasado); }
+  .central-teste { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); background: var(--fundo-sutil); border-radius: 999px; padding: 1px 6px; vertical-align: 2px; }
+  .central-ideia { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; color: var(--texto); background: var(--fundo-sutil); border: 1px solid transparent; border-radius: 12px; padding: 10px 12px; resize: vertical; margin-bottom: 10px; }
+  .central-ideia:focus { outline: none; border-color: var(--acento); background: var(--branco); }
   .central-rot { font-size: 12px; font-weight: 600; color: var(--texto-suave); margin: 14px 0 6px; }
   .central-texto { white-space: pre-wrap; font-size: 14px; line-height: 1.55; background: var(--fundo-sutil); border-radius: 12px; padding: 12px 14px; max-height: 32vh; overflow: auto; }
   .central-pendencia { font-size: 13.5px; color: var(--pill-atrasado); background: var(--fundo-pill-atrasado); border-radius: 12px; padding: 10px 12px; margin: 8px 0 0; }
   .central-nota { font-size: 13px; color: var(--texto-suave); margin: 8px 0 0; }
   .central-imgs { display: flex; gap: 8px; overflow-x: auto; margin-top: 14px; padding-bottom: 4px; }
   .central-imgs img { height: 220px; border-radius: 10px; flex: 0 0 auto; }
-  @media (max-width: 780px) { .central-tabela th:nth-child(3), .central-tabela td:nth-child(3), .central-tabela th:nth-child(5), .central-tabela td:nth-child(5) { display: none; } }
+  @media (max-width: 1000px) { .central-redes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 780px) {
+    .central-tabela th:nth-child(n+4):not(:last-child), .central-tabela td:nth-child(n+4):not(:last-child) { display: none; }
+    .central-redes { grid-template-columns: 1fr 1fr; }
+    .central-fatos { gap: 18px; }
+  }
 </style>
 <!-- Aplica o tema salvo (claro/escuro) antes da página desenhar, sem flash. -->
 <script>
@@ -2461,26 +2530,20 @@
     <!-- ===================== ABA ROTEIROS ===================== -->
     <section class="aba" id="aba-central">
       <p class="portfolio-subtitulo" id="central-status">Carregando a sua Central…</p>
-      <div class="dash-stats" id="central-stats"></div>
-      <div class="dash-duo">
-        <div class="painel-branco dash-card central-card" id="central-meta"></div>
-        <div class="painel-branco dash-card central-card">
-          <div class="dash-card-cab"><h3 class="dash-h2">Agendados</h3><span class="dash-rot-s">no Metricool</span></div>
-          <div id="central-fila"></div>
-        </div>
+      <div class="subtabs" id="central-subtabs" hidden>
+        <button type="button" class="subtab-btn-central ativo" data-central-sub="visao">Visão geral</button>
+        <button type="button" class="subtab-btn-central" data-central-sub="instagram">Instagram</button>
+        <button type="button" class="subtab-btn-central" data-central-sub="tiktok">TikTok</button>
+        <button type="button" class="subtab-btn-central" data-central-sub="threads">Threads</button>
+        <button type="button" class="subtab-btn-central" data-central-sub="producao">Produção<span id="central-badge-producao"></span></button>
+        <button type="button" class="subtab-btn-central" data-central-sub="pautas">Pautas</button>
       </div>
-      <section class="dash-producao">
-        <div class="dash-sec-cab"><h3 class="dash-h2">Pautas do radar</h3><span class="dash-rot-s">copie o pedido e cole no Claude</span></div>
-        <div class="central-pautas" id="central-pautas"></div>
-      </section>
-      <section class="dash-producao">
-        <div class="dash-sec-cab"><h3 class="dash-h2">Quadro de produção</h3><span class="dash-rot-s">o seu conteúdo, do roteiro ao pronto</span></div>
-        <div class="dash-kanban" id="central-quadro"></div>
-      </section>
-      <div class="painel-branco dash-card central-card">
-        <div class="dash-card-cab"><h3 class="dash-h2">Melhores publicações</h3><span class="dash-rot-s">Instagram, TikTok e Threads</span></div>
-        <div id="central-publicacoes"></div>
-      </div>
+      <div class="central-painel ativa" id="central-sub-visao"></div>
+      <div class="central-painel" id="central-sub-instagram"></div>
+      <div class="central-painel" id="central-sub-tiktok"></div>
+      <div class="central-painel" id="central-sub-threads"></div>
+      <div class="central-painel" id="central-sub-producao"></div>
+      <div class="central-painel" id="central-sub-pautas"></div>
     </section>
 
     <section class="aba" id="aba-roteiros">
@@ -8133,34 +8196,87 @@
   // ---- Central de Conteúdo (números do Metricool, fila, pautas do radar e quadro) ----
   // Os dados vêm do Mac da Tali: meu-sistema/dashboard/enviar-para-adm.py grava em
   // central_pagina.dados (rodado pelo radar, seg a sex às 8h). Aqui só lê e desenha.
+  // Regras de leitura (iguais às da Central do Mac): cada rede e cada formato se compara
+  // com ele mesmo, pela MEDIANA (um viral infla a média); número que o Metricool não dá
+  // fica "–", nunca estimado.
   const CENTRAL_META = { alvo: 1000, minimo: 800, prazo: "2027-02-28" }; // meta de 90 dias (perfil.md)
   const CENTRAL_REDES = { ig: "Instagram", tk: "TikTok", th: "Threads", yt: "YouTube", li: "LinkedIn" };
-  let centralDados = null;
+  const CENTRAL_COR = { ig: "var(--acento)", tk: "var(--laranja)", th: "var(--azul)" };
+  const CENTRAL_DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const CENTRAL_MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const CHAVE_DESCARTE = "central-pautas-descartadas", CHAVE_APROVA = "central-aprovacoes";
+  let centralDados = null, centralSub = "visao", centralMes = null;
+  const centralEstado = { pubRede: "todas", pubOrdem: "normal", ativMetrica: "seguidores", quadroFiltro: "tudo", verDescartadas: false };
 
   function cEsc(t) {
     return String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
-  function cNum(n) { return n == null ? "–" : Number(n).toLocaleString("pt-BR"); }
+  function cNum(n) { return n == null || isNaN(n) ? "–" : Number(n).toLocaleString("pt-BR"); }
+  function cCompacto(n) {
+    n = Number(n || 0);
+    if (n >= 1000000) return (n / 1000000).toFixed(1).replace(".0", "").replace(".", ",") + " mi";
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(".0", "").replace(".", ",") + " mil";
+    return String(n);
+  }
+  function cDia(iso) { return new Date((iso || "").slice(0, 10) + "T12:00:00"); }
   function cData(iso) {
     if (!iso) return "";
-    const d = new Date(iso.length === 10 ? iso + "T12:00:00" : iso);
-    return d.toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "numeric" }).replace(".", "");
+    return cDia(iso).toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "numeric" }).replace(".", "");
   }
+  function cISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function cDiasDesde(iso) { return Math.max(0, Math.round((cDia(cISO(new Date())) - cDia(iso)) / 86400000)); }
   function cMediana(arr) {
-    const v = arr.filter(x => x != null).slice().sort((a, b) => a - b);
+    const v = arr.filter(x => x != null && !isNaN(x)).map(Number).sort((a, b) => a - b);
     if (!v.length) return null;
     const m = Math.floor(v.length / 2);
     return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
   }
-  function cUltimo(serie) { return (serie || []).filter(p => p.seguidores != null).slice(-1)[0] || null; }
-  function cGanhoSemana(serie) {
-    const lim = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
-    return (serie || []).filter(p => p.data >= lim && p.ganho != null).reduce((s, p) => s + p.ganho, 0);
-  }
+  function cPct(v) { return v == null ? "–" : (v > 0 ? "+" : "") + v + "%"; }
+  function cPlural(n, s, p) { return n === 1 ? s : (p || s + "s"); }
+  function cLerLS(k, padrao) { try { return JSON.parse(localStorage.getItem(k) || "null") || padrao; } catch (e) { return padrao; } }
+  function cGravarLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function cCopiar(texto, aviso) {
     const ok = () => mostrarToastFav(aviso);
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, ok);
     else { const t = document.createElement("textarea"); t.value = texto; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); ok(); }
+  }
+  function cUltimo(serie) { return (serie || []).filter(p => p.seguidores != null).slice(-1)[0] || null; }
+  function cSomaGanho(serie, dias) {
+    const lim = cISO(new Date(Date.now() - dias * 86400000));
+    return (serie || []).filter(p => p.data > lim && p.ganho != null).reduce((s, p) => s + p.ganho, 0);
+  }
+
+  // ---- os dados de cada rede, num formato só ----
+  function centralPosts() {
+    const D = centralDados, out = [];
+    (D.VIRADA_RESULTADOS || []).forEach(r => out.push({ rede: "ig", grupo: "ig-" + (r.tipo || "reel"), tipo: r.tipo === "carrossel" ? "Carrossel" : "Reel",
+      titulo: r.titulo, data: r.data, url: r.url, views: r.views, salvos: r.salvos, comentarios: r.comentarios, compart: r.compartilhamentos,
+      curtidas: null, seguidores: r.seguidores, publi: !!r.publi, inter: (r.comentarios || 0) + (r.compartilhamentos || 0) + (r.salvos || 0) }));
+    ((D.VIRADA_TIKTOK || {}).videos || []).forEach(v => out.push({ rede: "tk", grupo: "tk", tipo: "Vídeo", titulo: v.titulo, data: v.data, url: v.url,
+      views: v.views, curtidas: v.curtidas, comentarios: v.comentarios, compart: v.compartilhamentos, igUrl: v.igUrl, publi: !!v.publi,
+      inter: (v.curtidas || 0) + (v.comentarios || 0) + (v.compartilhamentos || 0) }));
+    ((D.VIRADA_THREADS || {}).posts || []).forEach(p => out.push({ rede: "th", grupo: "th", tipo: p.tipo === "video" ? "Vídeo" : "Texto", titulo: p.titulo,
+      data: p.data, url: p.url, views: p.views, curtidas: p.curtidas, comentarios: p.respostas, compart: p.reposts, igUrl: p.igUrl, publi: !!p.publi,
+      inter: (p.curtidas || 0) + (p.respostas || 0) + (p.reposts || 0) + (p.citacoes || 0) }));
+    const med = {};
+    out.forEach(p => { (med[p.grupo] = med[p.grupo] || []).push(p.views); });
+    Object.keys(med).forEach(g => { med[g] = { m: cMediana(med[g]), n: med[g].length }; });
+    out.forEach(p => {
+      const g = med[p.grupo];
+      p.vs = g.m && g.n > 1 ? Math.round((p.views / g.m - 1) * 100) : null;
+      p.recente = true; // o radar já grava só o período (30 dias); igual à Central do Mac
+    });
+    return out;
+  }
+  function centralSeries() {
+    const D = centralDados;
+    return { ig: (D.VIRADA_SEGUIDORES || {}).serie || [], tk: (D.VIRADA_TIKTOK || {}).seguidores || [], th: (D.VIRADA_THREADS || {}).seguidores || [] };
+  }
+  function centralRedesAtivas() {
+    const D = centralDados, r = ["ig"];
+    if (D.VIRADA_TIKTOK) r.push("tk");
+    if (D.VIRADA_THREADS) r.push("th");
+    return r;
   }
 
   async function carregarCentral() {
@@ -8174,164 +8290,494 @@
     centralDados = data.dados;
     const quando = new Date(data.atualizado_em).toLocaleString("pt-BR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
     status.textContent = "Números do Metricool, posts agendados e pautas do radar. Atualizado " + quando + ".";
+    document.getElementById("central-subtabs").hidden = false;
     renderCentral();
   }
 
   function renderCentral() {
-    const D = centralDados;
-    const ig = (D.VIRADA_SEGUIDORES && D.VIRADA_SEGUIDORES.serie) || [];
-    const tk = (D.VIRADA_TIKTOK && D.VIRADA_TIKTOK.seguidores) || [];
-    const th = (D.VIRADA_THREADS && D.VIRADA_THREADS.seguidores) || [];
-    const fila = (D.VIRADA_FILA || []).slice().sort((a, b) => (a.data || "") < (b.data || "") ? -1 : 1);
+    if (!centralDados) return;
+    document.querySelectorAll("#central-subtabs [data-central-sub]").forEach(b => b.classList.toggle("ativo", b.dataset.centralSub === centralSub));
+    document.querySelectorAll(".central-painel").forEach(p => p.classList.toggle("ativa", p.id === "central-sub-" + centralSub));
+    const qtdProd = (centralDados.VIRADA_PRODUCAO || []).length;
+    const badge = document.getElementById("central-badge-producao");
+    if (badge) badge.textContent = qtdProd ? " " + qtdProd : "";
+    ({ visao: renderCentralVisao, instagram: renderCentralInstagram, tiktok: () => renderCentralRede("tk"), threads: () => renderCentralRede("th"),
+      producao: renderCentralQuadro, pautas: renderCentralPautas })[centralSub]();
+  }
+  document.querySelectorAll("#central-subtabs [data-central-sub]").forEach(b => b.addEventListener("click", () => { centralSub = b.dataset.centralSub; renderCentral(); }));
+  function centralIr(sub) { centralSub = sub; renderCentral(); document.querySelector(".conteudo").scrollTo({ top: 0, behavior: "smooth" }); }
 
-    // Cartões do topo
-    const stat = (rot, num, sub) => '<div class="dash-stat central-stat"><span class="dash-stat-rot">' + rot + "</span><b>" + num + "</b><small>" + sub + "</small></div>";
-    const ganho = s => { const g = cGanhoSemana(s); return (g > 0 ? "+" : "") + g + " esta semana"; };
-    const prox = fila[0];
-    document.getElementById("central-stats").innerHTML =
-      stat("Instagram", cNum((cUltimo(ig) || {}).seguidores), "seguidores · " + ganho(ig)) +
-      stat("TikTok", cNum((cUltimo(tk) || {}).seguidores), "seguidores · " + ganho(tk)) +
-      stat("Threads", cNum((cUltimo(th) || {}).seguidores), th.length > 1 ? "seguidores · " + ganho(th) : "seguidores · começando agora") +
-      stat("Próximo post", prox ? cEsc(prox.quandoData || cData(prox.data)) : "–",
-        prox ? cEsc([prox.quandoHora, prox.titulo].filter(Boolean).join(" · ")) : "nada agendado ainda");
+  // =================== VISÃO GERAL ===================
+  function renderCentralVisao() {
+    const posts = centralPosts(), S = centralSeries(), redes = centralRedesAtivas();
+    const rec = posts.filter(p => p.recente);
+    const alcance = rec.reduce((s, p) => s + (p.views || 0), 0);
+    const porRede = r => rec.filter(p => p.rede === r).reduce((s, p) => s + (p.views || 0), 0);
+    const divisao = redes.map(r => [r, porRede(r)]).filter(x => x[1] > 0)
+      .map(x => Math.round(x[1] / (alcance || 1) * 100) + "% no " + CENTRAL_REDES[x[0]]).join(", ");
+    const totalSeg = redes.reduce((s, r) => s + ((cUltimo(S[r]) || {}).seguidores || 0), 0);
+    const ganho30 = redes.reduce((s, r) => s + cSomaGanho(S[r], 30), 0);
+    const ganho7 = redes.reduce((s, r) => s + cSomaGanho(S[r], 7), 0);
+    const inter = rec.reduce((s, p) => s + (p.inter || 0), 0);
+    const stat = (rot, num, sub, ir) => '<div class="dash-stat central-stat"' + (ir ? ' data-central-ir="' + ir + '" role="button" tabindex="0"' : "") +
+      '><span class="dash-stat-rot">' + rot + "</span><b>" + num + "</b><small>" + sub + "</small></div>";
+    const fila = (centralDados.VIRADA_FILA || []).slice().sort((a, b) => (a.data || "") < (b.data || "") ? -1 : 1);
 
-    renderCentralMeta(ig);
-    renderCentralFila(fila);
-    renderCentralPautas(D.VIRADA_PAUTAS || {});
-    renderCentralQuadro(D.VIRADA_PRODUCAO || []);
-    renderCentralPublicacoes(D);
+    const pautas = centralPautasVisiveis();
+    const pd = pautas[0];
+    const pautaDia = pd ? '<div class="dash-proxima central-pauta-dia"><p class="dash-proxima-rot">Pauta do dia · ' + cEsc((pd.p.origem || {}).fonte || "") + "</p>" +
+      '<p class="dash-proxima-t">' + cEsc(pd.p.titulo) + '</p><p class="dash-proxima-s">' + cEsc(pd.p.porqueAgora || pd.p.angulo || "") + "</p>" +
+      '<div class="central-acoes"><button type="button" class="botao botao-principal" id="central-pd-copiar">Copiar pedido pro Claude</button>' +
+      '<button type="button" class="botao botao-secundario" data-central-ir="pautas">Ver todas</button></div></div>' : "";
+
+    const redeCard = r => {
+      const u = cUltimo(S[r]); const g = cSomaGanho(S[r], 7);
+      return '<button type="button" class="painel-branco central-rede" data-central-ir="' + ({ ig: "instagram", tk: "tiktok", th: "threads" })[r] + '">' +
+        '<span class="central-rede-nome"><i style="background:' + CENTRAL_COR[r] + '"></i>' + CENTRAL_REDES[r] + "</span>" +
+        "<b>" + cNum(u && u.seguidores) + "</b><small>" + ((S[r] || []).length > 1 ? (g > 0 ? "+" : "") + g + " esta semana" : "começando agora") + "</small></button>";
+    };
+
+    document.getElementById("central-sub-visao").innerHTML =
+      '<div class="dash-stats">' +
+      stat("Alcance no período", cCompacto(alcance), divisao || "views das publicações do período") +
+      stat("Pessoas te seguindo", cNum(totalSeg), (ganho30 > 0 ? "+" : "") + ganho30 + " em 30 dias, somando as redes") +
+      stat("Novos na semana", (ganho7 > 0 ? "+" : "") + ganho7, "média de " + cNum(Math.round(ganho7 / 7 * 10) / 10) + " por dia") +
+      stat("Interações no período", cNum(inter), alcance ? Math.round(inter / alcance * 1000) + " a cada 1.000 views" : "comentários, salvos, compartilhamentos e curtidas") +
+      "</div>" +
+      '<div class="dash-duo">' + (pautaDia || '<div></div>') +
+      '<div class="central-redes">' + redes.map(redeCard).join("") + "</div></div>" +
+      '<div class="dash-duo">' +
+      '<div class="painel-branco dash-card central-card"><div class="dash-card-cab"><h3 class="dash-h2">Melhores publicações</h3>' +
+      '<div class="dash-seg" id="central-pub-ordem"><button type="button" data-v="normal">Acima do normal</button><button type="button" data-v="views">Mais views</button></div></div>' +
+      '<div class="dash-seg central-seg-redes" id="central-pub-rede"><button type="button" data-v="todas">Todas</button>' + redes.map(r => '<button type="button" data-v="' + r + '">' + CENTRAL_REDES[r] + "</button>").join("") + "</div>" +
+      '<div id="central-pub-lista"></div></div>' +
+      '<div class="dash-dir"><div class="painel-branco dash-card central-card" id="central-agenda"></div>' +
+      '<div class="painel-branco dash-card central-card" id="central-seguidores"></div></div></div>' +
+      '<div class="painel-branco dash-card central-card"><div class="dash-card-cab"><h3 class="dash-h2">Atividade da audiência</h3>' +
+      '<div class="dash-seg" id="central-ativ"><button type="button" data-v="seguidores">Seguidores ganhos</button><button type="button" data-v="views">Views do que saiu no dia</button></div></div>' +
+      '<div id="central-ativ-graf"></div></div>' +
+      '<div class="dash-duo central-duo-baixo"><div class="painel-branco dash-card central-card" id="central-matriz"></div>' +
+      '<div class="painel-branco dash-card central-card"><div class="dash-card-cab"><h3 class="dash-h2">Assistente de pauta</h3></div>' +
+      '<p class="central-p">Teve uma ideia? Escreve do seu jeito. Eu monto o pedido pro motor e copio, é só colar no Claude.</p>' +
+      '<textarea class="central-ideia" id="central-ideia" rows="3" placeholder="Ex.: os 3 erros de quem está começando no UGC"></textarea>' +
+      '<button type="button" class="botao botao-principal" id="central-ideia-btn" disabled>Montar pedido e copiar</button></div></div>';
+
+    const sec = document.getElementById("central-sub-visao");
+    sec.querySelectorAll("[data-central-ir]").forEach(b => b.addEventListener("click", () => centralIr(b.dataset.centralIr)));
+    if (pd) document.getElementById("central-pd-copiar").onclick = () => cCopiar(pd.p.inputPronto || "", "Pedido copiado. É só colar no Claude.");
+    const seg = (id, chave, fn) => {
+      const el = document.getElementById(id);
+      el.querySelectorAll("button").forEach(b => {
+        b.classList.toggle("ativo", b.dataset.v === centralEstado[chave]);
+        b.onclick = () => { centralEstado[chave] = b.dataset.v; el.querySelectorAll("button").forEach(x => x.classList.toggle("ativo", x === b)); fn(); };
+      });
+    };
+    seg("central-pub-ordem", "pubOrdem", () => renderCentralMelhores(posts));
+    seg("central-pub-rede", "pubRede", () => renderCentralMelhores(posts));
+    seg("central-ativ", "ativMetrica", () => renderCentralAtividade(posts, S, redes));
+    renderCentralMelhores(posts);
+    renderCentralAgenda(posts, fila);
+    renderCentralSeguidoresCard(S, redes);
+    renderCentralAtividade(posts, S, redes);
+    renderCentralMatriz(posts);
+    const ta = document.getElementById("central-ideia"), bt = document.getElementById("central-ideia-btn");
+    ta.oninput = () => { bt.disabled = !ta.value.trim(); };
+    bt.onclick = () => cCopiar("Roda o motor com esta ideia: " + ta.value.trim() + ". O que for público, busca sozinho. O que só eu sei, deixa de fora ou monta como exemplo genérico. Não me faz pergunta: decide o que tem padrão e me mostra cada decisão em uma linha.",
+      "Pedido copiado. É só colar no Claude.");
   }
 
-  function renderCentralMeta(serie) {
-    const atual = (cUltimo(serie) || {}).seguidores || 0;
-    const pct = Math.min(100, Math.round(atual / CENTRAL_META.alvo * 100));
-    const dias = Math.max(1, Math.ceil((new Date(CENTRAL_META.prazo + "T23:59:59") - new Date()) / 86400000));
-    const falta = Math.max(0, CENTRAL_META.alvo - atual);
-    const porSemana = Math.ceil(falta / (dias / 7));
-    const [a, m, d] = CENTRAL_META.prazo.split("-");
-    let grafico = "";
-    const pts = serie.filter(p => p.seguidores != null);
-    if (pts.length > 1) {
-      const vals = pts.map(p => p.seguidores), min = Math.min(...vals), max = Math.max(...vals), amp = Math.max(1, max - min);
-      const W = 600, H = 90;
-      const xy = pts.map((p, i) => [Math.round(i / (pts.length - 1) * W), Math.round(H - 8 - (p.seguidores - min) / amp * (H - 24))]);
-      grafico = '<svg class="central-graf" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-label="Seguidores do Instagram por dia">' +
-        '<polyline points="' + xy.map(p => p.join(",")).join(" ") + '" /></svg>' +
-        '<div class="central-graf-eixo"><span>' + cData(pts[0].data) + "</span><span>" + cData(pts[pts.length - 1].data) + "</span></div>";
+  function renderCentralMelhores(posts) {
+    let lista = posts.filter(p => !p.publi && (centralEstado.pubRede === "todas" || p.rede === centralEstado.pubRede));
+    lista.sort(centralEstado.pubOrdem === "views" ? (a, b) => b.views - a.views
+      : (a, b) => (b.vs == null ? -999 : b.vs) - (a.vs == null ? -999 : a.vs) || b.views - a.views);
+    const alvo = document.getElementById("central-pub-lista");
+    if (!lista.length) { alvo.innerHTML = '<p class="texto-vazio">Nada publicado nessa rede no período.</p>'; return; }
+    alvo.innerHTML = '<table class="tabela central-tabela"><thead><tr><th>Publicação</th><th>Rede</th><th>Views</th><th>Interações</th><th>vs. o comum</th></tr></thead><tbody>' +
+      lista.slice(0, 8).map(p => "<tr><td>" + centralLinkPost(p) + '<small class="central-sub">' + p.tipo + " · " + cData(p.data) + "</small></td><td>" +
+        CENTRAL_REDES[p.rede] + "</td><td>" + cNum(p.views) + "</td><td>" + cNum(p.inter) + "</td><td>" + centralVs(p.vs) + "</td></tr>").join("") +
+      "</tbody></table>" + '<p class="central-legenda-tab">"vs. o comum" compara cada post com um post típico da mesma rede e do mesmo formato. Publi fica de fora.</p>';
+  }
+  function centralLinkPost(p) { return p.url ? '<a href="' + cEsc(p.url) + '" target="_blank" rel="noopener">' + cEsc(p.titulo) + "</a>" : cEsc(p.titulo); }
+  function centralVs(v) { return v == null ? '<span class="central-vs">–</span>' : '<span class="central-vs ' + (v >= 30 ? "sobe" : v < -20 ? "desce" : "") + '">' + cPct(v) + "</span>"; }
+
+  function renderCentralAgenda(posts, fila) {
+    const hoje = new Date();
+    if (!centralMes) centralMes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+    const ano = centralMes.getFullYear(), mes = centralMes.getMonth();
+    const primeiro = new Date(ano, mes, 1).getDay(), dias = new Date(ano, mes + 1, 0).getDate();
+    const agPorDia = {}, pubPorDia = {};
+    fila.forEach(f => { if (f.data) (agPorDia[f.data] = agPorDia[f.data] || []).push(f); });
+    posts.forEach(p => { if (p.data) (pubPorDia[p.data] = pubPorDia[p.data] || []).push(p); });
+    let cel = "";
+    for (let i = 0; i < primeiro; i++) cel += "<span></span>";
+    for (let d = 1; d <= dias; d++) {
+      const iso = ano + "-" + String(mes + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      const pubs = pubPorDia[iso] || [], ags = agPorDia[iso] || [];
+      const pontos = [...new Set(pubs.map(p => p.rede))].map(r => '<i style="background:' + CENTRAL_COR[r] + '"></i>').join("");
+      cel += '<button type="button" class="central-dia' + (iso === cISO(hoje) ? " hoje" : "") + (ags.length ? " agendado" : "") + '" data-dia="' + iso + '">' +
+        d + '<span class="central-pontos">' + pontos + "</span></button>";
     }
-    document.getElementById("central-meta").innerHTML =
-      '<div class="dash-card-cab"><h3 class="dash-h2">Rumo aos 1.000</h3><span class="dash-pill dash-pill-marca">' + pct + "%</span></div>" +
-      '<p class="central-meta-num"><b>' + cNum(atual) + "</b> de " + cNum(CENTRAL_META.alvo) + " seguidores no Instagram</p>" +
+    const alvo = document.getElementById("central-agenda");
+    alvo.innerHTML = '<div class="dash-card-cab"><h3 class="dash-h2">Agenda</h3><div class="central-mes-nav">' +
+      '<button type="button" class="botao botao-secundario" data-mes="-1" aria-label="Mês anterior">‹</button><span>' + CENTRAL_MESES[mes] + " " + ano + "</span>" +
+      '<button type="button" class="botao botao-secundario" data-mes="1" aria-label="Próximo mês">›</button></div></div>' +
+      '<div class="central-cal">' + ["D", "S", "T", "Q", "Q", "S", "S"].map(x => "<b>" + x + "</b>").join("") + cel + "</div>" +
+      '<p class="central-cal-leg"><span class="central-leg-ag"></span>agendado <i style="background:var(--acento)"></i>publicado (cor da rede)</p>' +
+      '<div id="central-dia-info"></div>';
+    alvo.querySelectorAll("[data-mes]").forEach(b => b.onclick = () => { centralMes = new Date(ano, mes + +b.dataset.mes, 1); renderCentralAgenda(posts, fila); });
+    const info = iso => {
+      const ags = agPorDia[iso] || [], pubs = pubPorDia[iso] || [];
+      const linhas = ags.map(f => '<div class="dash-rot central-linha"><span class="dash-rot-txt"><span class="dash-rot-t">' + cEsc(f.titulo) + '</span><span class="dash-rot-s">' +
+          cEsc([f.formato, (f.redes || []).map(r => CENTRAL_REDES[r] || r).join(" · ")].filter(Boolean).join(" · ")) + '</span></span><span class="dash-pill dash-pill-hoje">' +
+          cEsc(f.quandoHora || "agendado") + "</span></div>")
+        .concat(pubs.map(p => '<div class="dash-rot central-linha"><span class="dash-rot-txt"><span class="dash-rot-t">' + centralLinkPost(p) + '</span><span class="dash-rot-s">' +
+          p.tipo + " · " + cNum(p.views) + ' views</span></span><span class="dash-pill dash-pill-normal">' + CENTRAL_REDES[p.rede] + "</span></div>"));
+      let txt = linhas.join("");
+      if (!txt) {
+        const prox = fila.filter(f => f.data >= iso)[0];
+        txt = '<p class="texto-vazio">Nada agendado nem publicado neste dia.' + (prox ? " Próximo agendado: " + cEsc(prox.titulo) + ", " + cData(prox.data) + "." : "") + "</p>";
+      }
+      document.getElementById("central-dia-info").innerHTML = '<p class="central-rot">' + cData(iso) + "</p>" + txt;
+      alvo.querySelectorAll(".central-dia").forEach(b => b.classList.toggle("sel", b.dataset.dia === iso));
+    };
+    alvo.querySelectorAll("[data-dia]").forEach(b => b.onclick = () => info(b.dataset.dia));
+    info(mes === hoje.getMonth() && ano === hoje.getFullYear() ? cISO(hoje) : ano + "-" + String(mes + 1).padStart(2, "0") + "-01");
+  }
+
+  function renderCentralSeguidoresCard(S, redes) {
+    const vals = redes.map(r => [r, (cUltimo(S[r]) || {}).seguidores || 0]);
+    const total = vals.reduce((s, x) => s + x[1], 0) || 1;
+    const ig7 = S.ig.filter(p => p.data > cISO(new Date(Date.now() - 7 * 86400000)) && p.entraram != null && p.sairam != null);
+    const ent = ig7.reduce((s, p) => s + p.entraram, 0), sai = ig7.reduce((s, p) => s + p.sairam, 0);
+    const ganho7 = redes.reduce((s, r) => s + cSomaGanho(S[r], 7), 0);
+    document.getElementById("central-seguidores").innerHTML =
+      '<div class="dash-card-cab"><h3 class="dash-h2">Seguidores</h3></div>' +
+      '<p class="central-meta-num"><b>' + cNum(total) + "</b> somando " + vals.filter(x => x[1]).length + " redes</p>" +
+      '<div class="central-split">' + vals.filter(x => x[1]).map(x => '<span style="flex:' + x[1] + ";background:" + CENTRAL_COR[x[0]] + '"></span>').join("") + "</div>" +
+      '<div class="central-split-leg">' + vals.filter(x => x[1]).map(x => '<span><i style="background:' + CENTRAL_COR[x[0]] + '"></i>' + CENTRAL_REDES[x[0]] + " " + Math.round(x[1] / total * 100) + "%</span>").join("") + "</div>" +
+      '<div class="dash-fat-resumo central-resumo-2"><div class="dash-fat-item"><span>Novos na semana</span><b>' + (ganho7 > 0 ? "+" : "") + ganho7 + "</b><small>todas as redes</small></div>" +
+      '<div class="dash-fat-item"><span>Saem a cada 100 que entram</span><b>' + (ent ? Math.round(sai / ent * 100) : "–") + "</b><small>Instagram, 7 dias</small></div></div>";
+  }
+
+  function renderCentralAtividade(posts, S, redes) {
+    const dias = [];
+    for (let i = 29; i >= 0; i--) dias.push(cISO(new Date(Date.now() - i * 86400000)));
+    const val = (r, iso) => {
+      if (centralEstado.ativMetrica === "views") return posts.filter(p => p.rede === r && p.data === iso).reduce((s, p) => s + (p.views || 0), 0);
+      const pt = (S[r] || []).find(p => p.data === iso); return pt && pt.ganho != null ? pt.ganho : 0;
+    };
+    const dados = dias.map(iso => ({ iso, v: redes.map(r => [r, val(r, iso)]) }));
+    const usados = dados.filter(d => d.v.some(x => x[1] !== 0));
+    const alvo = document.getElementById("central-ativ-graf");
+    if (!usados.length) { alvo.innerHTML = '<p class="texto-vazio">Ainda sem dados nos últimos 30 dias.</p>'; return; }
+    const inicio = dados.findIndex(d => d === usados[0]);
+    const janela = dados.slice(Math.max(0, inicio - 1));
+    const max = Math.max(1, ...janela.map(d => Math.max(...d.v.map(x => Math.abs(x[1])))));
+    const temNeg = janela.some(d => d.v.some(x => x[1] < 0));
+    let pico = null;
+    janela.forEach(d => d.v.forEach(x => { if (!pico || x[1] > pico.v) pico = { v: x[1], iso: d.iso, r: x[0] }; }));
+    alvo.innerHTML = '<div class="central-barras' + (temNeg ? " com-neg" : "") + '">' + janela.map(d => '<div class="central-barra-dia" title="' + cData(d.iso) + ": " +
+        d.v.map(x => CENTRAL_REDES[x[0]] + " " + (x[1] > 0 && centralEstado.ativMetrica === "seguidores" ? "+" : "") + cNum(x[1])).join(", ") + '">' +
+        d.v.map(x => '<span class="' + (x[1] < 0 ? "neg" : "") + '" style="height:' + Math.round(Math.abs(x[1]) / max * 100) + "%;background:" + CENTRAL_COR[x[0]] + '"></span>').join("") +
+        "</div>").join("") + "</div>" +
+      '<div class="central-graf-eixo"><span>' + cData(janela[0].iso) + "</span><span>" + cData(janela[janela.length - 1].iso) + "</span></div>" +
+      '<p class="central-cal-leg">' + redes.map(r => '<i style="background:' + CENTRAL_COR[r] + '"></i>' + CENTRAL_REDES[r]).join(" ") +
+      (pico && pico.v > 0 ? ' · Pico: ' + (centralEstado.ativMetrica === "seguidores" ? "+" + pico.v + " seguidores" : cNum(pico.v) + " views") + " no " + CENTRAL_REDES[pico.r] + ", " + cData(pico.iso) : "") +
+      " · passe o mouse nas barras pra ver cada dia</p>";
+  }
+
+  function renderCentralMatriz(posts) {
+    const alvo = document.getElementById("central-matriz");
+    const ig = posts.filter(p => p.rede === "ig");
+    const linhas = ig.map(p => ({ ig: p, outros: posts.filter(o => o.rede !== "ig" && o.igUrl && o.igUrl === p.url) })).filter(l => l.outros.length);
+    alvo.innerHTML = '<div class="dash-card-cab"><h3 class="dash-h2">Cada assunto em cada rede</h3></div>' + (linhas.length
+      ? '<table class="tabela central-tabela"><thead><tr><th>Assunto</th><th>Instagram</th><th>TikTok</th><th>Threads</th></tr></thead><tbody>' +
+        linhas.map(l => { const c = r => { const o = r === "ig" ? l.ig : l.outros.find(x => x.rede === r); return o ? cCompacto(o.views) + " " + centralVs(o.vs) : "–"; };
+          return "<tr><td>" + cEsc(l.ig.titulo) + "</td><td>" + c("ig") + "</td><td>" + c("tk") + "</td><td>" + c("th") + "</td></tr>"; }).join("") + "</tbody></table>"
+      : '<p class="central-p">Quando o mesmo vídeo sair no Instagram e no TikTok (ou o mesmo assunto no Threads), ele aparece aqui lado a lado, pra você ver em qual rede o assunto rendeu mais.</p>');
+  }
+
+  // =================== INSTAGRAM ===================
+  function centralLeituras(ig) {
+    const out = [];
+    if (ig.length < 3) return out;
+    const total = ig.reduce((s, p) => s + p.views, 0);
+    const ord = ig.slice().sort((a, b) => b.views - a.views), top = ord[0];
+    const med = cMediana(ig.map(p => p.views)), media = total / ig.length;
+    const ultimo = ig.slice().sort((a, b) => (b.data > a.data ? 1 : -1))[0];
+    const semPost = cDiasDesde(ultimo.data);
+    const pctTop = Math.round(top.views / (total || 1) * 100);
+    if (pctTop >= 25) {
+      const outros = ig.length - 1, mOut = Math.round((total - top.views) / (outros || 1));
+      out.push({ peso: 60 + pctTop / 2, rot: "O que sustenta a sua conta", titulo: "Um post sozinho é " + pctTop + "% das suas views",
+        sub: cEsc(top.titulo) + " fez " + cNum(top.views) + " views. As outras " + outros + " publicações somam " + cCompacto(total - top.views) + ", uma média de " + cNum(mOut) +
+          " cada. O que decide o seu mês não é publicar mais, é repetir o mecanismo que fez esse aqui funcionar. Enquanto ele não tiver uma parte 2, esse resultado fica parado.",
+        fatos: [[cNum(top.views), "views do maior"], [pctTop + "%", "do total do período"], [cNum(mOut), "média dos outros " + outros]], curto: "Um post sozinho é " + pctTop + "% das suas views." });
+    }
+    if (semPost >= 4) out.push({ peso: 55 + semPost * 3, rot: "Ritmo de publicação", titulo: semPost + " dias sem publicar no Instagram",
+      sub: "A última publicação foi " + cData(ultimo.data) + ". O algoritmo mostra mais quem aparece com constância, e constância é um dos 3 sinais que a marca olha.",
+      fatos: [[semPost, "dias desde o último post"], [ig.length, "posts em 30 dias"]], curto: semPost + " dias desde a última publicação." });
+    const conversa = ig.slice().sort((a, b) => (b.comentarios || 0) - (a.comentarios || 0))[0];
+    if (conversa && conversa.comentarios >= 3) out.push({ peso: 50 + conversa.comentarios, rot: "Onde a conversa acontece", titulo: conversa.comentarios + " comentários num post só",
+      sub: cEsc(conversa.titulo) + " foi o que mais puxou conversa. Pergunta no fim e assunto que a pessoa vive costumam ser o motivo: vale repetir a estrutura.",
+      fatos: [[conversa.comentarios, "comentários"], [cNum(conversa.views), "views"]], curto: "O post com mais conversa teve " + conversa.comentarios + " comentários." });
+    if (med && media / med >= 1.3) out.push({ peso: 45, rot: "Como ler os seus números", titulo: "A sua média está " + (Math.round(media / med * 10) / 10).toString().replace(".", ",") + "x maior que a realidade",
+      sub: "Um post fora da curva puxa a média pra cima. O seu post comum fica em " + cNum(Math.round(med)) + " views: é com ele que cada publicação nova deve ser comparada.",
+      fatos: [[cNum(Math.round(media)), "média"], [cNum(Math.round(med)), "post comum (mediana)"]], curto: "Seu post comum fica em " + cNum(Math.round(med)) + " views." });
+    const porDia = {};
+    ig.forEach(p => { const d = cDia(p.data).getDay(); (porDia[d] = porDia[d] || []).push(p.views); });
+    const melhorDia = Object.keys(porDia).map(d => [d, cMediana(porDia[d]), porDia[d].length]).sort((a, b) => b[1] - a[1])[0];
+    if (melhorDia && Object.keys(porDia).length >= 3) out.push({ peso: 40, rot: "Quando você posta", titulo: "A " + CENTRAL_DIAS[melhorDia[0]] + " é o seu melhor dia",
+      sub: "Os posts de " + CENTRAL_DIAS[melhorDia[0]] + " ficam em " + cNum(Math.round(melhorDia[1])) + " views, no comum. Com poucos posts ainda é pista, não regra.",
+      fatos: [[cNum(Math.round(melhorDia[1])), "views no comum"], [melhorDia[2], cPlural(melhorDia[2], "post")]], curto: "A " + CENTRAL_DIAS[melhorDia[0]] + " é o seu melhor dia." });
+    const corte = Math.max(1000, med * 3), virais = ig.filter(p => p.views >= corte);
+    out.push(virais.length
+      ? { peso: 35 + virais.length * 10, rot: "Como você está agora", titulo: virais.length + " " + cPlural(virais.length, "viral", "virais") + " nos últimos 30 dias", sub: "Passaram de " + cCompacto(corte) + " views.", fatos: [], curto: virais.length + " " + cPlural(virais.length, "viral", "virais") + " no período." }
+      : { peso: 20, rot: "Como você está agora", titulo: "Sua base está em " + cNum(Math.round(med)) + " views por publicação", sub: "", fatos: [], curto: "Nenhuma publicação passou do corte de viral (" + cCompacto(corte) + ") no período." });
+    return out.sort((a, b) => b.peso - a.peso);
+  }
+
+  function renderCentralInstagram() {
+    const posts = centralPosts().filter(p => p.rede === "ig");
+    const rec = posts.filter(p => p.recente);
+    const S = centralSeries().ig;
+    const leit = centralLeituras(rec);
+    const L = leit[0];
+    const hero = L ? '<div class="dash-proxima central-leitura"><p class="dash-proxima-rot">Leitura do dia · ' + L.rot + '</p><p class="dash-proxima-t">' + cEsc(L.titulo) + "</p>" +
+      (L.sub ? '<p class="dash-proxima-s">' + L.sub + "</p>" : "") +
+      (L.fatos.length ? '<div class="central-fatos">' + L.fatos.map(f => "<div><b>" + f[0] + "</b><small>" + f[1] + "</small></div>").join("") + "</div>" : "") +
+      (leit.length > 1 ? '<ul class="central-tambem">' + leit.slice(1, 3).map(x => "<li>" + cEsc(x.curto) + "</li>").join("") + "</ul>" : "") + "</div>"
+      : '<p class="texto-vazio">A leitura do dia aparece quando houver pelo menos 3 publicações no período.</p>';
+
+    // meta
+    const atual = (cUltimo(S) || {}).seguidores || 0;
+    const pct = Math.min(100, Math.round(atual / CENTRAL_META.alvo * 1000) / 10);
+    const diasPrazo = Math.max(1, Math.ceil((new Date(CENTRAL_META.prazo + "T23:59:59") - new Date()) / 86400000));
+    const falta = Math.max(0, CENTRAL_META.alvo - atual);
+    const parada = Math.min(CENTRAL_META.alvo, (Math.floor(atual / 100) + 1) * 100);
+    const s7 = S.filter(p => p.data > cISO(new Date(Date.now() - 7 * 86400000)) && p.ganho != null);
+    const saldoDia = s7.length ? s7.reduce((s, p) => s + p.ganho, 0) / s7.length : 0;
+    const melhor = s7.reduce((m, p) => Math.max(m, p.ganho), 0);
+    const diasParada = saldoDia > 0 ? Math.ceil((parada - atual) / saldoDia) : null;
+    const [, mm, dd] = CENTRAL_META.prazo.split("-");
+    const meta = '<div class="dash-card-cab"><h3 class="dash-h2">Rumo aos 1.000</h3><span class="dash-pill dash-pill-marca">' + String(pct).replace(".", ",") + "%</span></div>" +
+      '<p class="central-meta-num"><b>' + cNum(atual) + "</b> de " + cNum(CENTRAL_META.alvo) + " seguidores · faltam " + cNum(falta) + "</p>" +
       '<div class="barra-progresso-fundo central-barra"><div class="barra-progresso" style="width:' + pct + '%"></div></div>' +
       '<div class="dash-fat-resumo">' +
-      '<div class="dash-fat-item"><span>Faltam</span><b>' + cNum(falta) + "</b><small>seguidores</small></div>" +
-      '<div class="dash-fat-item"><span>Ritmo pra chegar</span><b>' + cNum(porSemana) + "</b><small>por semana</small></div>" +
-      '<div class="dash-fat-item"><span>Prazo</span><b>' + d + "/" + m + "</b><small>" + dias + " dias · mínimo " + cNum(CENTRAL_META.minimo) + "</small></div>" +
-      "</div>" + grafico;
+      '<div class="dash-fat-item"><span>Próxima parada</span><b>' + cNum(parada) + "</b><small>faltam " + cNum(parada - atual) + (diasParada ? " · ~" + diasParada + " dias no ritmo de agora" : "") + "</small></div>" +
+      '<div class="dash-fat-item"><span>Saldo por dia</span><b>' + (saldoDia > 0 ? "+" : "") + String(Math.round(saldoDia * 10) / 10).replace(".", ",") + "</b><small>últimos 7 dias · melhor dia +" + melhor + "</small></div>" +
+      '<div class="dash-fat-item"><span>Pra chegar até ' + dd + "/" + mm + "</span><b>" + cNum(Math.ceil(falta / (diasPrazo / 7))) + "</b><small>por semana · mínimo " + cNum(CENTRAL_META.minimo) + "</small></div></div>";
+
+    // entraram e saíram
+    const es = S.filter(p => p.data > cISO(new Date(Date.now() - 30 * 86400000)));
+    const comES = es.filter(p => p.entraram != null && p.sairam != null);
+    const ent = comES.reduce((s, p) => s + p.entraram, 0), sai = comES.reduce((s, p) => s + p.sairam, 0);
+    const saldo = es.reduce((s, p) => s + (p.ganho || 0), 0);
+    const maxES = Math.max(1, ...es.map(p => Math.max(p.entraram || 0, p.sairam || 0, Math.abs(p.ganho || 0))));
+    const piorDia = comES.slice().sort((a, b) => b.sairam - a.sairam)[0];
+    const barrasES = es.length ? '<div class="central-es">' + es.map(p => '<div class="central-es-dia" title="' + cData(p.data) + ": entraram " + cNum(p.entraram) + ", saíram " + cNum(p.sairam) + ", saldo " + cPct(p.ganho).replace("%", "") + '">' +
+        '<span class="ent" style="height:' + Math.round((p.entraram || 0) / maxES * 50) + '%"></span><span class="sai" style="height:' + Math.round((p.sairam || 0) / maxES * 50) + '%"></span>' +
+        (p.entraram == null ? '<span class="sem"></span>' : "") + "</div>").join("") + "</div>" +
+        '<div class="central-graf-eixo"><span>' + cData(es[0].data) + "</span><span>" + cData(es[es.length - 1].data) + "</span></div>" : "";
+    const es_html = '<div class="dash-card-cab"><h3 class="dash-h2">Quem entrou e quem saiu</h3><span class="dash-rot-s">por dia, no Instagram</span></div>' + barrasES +
+      '<p class="central-cal-leg"><i style="background:var(--acento)"></i>entraram <i style="background:var(--erro)"></i>saíram <span class="central-leg-sem"></span>o Instagram ainda não liberou</p>' +
+      '<div class="dash-fat-resumo"><div class="dash-fat-item"><span>Entraram</span><b>+' + cNum(ent) + "</b><small>" + comES.length + " dias com o dado</small></div>" +
+      '<div class="dash-fat-item"><span>Saíram</span><b>−' + cNum(sai) + "</b><small>mesmos dias</small></div>" +
+      '<div class="dash-fat-item"><span>Saem a cada 100 que entram</span><b>' + (ent ? Math.round(sai / ent * 100) : "–") + "</b><small>saldo real: " + cPct(saldo).replace("%", "") + "</small></div></div>" +
+      (piorDia && piorDia.sairam ? '<p class="central-p">O dia que mais perdeu gente foi ' + cData(piorDia.data) + ", com " + piorDia.sairam + " " + cPlural(piorDia.sairam, "saída") + ". Entradas e saídas chegam com uns 2 dias de atraso; pra meta, vale o saldo (a variação do total).</p>" : "");
+
+    // resumo + tabela
+    const tv = rec.reduce((s, p) => s + p.views, 0), ts = rec.reduce((s, p) => s + (p.salvos || 0), 0);
+    const filaIG = (centralDados.VIRADA_FILA || []).filter(f => (f.redes || []).includes("ig")).length;
+    const stat = (rot, num, sub) => '<div class="dash-stat central-stat"><span class="dash-stat-rot">' + rot + "</span><b>" + num + "</b><small>" + sub + "</small></div>";
+    const resumo = '<div class="dash-stats">' + stat("Publicações", rec.length, "no período do radar") +
+      stat("Views totais", cCompacto(tv), rec.length ? "média de " + cNum(Math.round(tv / rec.length)) + " por publicação" : "") +
+      stat("Salvamentos", cNum(ts), tv ? Math.round(ts / tv * 1000) + " a cada 1.000 views" : "") + stat("Na fila do Metricool", filaIG, cPlural(filaIG, "post agendado", "posts agendados")) + "</div>";
+    const tabela = '<div class="dash-card-cab"><h3 class="dash-h2">Resultados</h3><span class="dash-rot-s">Reels e carrosséis do período</span></div>' + (rec.length
+      ? '<table class="tabela central-tabela"><thead><tr><th>Publicação</th><th>Views</th><th>Salvos</th><th>Coment.</th><th>Compart.</th><th>Seguidores</th><th>vs. o comum</th></tr></thead><tbody>' +
+        rec.slice().sort((a, b) => b.data > a.data ? 1 : -1).map(p => "<tr><td>" + centralLinkPost(p) + '<small class="central-sub">' + p.tipo + " · " + cData(p.data) + "</small></td><td>" + cNum(p.views) +
+          "</td><td>" + cNum(p.salvos) + "</td><td>" + cNum(p.comentarios) + "</td><td>" + cNum(p.compart) + "</td><td>" + cNum(p.seguidores) + "</td><td>" + centralVs(p.vs) + "</td></tr>").join("") +
+        '</tbody></table><p class="central-legenda-tab">"Seguidores" por post só existe pra carrossel no Metricool; em Reel fica "–". "vs. o comum" compara com o post típico do mesmo formato.</p>'
+      : '<p class="texto-vazio">Nada publicado no Instagram no período.</p>');
+
+    document.getElementById("central-sub-instagram").innerHTML = hero +
+      '<div class="dash-duo"><div class="painel-branco dash-card central-card">' + meta + "</div>" +
+      '<div class="painel-branco dash-card central-card">' + es_html + "</div></div>" + resumo +
+      '<div class="painel-branco dash-card central-card">' + tabela + "</div>";
   }
 
-  function renderCentralFila(fila) {
-    const alvo = document.getElementById("central-fila");
-    if (!fila.length) { alvo.innerHTML = '<p class="texto-vazio">Nada agendado no Metricool agora.</p>'; return; }
-    alvo.innerHTML = fila.map(f => {
-      const redes = (f.redes || []).map(r => CENTRAL_REDES[r] || r).join(" · ");
-      return '<div class="dash-rot central-linha"><span class="dash-rot-txt"><span class="dash-rot-t">' + cEsc(f.titulo) +
-        '</span><span class="dash-rot-s">' + cEsc([f.formato, redes, f.subtitulo].filter(Boolean).join(" · ")) +
-        '</span></span><span class="dash-pill dash-pill-hoje">' + cEsc((f.quandoData || cData(f.data)) + " · " + (f.quandoHora || "")) + "</span></div>";
-    }).join("");
+  // =================== TIKTOK e THREADS ===================
+  function renderCentralRede(r) {
+    const alvo = document.getElementById(r === "tk" ? "central-sub-tiktok" : "central-sub-threads");
+    const nome = CENTRAL_REDES[r];
+    if (!centralDados[r === "tk" ? "VIRADA_TIKTOK" : "VIRADA_THREADS"]) { alvo.innerHTML = '<p class="texto-vazio">Você não usa o ' + nome + " no sistema.</p>"; return; }
+    const todos = centralPosts().filter(p => p.rede === r), rec = todos.filter(p => p.recente);
+    const S = centralSeries()[r];
+    const u = cUltimo(S), p0 = (S || []).filter(p => p.seguidores != null)[0];
+    const g30 = cSomaGanho(S, 30);
+    const melhorDia = (S || []).filter(p => p.ganho != null).sort((a, b) => b.ganho - a.ganho)[0];
+    const ultimo = todos.slice().sort((a, b) => b.data > a.data ? 1 : -1)[0];
+    const tv = rec.reduce((s, p) => s + p.views, 0);
+    const med = cMediana(rec.map(p => p.views));
+    const soma = k => rec.reduce((s, p) => s + (p[k] || 0), 0);
+    const porMil = k => tv ? Math.round(soma(k) / tv * 1000) : 0;
+    const tops = rec.slice().sort((a, b) => b.views - a.views).slice(0, 2);
+    if (!u && !todos.length) {
+      alvo.innerHTML = '<p class="texto-vazio">Ainda não chegou dado do ' + nome + ". O radar diário puxa os números do Metricool na próxima execução.</p>";
+      return;
+    }
+    const stat = (rot, num, sub) => '<div class="dash-stat central-stat"><span class="dash-stat-rot">' + rot + "</span><b>" + num + "</b><small>" + sub + "</small></div>";
+    const hero = '<div class="dash-proxima central-leitura"><p class="dash-proxima-rot">' + nome + " · o que está funcionando lá</p>" +
+      '<p class="dash-proxima-t">' + (p0 && u && p0 !== u ? "De " + cNum(p0.seguidores) + " para " + cNum(u.seguidores) + " seguidores" : cNum(u && u.seguidores) + " seguidores") + "</p>" +
+      '<p class="dash-proxima-s">' + (tops.length ? "Os que mais rodaram: " + tops.map(t => cEsc(t.titulo) + " (" + cNum(t.views) + ")").join(", ") + ". " : "") +
+      (ultimo ? "O último " + (r === "tk" ? "vídeo" : "post") + " saiu " + cData(ultimo.data) + ", há " + cDiasDesde(ultimo.data) + " dias." : "Ainda sem " + (r === "tk" ? "vídeos" : "posts") + " no período.") + "</p>" +
+      '<div class="central-fatos"><div><b>' + (g30 > 0 ? "+" : "") + g30 + "</b><small>seguidores em 30 dias</small></div><div><b>" + cCompacto(tv) + "</b><small>views no período</small></div>" +
+      (melhorDia ? "<div><b>+" + melhorDia.ganho + "</b><small>melhor dia (" + cData(melhorDia.data) + ")</small></div>" : "") + "</div></div>";
+    const stats = '<div class="dash-stats">' + stat("Seguidores", cNum(u && u.seguidores), (g30 > 0 ? "+" : "") + g30 + " em 30 dias") +
+      stat(r === "tk" ? "Vídeos no período" : "Posts no período", rec.length, "no período do radar") +
+      stat(r === "tk" ? "Views num vídeo comum" : "Views num post comum", cNum(med == null ? null : Math.round(med)), "a mediana do período") +
+      stat("A cada 1.000 views", porMil("compart") + " compart.", porMil("curtidas") + " curtidas e " + porMil("comentarios") + " " + (r === "tk" ? "comentários" : "respostas")) + "</div>";
+    const tabela = '<div class="dash-card-cab"><h3 class="dash-h2">Resultados no ' + nome + '</h3><span class="dash-rot-s">comparado com o próprio ' + nome + "</span></div>" + (todos.length
+      ? '<table class="tabela central-tabela"><thead><tr><th>' + (r === "tk" ? "Vídeo" : "Post") + "</th><th>Views</th><th>Curtidas</th><th>" + (r === "tk" ? "Coment." : "Respostas") +
+        "</th><th>" + (r === "tk" ? "Compart." : "Reposts") + "</th><th>No Instagram</th><th>vs. o comum</th></tr></thead><tbody>" +
+        todos.slice().sort((a, b) => b.data > a.data ? 1 : -1).map(p => "<tr><td>" + centralLinkPost(p) + '<small class="central-sub">' + cData(p.data) + "</small></td><td>" + cNum(p.views) +
+          "</td><td>" + cNum(p.curtidas) + "</td><td>" + cNum(p.comentarios) + "</td><td>" + cNum(p.compart) + "</td><td>" + (p.igUrl ? '<a href="' + cEsc(p.igUrl) + '" target="_blank" rel="noopener">ver Reel</a>' : "–") +
+          "</td><td>" + centralVs(p.vs) + "</td></tr>").join("") + "</tbody></table>"
+      : '<p class="texto-vazio">Ainda sem ' + (r === "tk" ? "vídeos" : "posts") + " no período.</p>") +
+      '<p class="central-legenda-tab">' + (r === "tk"
+        ? "O Metricool não tem salvos nem seguidores por vídeo pro TikTok, e alcance, retenção e origem da view chegam vazios pra esta conta. Por isso a leitura é por views, curtidas, comentários e compartilhamentos."
+        : "View no Threads é quantas vezes o post apareceu: não dá pra comparar com view de Reel.") + "</p>";
+    alvo.innerHTML = hero + stats + '<div class="painel-branco dash-card central-card">' + tabela + "</div>";
   }
 
-  function renderCentralPautas(P) {
-    const alvo = document.getElementById("central-pautas");
-    const lista = [].concat((P.radarExterno || []).map(p => [p, "radar"]), (P.continuidade || []).map(p => [p, "cont"]));
-    if (!lista.length) { alvo.innerHTML = '<p class="texto-vazio">O radar ainda não trouxe pautas.</p>'; return; }
-    alvo.innerHTML = lista.map(([p, tipo], i) => {
-      const o = p.origem || {};
-      const etiqueta = tipo === "radar" ? '<span class="dash-pill central-pill-radar">Novidade</span>'
-        : '<span class="dash-pill dash-pill-hoje">Já funcionou' + (o.performance ? " · " + cEsc(o.performance.split(" ")[0]) : "") + "</span>";
-      const fonte = o.referencia && /^https?:/.test(o.referencia)
-        ? '<a href="' + cEsc(o.referencia) + '" target="_blank" rel="noopener">' + cEsc(o.fonte) + "</a>" : cEsc(o.fonte || "");
-      return '<article class="painel-branco central-pauta"><div class="central-pauta-topo">' + etiqueta + '<span class="central-pauta-fonte">' + fonte + "</span></div>" +
-        '<h4 class="central-pauta-t">' + cEsc(p.titulo) + '</h4><p class="central-pauta-a">' + cEsc(p.angulo) + "</p>" +
-        '<p class="central-pauta-p">' + cEsc(p.porqueAgora) + "</p>" +
-        '<button type="button" class="botao botao-secundario central-copiar" data-pauta="' + i + '">Copiar pedido pro Claude</button></article>';
-    }).join("");
-    alvo.querySelectorAll("[data-pauta]").forEach(b => b.addEventListener("click", () =>
-      cCopiar(lista[+b.dataset.pauta][0].inputPronto || "", "Pedido copiado. É só colar no Claude.")));
+  // =================== PRODUÇÃO ===================
+  function centralColuna(it) { return it.etapa === "roteiro" ? "roteiro" : it.etapa === "edicao" ? "edicao" : it.pendencia ? "detalhe" : "pronto"; }
+  function centralTipo(it) { const f = (it.formato || "").toLowerCase(); return f === "reel" ? "reel" : f === "carrossel" ? "carrossel" : "outro"; }
+  function renderCentralQuadro() {
+    const itens = centralDados.VIRADA_PRODUCAO || [];
+    const AP = cLerLS(CHAVE_APROVA, {});
+    const sec = document.getElementById("central-sub-producao");
+    if (!itens.length) { sec.innerHTML = '<p class="texto-vazio">Nenhuma peça em andamento. Quando o motor escrever um roteiro, ele aparece aqui.</p>'; return; }
+    const colunas = [["roteiro", "Roteiro pronto", "Texto aprovado. Falta gravar ou montar a arte."], ["edicao", "Em edição", "Gravado. Falta editar."],
+      ["detalhe", "Falta um detalhe", "Pronto, mas tem algo pra decidir antes de agendar."], ["pronto", "Pronto pra postar", "Nada pendente. Só falta agendar."]];
+    const aprovaveis = itens.filter(it => ["detalhe", "pronto"].includes(centralColuna(it)));
+    const filtros = [["tudo", "Tudo", itens.length], ["aprovar", "Para aprovar", aprovaveis.length], ["reel", "Reels", itens.filter(i => centralTipo(i) === "reel").length],
+      ["carrossel", "Carrosséis", itens.filter(i => centralTipo(i) === "carrossel").length], ["outro", "Outros", itens.filter(i => centralTipo(i) === "outro").length]];
+    const f = centralEstado.quadroFiltro;
+    const visiveis = itens.filter(it => f === "tudo" || (f === "aprovar" ? aprovaveis.includes(it) : centralTipo(it) === f));
+    const maisAntiga = itens.filter(i => i.desde).sort((a, b) => a.desde < b.desde ? -1 : 1)[0];
+    const decididos = Object.keys(AP).filter(k => AP[k] && (AP[k].s || AP[k].nota)).length;
+    sec.innerHTML = '<p class="central-p">' + itens.length + " " + cPlural(itens.length, "peça ainda não foi postada", "peças ainda não foram postadas") + " nem agendadas." +
+      (maisAntiga ? " A mais antiga está parada há " + cDiasDesde(maisAntiga.desde) + " " + cPlural(cDiasDesde(maisAntiga.desde), "dia") + "." : "") + " Clique numa peça pra ver as imagens, a legenda e o roteiro.</p>" +
+      '<div class="central-filtros"><div class="dash-seg" id="central-quadro-filtro">' + filtros.map(x => '<button type="button" data-v="' + x[0] + '"' + (x[0] === f ? ' class="ativo"' : "") + ">" + x[1] + " " + x[2] + "</button>").join("") + "</div>" +
+      '<button type="button" class="botao botao-secundario" id="central-revisao"' + (decididos ? "" : " disabled") + ">Copiar revisão pro Claude" + (decididos ? " (" + decididos + ")" : "") + "</button></div>" +
+      '<div class="dash-kanban">' + colunas.map(([k, nome, sub]) => {
+        const lista = visiveis.filter(it => centralColuna(it) === k);
+        return '<div class="dash-kcol"><div class="dash-kcol-cab"><span>' + nome + "</span><span>" + lista.length + '</span></div><p class="central-kcol-sub">' + sub + "</p>" +
+          (lista.map(it => centralCartao(it, itens.indexOf(it), AP)).join("") || '<span class="dash-kmais">nada aqui agora</span>') + "</div>";
+      }).join("") + "</div>";
+    sec.querySelectorAll("#central-quadro-filtro button").forEach(b => b.onclick = () => { centralEstado.quadroFiltro = b.dataset.v; renderCentralQuadro(); });
+    sec.querySelectorAll("[data-peca]").forEach(b => b.addEventListener("click", e => { if (!e.target.closest("[data-ap]")) abrirPecaCentral(itens[+b.dataset.peca]); }));
+    sec.querySelectorAll("[data-ap]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); centralMarcar(b.dataset.slug, b.dataset.ap); renderCentralQuadro(); }));
+    const rev = document.getElementById("central-revisao");
+    if (rev) rev.onclick = () => cCopiar(centralTextoRevisao(itens), "Revisão copiada. É só colar no Claude.");
   }
-
-  function renderCentralQuadro(itens) {
-    const alvo = document.getElementById("central-quadro");
-    const colunas = [
-      ["Roteiro", i => i.etapa === "roteiro"],
-      ["Em edição", i => i.etapa === "edicao"],
-      ["Falta um detalhe", i => i.etapa === "pronto" && i.pendencia],
-      ["Pronto pra postar", i => i.etapa === "pronto" && !i.pendencia],
-    ];
-    if (!itens.length) { alvo.innerHTML = '<p class="texto-vazio">Nenhuma peça em andamento. Quando o motor escrever um roteiro, ele aparece aqui.</p>'; return; }
-    alvo.innerHTML = colunas.map(([nome, filtro]) => {
-      const lista = itens.filter(filtro);
-      const cards = lista.map(it => {
-        const idx = itens.indexOf(it);
-        const capa = it.capa ? '<img class="central-kcapa" src="' + cEsc(it.capa) + '" alt="">' : "";
-        const sub = [it.formato, it.palavra ? "Comenta " + it.palavra : ""].filter(Boolean).join(" · ");
-        const teste = /TESTE/.test(it.nota || "") ? ' <span class="central-teste">teste</span>' : "";
-        return '<button type="button" class="dash-kcard" data-peca="' + idx + '">' + capa + '<span class="dash-kcard-t">' + cEsc(it.titulo) + teste +
-          '</span><span class="dash-kcard-s">' + cEsc(sub) + "</span></button>";
-      }).join("");
-      return '<div class="dash-kcol"><div class="dash-kcol-cab"><span>' + nome + "</span><span>" + lista.length + "</span></div>" +
-        (cards || '<span class="dash-kmais">vazio</span>') + "</div>";
-    }).join("");
-    alvo.querySelectorAll("[data-peca]").forEach(b => b.addEventListener("click", () => abrirPecaCentral(itens[+b.dataset.peca])));
+  function centralCartao(it, idx, AP) {
+    const col = centralColuna(it), ap = (AP[it.slug] || {}).s || "";
+    const midia = it.capa ? '<img class="central-kcapa" src="' + cEsc(it.capa) + '" alt="">'
+      : '<span class="central-kroteiro"><small>' + (col === "roteiro" ? "Roteiro para gravar" : "Sem imagem ainda") + "</small>" + cEsc(String(it.roteiro || it.legenda || "").replace(/^[^:]{0,12}:\s*/, "").slice(0, 120)) + "</span>";
+    const teste = /TESTE/.test(it.nota || "") ? ' <span class="central-teste">teste</span>' : "";
+    const aprova = ["detalhe", "pronto"].includes(col) ? '<span class="central-ap"><span role="button" tabindex="0" data-ap="ok" data-slug="' + cEsc(it.slug) + '" class="' + (ap === "ok" ? "on" : "") + '">Aprovar</span>' +
+      '<span role="button" tabindex="0" data-ap="nao" data-slug="' + cEsc(it.slug) + '" class="nao' + (ap === "nao" ? " on" : "") + '">Reprovar</span></span>' : "";
+    return '<button type="button" class="dash-kcard" data-peca="' + idx + '">' + midia + '<span class="dash-kcard-t">' + cEsc(it.titulo) + teste + "</span>" +
+      '<span class="dash-kcard-s">' + cEsc([it.formato, it.palavra ? "Comenta " + it.palavra : "", it.desde ? "há " + cDiasDesde(it.desde) + " " + cPlural(cDiasDesde(it.desde), "dia") : ""].filter(Boolean).join(" · ")) + "</span>" +
+      (it.pendencia ? '<span class="central-kfalta">Falta: ' + cEsc(it.pendencia) + "</span>" : "") + aprova + "</button>";
+  }
+  function centralMarcar(slug, s) {
+    const AP = cLerLS(CHAVE_APROVA, {}); const a = AP[slug] || {};
+    a.s = a.s === s ? "" : s; AP[slug] = a; cGravarLS(CHAVE_APROVA, AP);
+  }
+  function centralTextoRevisao(itens) {
+    const AP = cLerLS(CHAVE_APROVA, {}), ok = [], nao = [], so = [];
+    Object.keys(AP).forEach(slug => {
+      const a = AP[slug] || {}, p = itens.find(x => x.slug === slug), nome = p ? p.titulo : slug, n = (a.nota || "").trim() ? " (" + a.nota.trim() + ")" : "";
+      if (a.s === "ok") ok.push(nome + n); else if (a.s === "nao") nao.push(nome + n); else if (n) so.push(nome + n);
+    });
+    return "Revisei o Quadro de produção.\nAprovados: " + (ok.join("; ") || "nenhum") + "\nReprovados: " + (nao.join("; ") || "nenhum") + (so.length ? "\nComentários sem Aprovar ou Reprovar: " + so.join("; ") : "");
   }
 
   function abrirPecaCentral(it) {
     const modal = document.getElementById("modal-central-peca");
     const bloco = (rot, txt) => txt ? '<p class="central-rot">' + rot + '</p><div class="central-texto">' + cEsc(txt) + "</div>" : "";
-    const imgs = (it.imagens && it.imagens.length ? it.imagens : (it.capa ? [it.capa] : []))
-      .map(src => '<img src="' + cEsc(src) + '" alt="">').join("");
-    const etapa = { roteiro: "Roteiro", edicao: "Em edição", pronto: it.pendencia ? "Falta um detalhe" : "Pronto pra postar" }[it.etapa] || it.etapa;
+    const imgs = (it.imagens && it.imagens.length ? it.imagens : (it.capa ? [it.capa] : [])).map(src => '<img src="' + cEsc(src) + '" alt="">').join("");
+    const col = centralColuna(it);
+    const etapa = { roteiro: "Roteiro pronto", edicao: "Em edição", detalhe: "Falta um detalhe", pronto: "Pronto pra postar" }[col];
+    const AP = cLerLS(CHAVE_APROVA, {}), a = AP[it.slug] || {};
     document.getElementById("central-peca-corpo").innerHTML =
       '<p class="central-rot">' + cEsc([it.formato, etapa, it.desde ? "desde " + cData(it.desde) : ""].filter(Boolean).join(" · ")) + "</p>" +
       '<h3 class="modal-titulo">' + cEsc(it.titulo) + "</h3>" +
       (it.pendencia ? '<p class="central-pendencia">Falta: ' + cEsc(it.pendencia) + "</p>" : "") +
       (it.nota ? '<p class="central-nota">' + cEsc(it.nota) + "</p>" : "") +
       (imgs ? '<div class="central-imgs">' + imgs + "</div>" : "") +
-      bloco("Legenda", it.legenda) + bloco("Roteiro", it.roteiro);
+      bloco("Legenda", it.legenda) + bloco("Roteiro", it.roteiro) +
+      '<p class="central-rot">Comentário pra revisão (vai junto quando você copiar a revisão)</p><textarea class="central-ideia" id="central-peca-nota" rows="2">' + cEsc(a.nota || "") + "</textarea>";
+    document.getElementById("central-peca-nota").oninput = e => { const A = cLerLS(CHAVE_APROVA, {}); A[it.slug] = Object.assign(A[it.slug] || {}, { nota: e.target.value }); cGravarLS(CHAVE_APROVA, A); };
     const btn = document.getElementById("central-peca-copiar");
     btn.hidden = !it.legenda;
     btn.onclick = () => cCopiar(it.legenda || "", "Legenda copiada.");
     modal.hidden = false;
   }
-
-  function renderCentralPublicacoes(D) {
-    const linhas = [];
-    (D.VIRADA_RESULTADOS || []).forEach(r => linhas.push({ grupo: "ig-" + r.tipo, rede: "Instagram", tipo: r.tipo === "reel" ? "Reel" : "Carrossel",
-      titulo: r.titulo, data: r.data, url: r.url, views: r.views, inter: (r.comentarios || 0) + (r.compartilhamentos || 0) + (r.salvos || 0) }));
-    ((D.VIRADA_TIKTOK || {}).videos || []).forEach(v => linhas.push({ grupo: "tk", rede: "TikTok", tipo: "Vídeo", titulo: v.titulo, data: v.data, url: v.url,
-      views: v.views, inter: (v.curtidas || 0) + (v.comentarios || 0) + (v.compartilhamentos || 0) }));
-    ((D.VIRADA_THREADS || {}).posts || []).forEach(p => linhas.push({ grupo: "th", rede: "Threads", tipo: "Post", titulo: p.titulo, data: p.data, url: p.url,
-      views: p.views, inter: (p.curtidas || 0) + (p.respostas || 0) + (p.reposts || 0) + (p.citacoes || 0) }));
-    const alvo = document.getElementById("central-publicacoes");
-    if (!linhas.length) { alvo.innerHTML = '<p class="texto-vazio">Ainda sem publicações no período.</p>'; return; }
-    const med = {};
-    linhas.forEach(l => { (med[l.grupo] = med[l.grupo] || []).push(l.views); });
-    Object.keys(med).forEach(g => { med[g] = cMediana(med[g]); });
-    linhas.forEach(l => { const m = med[l.grupo]; l.vs = m && linhas.filter(x => x.grupo === l.grupo).length > 1 ? Math.round((l.views / m - 1) * 100) : null; });
-    linhas.sort((a, b) => (b.vs == null ? -999 : b.vs) - (a.vs == null ? -999 : a.vs) || b.views - a.views);
-    alvo.innerHTML = '<table class="tabela central-tabela"><thead><tr><th>Publicação</th><th>Rede</th><th>Data</th><th>Views</th><th>Interações</th><th>vs. o comum</th></tr></thead><tbody>' +
-      linhas.map(l => {
-        const vs = l.vs == null ? '<span class="central-vs">–</span>'
-          : '<span class="central-vs ' + (l.vs >= 30 ? "sobe" : l.vs < -20 ? "desce" : "") + '">' + (l.vs > 0 ? "+" : "") + l.vs + "%</span>";
-        const tit = l.url ? '<a href="' + cEsc(l.url) + '" target="_blank" rel="noopener">' + cEsc(l.titulo) + "</a>" : cEsc(l.titulo);
-        return "<tr><td>" + tit + '<small class="central-sub">' + l.tipo + "</small></td><td>" + l.rede + "</td><td>" + cData(l.data) +
-          "</td><td>" + cNum(l.views) + "</td><td>" + cNum(l.inter) + "</td><td>" + vs + "</td></tr>";
-      }).join("") + "</tbody></table>" +
-      '<p class="central-legenda-tab">"vs. o comum" compara cada post com um post típico da mesma rede e do mesmo formato. Acima de +30% é sinal de que vale repetir o assunto.</p>';
-  }
   document.getElementById("modal-central-peca").addEventListener("click", e => {
-    if (e.target.id === "modal-central-peca" || e.target.closest("[data-fechar-central]")) document.getElementById("modal-central-peca").hidden = true;
+    if (e.target.id === "modal-central-peca" || e.target.closest("[data-fechar-central]")) {
+      document.getElementById("modal-central-peca").hidden = true;
+      if (centralSub === "producao") renderCentralQuadro();
+    }
   });
+
+  // =================== PAUTAS ===================
+  function centralPautasVisiveis() {
+    const P = centralDados.VIRADA_PAUTAS || {}, fora = cLerLS(CHAVE_DESCARTE, []);
+    return [].concat((P.radarExterno || []).map(p => ({ p, tipo: "radar" })), (P.continuidade || []).map(p => ({ p, tipo: "cont" })))
+      .filter(x => !fora.includes(x.p.id + "|" + x.p.titulo));
+  }
+  function renderCentralPautas() {
+    const P = centralDados.VIRADA_PAUTAS || {}, fora = cLerLS(CHAVE_DESCARTE, []);
+    const todas = [].concat((P.radarExterno || []).map(p => ({ p, tipo: "radar" })), (P.continuidade || []).map(p => ({ p, tipo: "cont" })));
+    const chave = x => x.p.id + "|" + x.p.titulo;
+    const descartadas = todas.filter(x => fora.includes(chave(x)));
+    const cartao = (x, i, desc) => {
+      const o = x.p.origem || {};
+      const etiqueta = x.tipo === "radar" ? '<span class="dash-pill central-pill-radar">Novidade</span>'
+        : '<span class="dash-pill dash-pill-hoje">Já funcionou' + (o.performance ? " · " + cEsc(o.performance.split(" ")[0]) : "") + "</span>";
+      const fonte = o.referencia && /^https?:/.test(o.referencia) ? '<a href="' + cEsc(o.referencia) + '" target="_blank" rel="noopener">' + cEsc(o.fonte) + "</a>" : cEsc(o.fonte || "");
+      return '<article class="painel-branco central-pauta' + (desc ? " descartada" : "") + '"><div class="central-pauta-topo">' + etiqueta + '<span class="central-pauta-fonte">' + fonte + "</span></div>" +
+        '<h4 class="central-pauta-t">' + cEsc(x.p.titulo) + '</h4><p class="central-pauta-a">' + cEsc(x.p.angulo) + "</p>" +
+        (o.referencia && !/^https?:/.test(o.referencia) ? '<p class="central-pauta-p">Base: ' + cEsc(o.referencia) + "</p>" : "") +
+        '<p class="central-pauta-p">' + cEsc(x.p.porqueAgora) + "</p>" +
+        '<div class="central-acoes"><button type="button" class="botao botao-principal central-copiar" data-copiar="' + i + '">Copiar pedido pro Claude</button>' +
+        '<button type="button" class="botao botao-secundario central-copiar" data-' + (desc ? "volta" : "descarta") + '="' + i + '">' + (desc ? "Trazer de volta" : "Descartar") + "</button></div></article>";
+    };
+    const ativas = todas.filter(x => !fora.includes(chave(x)));
+    const meta = centralDados.VIRADA_META || {};
+    const quando = meta.atualizadoEm ? new Date(meta.atualizadoEm).toLocaleString("pt-BR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
+    const grupo = (tipo, titulo, sub) => {
+      const l = ativas.filter(x => x.tipo === tipo);
+      return '<section class="dash-producao"><div class="dash-sec-cab"><h3 class="dash-h2">' + titulo + '</h3><span class="dash-rot-s">' + sub + "</span></div>" +
+        (l.length ? '<div class="central-pautas">' + l.map(x => cartao(x, todas.indexOf(x), false)).join("") + "</div>" : '<p class="texto-vazio">Nenhuma pauta aqui agora.</p>') + "</section>";
+    };
+    const sec = document.getElementById("central-sub-pautas");
+    sec.innerHTML = '<p class="central-p">As sugestões que o radar separou pra você. Cada uma já vem com o ângulo pronto pro seu público: copie o pedido e cole no Claude, ou descarte.' +
+      (quando ? " Atualizado em " + quando + " por " + cEsc(meta.geradoPor || "radar diário") + "." : "") + "</p>" +
+      grupo("radar", "Novidades do nicho", "das fontes e criadoras que você acompanha") +
+      grupo("cont", "Continuidade", "desdobramentos do que já funcionou no seu perfil") +
+      (descartadas.length ? '<button type="button" class="dash-link" id="central-ver-desc">' + (centralEstado.verDescartadas ? "Esconder" : "Ver") + " descartadas (" + descartadas.length + ")</button>" +
+        (centralEstado.verDescartadas ? '<div class="central-pautas central-pautas-desc">' + descartadas.map(x => cartao(x, todas.indexOf(x), true)).join("") + "</div>" : "") : "");
+    sec.querySelectorAll("[data-copiar]").forEach(b => b.onclick = () => cCopiar(todas[+b.dataset.copiar].p.inputPronto || "", "Pedido copiado. É só colar no Claude."));
+    sec.querySelectorAll("[data-descarta]").forEach(b => b.onclick = () => { const l = cLerLS(CHAVE_DESCARTE, []); l.push(chave(todas[+b.dataset.descarta])); cGravarLS(CHAVE_DESCARTE, l); renderCentralPautas(); });
+    sec.querySelectorAll("[data-volta]").forEach(b => b.onclick = () => { cGravarLS(CHAVE_DESCARTE, cLerLS(CHAVE_DESCARTE, []).filter(k => k !== chave(todas[+b.dataset.volta]))); renderCentralPautas(); });
+    const vd = document.getElementById("central-ver-desc");
+    if (vd) vd.onclick = () => { centralEstado.verDescartadas = !centralEstado.verDescartadas; renderCentralPautas(); };
+  }
 
   async function carregarConteudo() {
     // Preenche o select de etapa do modal uma vez só.
