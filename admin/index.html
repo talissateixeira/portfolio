@@ -1892,6 +1892,7 @@
   .crm-det-excluir:hover { text-decoration: underline; }
   .crm-det-salvar { background: var(--preto) !important; color: var(--creme, #fff) !important; border-color: var(--preto) !important; }
   .crm-fu-massa { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--fundo-acento, rgba(92,117,100,0.08)); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.86rem; }
+  .leads-btn-importar { display: inline-flex; align-items: center; gap: 7px; }
   /* === MOTOR DO CRM (2026-12) === cards de próximo passo, modais e sequências */
   #modal-crm-mensagem [hidden], #modal-crm-resposta [hidden], .crm-motor [hidden], #prosp-sel-vazio[hidden] { display: none !important; }
   #cartoes-resumo-leads { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
@@ -2276,6 +2277,11 @@
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
             <span class="leads-filtro-badge" id="leads-filtro-badge" hidden></span>
           </button>
+          <button type="button" class="botao botao-secundario leads-btn-importar" id="botao-importar-marcas" title="Adicionar marcas de uma planilha do Excel (.xlsx) ou CSV">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            Importar Excel
+          </button>
+          <input type="file" id="arquivo-csv-marcas" accept=".csv,text/csv,.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
           <button class="botao botao-principal leads-btn-novo" id="botao-add-marca">+ Novo lead</button>
         </div>
       </div>
@@ -2294,8 +2300,6 @@
         </div>
         <div class="leads-filtros-ferramentas">
           <button type="button" class="link-acao" id="selecionar-todas-filtro">Selecionar todas do filtro</button>
-          <button type="button" class="link-acao" id="botao-importar-marcas">Importar planilha</button>
-          <input type="file" id="arquivo-csv-marcas" accept=".csv,text/csv,.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
           <button type="button" class="link-acao" id="botao-corrigir-nomes-leads" title="Corrige nomes que vieram errados da importação, pelo @ do Instagram">Corrigir nomes</button>
           <button type="button" class="link-acao" id="botao-exportar-marcas">Baixar CSV</button>
         </div>
