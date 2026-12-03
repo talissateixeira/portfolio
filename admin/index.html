@@ -1985,6 +1985,17 @@
   .orc-pacote-total span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cor-pac); }
   .orc-pacote-total strong { font-size: 1.35rem; color: var(--preto); }
   .orc-pacote-usar { border: 0; background: var(--preto); color: var(--creme, #fff); border-radius: 100px; padding: 8px 12px; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  /* === ENTREGA DO VÍDEO (2026-12) === */
+  #modal-entrega [hidden] { display: none !important; }
+  .ent-adm-arq { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .ent-adm-arq .ent-a-nome { flex: 0 1 200px; }
+  .ent-adm-arq .ent-a-url { flex: 1; }
+  .ent-adm-dica { display: block; font-size: 0.76rem; color: var(--texto-suave); margin-top: 6px; }
+  .ent-adm-check { display: flex; gap: 8px; align-items: flex-start; font-size: 0.86rem; color: var(--texto); }
+  .ent-adm-status { border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; background: var(--fundo-cinza); }
+  .ent-adm-status.ok { background: var(--fundo-sucesso); color: var(--sucesso); }
+  .ent-adm-status.rev { background: var(--fundo-aviso); color: var(--aviso); }
+
   /* === MOTOR DO CRM (2026-12) === cards de próximo passo, modais e sequências */
   #modal-crm-mensagem [hidden], #modal-crm-resposta [hidden], .crm-motor [hidden], #prosp-sel-vazio[hidden] { display: none !important; }
   #cartoes-resumo-leads { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
@@ -2997,6 +3008,46 @@
 </div>
 
 <!-- ===================== MODAL ROTEIRO ===================== -->
+<div class="modal-fundo" id="modal-entrega" hidden>
+  <div class="modal-caixa" style="max-width:720px;">
+    <h3 class="modal-titulo">🎬 Entrega do vídeo</h3>
+    <p class="crm-modal-sub" id="ent-sub" style="margin:-6px 0 14px"></p>
+    <div class="ent-adm-status" id="ent-status" hidden></div>
+    <form id="form-entrega">
+      <input type="hidden" id="ent-rot-id">
+      <div class="linha-form-2">
+        <div class="campo-form" style="max-width:140px"><label>Versão</label><input type="number" id="ent-versao" min="1" step="1" value="1"></div>
+        <div class="campo-form"><label>Título na página</label><input type="text" id="ent-titulo" placeholder="(vazio = título do roteiro)"></div>
+      </div>
+      <div class="campo-form">
+        <label>Arquivos (vídeos e fotos que a marca vai assistir e baixar)</label>
+        <div id="ent-arquivos"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+          <button type="button" class="botao botao-principal" id="ent-enviar-arq">📎 Enviar do PC</button>
+          <button type="button" class="botao botao-secundario" id="ent-add-arq">+ colar link</button>
+        </div>
+        <small class="ent-adm-dica">Arquivo grande (mais de 50 MB) não sobe por aqui: põe no Drive e cola o link da pasta embaixo.</small>
+        <input type="file" id="ent-input-arq" accept="video/*,image/*" multiple hidden>
+      </div>
+      <div class="campo-form"><label>Link da pasta no Drive (opcional)</label><input type="url" id="ent-drive" placeholder="https://drive.google.com/…"></div>
+      <div class="campo-form"><label>Legenda (a marca copia daqui)</label><textarea id="ent-legenda" rows="5"></textarea></div>
+      <label class="ent-adm-check"><input type="checkbox" id="ent-pedir-data" checked> Pedir a data da postagem num calendário (os dias com "Postar" na sua agenda aparecem ocupados)</label>
+      <div class="campo-form" id="ent-link-wrap" hidden style="margin-top:12px">
+        <label>Link da entrega</label>
+        <div style="display:flex;gap:8px"><input type="text" id="ent-link" readonly><button type="button" class="botao botao-secundario" id="ent-abrir">Abrir</button></div>
+      </div>
+      <p class="rot-ia-status" id="ent-msg"></p>
+      <div class="modal-acoes">
+        <div class="modal-acoes-direita">
+          <button type="button" class="botao botao-secundario" data-fechar-modal>Cancelar</button>
+          <button type="submit" class="botao botao-secundario" id="ent-salvar">Salvar</button>
+          <button type="button" class="botao botao-principal" id="ent-salvar-copiar">Salvar e copiar link</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div class="modal-fundo" id="modal-roteiro" hidden>
   <div class="modal-caixa" style="max-width:820px;">
     <h3 class="modal-titulo" id="modal-roteiro-titulo">Novo roteiro</h3>
@@ -3087,6 +3138,16 @@
           <label>Variações de gancho (a marca pode trocar a abertura por uma delas)</label>
           <div id="bd-ganchos"></div>
           <button type="button" class="botao botao-secundario" id="bd-add-gancho">+ variação</button>
+        </div>
+        <div class="campo-form">
+          <label>Variações de CTA (a chamada final que a marca pode escolher)</label>
+          <div id="bd-ctas"></div>
+          <button type="button" class="botao botao-secundario" id="bd-add-cta">+ variação de CTA</button>
+        </div>
+        <div class="campo-form" style="max-width:340px">
+          <label>Preço de cada variação extra (R$)</label>
+          <input type="number" id="bd-preco-adicional" min="0" step="1" placeholder="30">
+          <small style="color:var(--texto-suave);font-size:0.76rem">A marca pode TROCAR sem custo ou pedir a variação como vídeo a mais, por esse valor. 0 = sem opção paga.</small>
         </div>
 
         <div class="campo-form">
@@ -11287,6 +11348,7 @@
         '<div class="rot-card-acoes">' +
           '<button type="button" class="botao botao-secundario" data-acao-rot="link" data-id="' + r.id + '">Copiar link</button>' +
           '<button type="button" class="botao botao-secundario" data-acao-rot="ver" data-id="' + r.id + '">Abrir página</button>' +
+          '<button type="button" class="botao botao-secundario" data-acao-rot="entrega" data-id="' + r.id + '">' + rotuloEntregaCard(r) + '</button>' +
         '</div>' +
       '</div>';
     }).join("");
@@ -11313,10 +11375,183 @@
       const r = listaRoteiros.find(x => x.id === b.dataset.id);
       window.open(linkRoteiro(r), "_blank");
     }));
+    cont.querySelectorAll('[data-acao-rot="entrega"]').forEach(b => b.addEventListener("click", () => {
+      abrirModalEntrega(listaRoteiros.find(x => x.id === b.dataset.id));
+    }));
    } catch (e) {
     const cont = document.getElementById("lista-roteiros-aba");
     if (cont) cont.innerHTML = '<p class="texto-vazio" style="color:var(--erro)">Erro ao mostrar os roteiros: ' + (e && e.message ? e.message : e) + '</p>';
    }
+  }
+
+  // ===================== ENTREGA DO VÍDEO =====================
+  // Fica em roteiros.board.entrega e aparece na página da marca na aba
+  // "Entrega" (link do roteiro + &ver=entrega). A marca aprova escolhendo a
+  // data da postagem → comentário "🎬 Vídeo aprovado!" → aqui vira um
+  // "Postar" na Agenda e o card da Produção vai pra Concluído.
+  const modalEntrega = document.getElementById("modal-entrega");
+  const linkEntrega = (r) => linkRoteiro(r) + "&ver=entrega";
+  function rotuloEntregaCard(r) {
+    const e = r.board && r.board.entrega;
+    if (!e) return "🎬 Entrega";
+    if (e.aprovado_em) return "🎬 Vídeo aprovado ✓";
+    return "🎬 Entrega v" + (e.versao || 1);
+  }
+  function htmlLinhaArqEntrega(a) {
+    a = a || {};
+    return '<div class="ent-adm-arq">' +
+      '<input type="text" class="ent-a-nome" placeholder="Nome (Vídeo final)" value="' + escaparAttr(a.nome) + '">' +
+      '<input type="text" class="ent-a-url" placeholder="https://… (link direto do arquivo)" value="' + escaparAttr(a.url) + '">' +
+      '<button type="button" class="bd-remover" title="Remover">&times;</button></div>';
+  }
+  const addArqEntrega = (a) => document.getElementById("ent-arquivos").insertAdjacentHTML("beforeend", htmlLinhaArqEntrega(a));
+  document.getElementById("ent-add-arq").addEventListener("click", () => addArqEntrega());
+  document.getElementById("ent-arquivos").addEventListener("click", (e) => {
+    if (e.target.classList.contains("bd-remover")) e.target.closest(".ent-adm-arq").remove();
+  });
+  document.getElementById("ent-enviar-arq").addEventListener("click", () => document.getElementById("ent-input-arq").click());
+  document.getElementById("ent-input-arq").addEventListener("change", async (e) => {
+    const arquivos = Array.from(e.target.files || []);
+    e.target.value = "";
+    const msg = document.getElementById("ent-msg");
+    const btn = document.getElementById("ent-enviar-arq");
+    for (const arq of arquivos) {
+      if (arq.size > 50 * 1024 * 1024) { msg.textContent = "“" + arq.name + "” tem mais de 50 MB: põe no Drive e cola o link da pasta."; continue; }
+      btn.disabled = true; btn.textContent = "Enviando " + arq.name + "…";
+      const url = await uploadImagemMoodboard(arq);
+      btn.disabled = false; btn.textContent = "📎 Enviar do PC";
+      if (!url) { msg.textContent = "Não consegui enviar “" + arq.name + "”. Tenta de novo ou usa o Drive."; continue; }
+      const vazia = Array.from(document.querySelectorAll("#ent-arquivos .ent-adm-arq")).find(l => !l.querySelector(".ent-a-url").value.trim());
+      if (vazia) vazia.remove();
+      addArqEntrega({ nome: arq.name.replace(/\.[^.]+$/, ""), url });
+    }
+  });
+
+  async function abrirModalEntrega(r) {
+    if (!r) return;
+    const e = (r.board && r.board.entrega) || {};
+    document.getElementById("form-entrega").reset();
+    document.getElementById("ent-rot-id").value = r.id;
+    document.getElementById("ent-sub").textContent = (r.titulo || "") + (r.marca ? " · " + r.marca : "");
+    document.getElementById("ent-versao").value = e.versao || 1;
+    document.getElementById("ent-titulo").value = e.titulo || "";
+    document.getElementById("ent-drive").value = e.drive_url || "";
+    document.getElementById("ent-legenda").value = e.legenda != null ? e.legenda : (r.sugestao_legenda || "");
+    document.getElementById("ent-pedir-data").checked = e.pedir_data !== false;
+    document.getElementById("ent-arquivos").innerHTML = "";
+    (Array.isArray(e.arquivos) && e.arquivos.length ? e.arquivos : [{}]).forEach(addArqEntrega);
+    document.getElementById("ent-msg").textContent = "";
+    const temLink = !!(r.board && r.board.entrega);
+    document.getElementById("ent-link-wrap").hidden = !temLink;
+    document.getElementById("ent-link").value = temLink ? linkEntrega(r) : "";
+    // Última resposta da marca sobre o vídeo
+    const st = document.getElementById("ent-status");
+    st.hidden = true; st.className = "ent-adm-status";
+    if (e.aprovado_em) {
+      st.hidden = false; st.classList.add("ok");
+      st.textContent = "✅ Vídeo aprovado em " + formatarData(String(e.aprovado_em).slice(0, 10)) + (e.data_postagem ? " · postagem marcada pra " + formatarData(e.data_postagem) + " (já está na Agenda)" : "") + ".";
+    } else if (temLink) {
+      const { data: cs } = await sb.from("roteiro_comentarios").select("texto, criado_em").eq("roteiro_id", r.id).ilike("texto", "%revisão do vídeo%").order("criado_em", { ascending: false }).limit(1);
+      const c = cs && cs[0];
+      if (c && (!e.atualizado_em || new Date(c.criado_em) > new Date(e.atualizado_em))) {
+        st.hidden = false; st.classList.add("rev");
+        st.textContent = c.texto.replace(/^[^\n]*\n+/, "✏️ A marca pediu revisão: ");
+      }
+    }
+    modalEntrega.hidden = false;
+  }
+
+  async function salvarEntrega(copiar) {
+    const id = document.getElementById("ent-rot-id").value;
+    const r = listaRoteiros.find(x => x.id === id);
+    if (!r) return null;
+    const ant = (r.board && r.board.entrega) || {};
+    const arquivos = Array.from(document.querySelectorAll("#ent-arquivos .ent-adm-arq")).map(l => ({
+      nome: l.querySelector(".ent-a-nome").value.trim(), url: l.querySelector(".ent-a-url").value.trim()
+    })).filter(a => /^https?:\/\//i.test(a.url));
+    const drive = document.getElementById("ent-drive").value.trim();
+    const msg = document.getElementById("ent-msg");
+    if (!arquivos.length && !/^https?:\/\//i.test(drive)) { msg.textContent = "Põe pelo menos um arquivo ou o link do Drive."; return null; }
+    const versao = Math.max(1, parseInt(document.getElementById("ent-versao").value, 10) || 1);
+    const novaVersao = String(versao) !== String(ant.versao || "");
+    // Dias ocupados = tudo que já está marcado como "Postar" na Agenda daqui pra frente.
+    const agenda = await consultarSeguro("calendario", sb.from("calendario").select("data, tipo, status").eq("tipo", "postar").gte("data", hojeISO()));
+    const ocupados = [...new Set(agenda.filter(c => c.status !== "feito" && c.data).map(c => String(c.data).slice(0, 10)))].sort();
+    const entrega = {
+      versao, titulo: document.getElementById("ent-titulo").value.trim(), arquivos, drive_url: drive,
+      legenda: document.getElementById("ent-legenda").value.trim(),
+      pedir_data: document.getElementById("ent-pedir-data").checked, ocupados,
+      atualizado_em: new Date().toISOString(),
+      aprovado_em: novaVersao ? null : (ant.aprovado_em || null),
+      data_postagem: novaVersao ? null : (ant.data_postagem || null),
+    };
+    const board = Object.assign({}, r.board || {}, { entrega });
+    const ok = await salvarSeguro("roteiros", sb.from("roteiros").update({ board }).eq("id", id).select());
+    if (ok === null) return null;
+    r.board = board;
+    if (copiar) {
+      try { await navigator.clipboard.writeText(linkEntrega(r)); mostrarToastFav("Link da entrega copiado ✓"); }
+      catch (e) { prompt("Copie o link da entrega:", linkEntrega(r)); }
+      await moverCardsDoRoteiro(id, ["Roteiro", "Aprovação do roteiro", "Fotos", "Gravar", "Editar"], "Aprovação do vídeo");
+    }
+    renderListaRoteiros();
+    return r;
+  }
+  document.getElementById("form-entrega").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const r = await salvarEntrega(false);
+    if (r) { document.getElementById("ent-link-wrap").hidden = false; document.getElementById("ent-link").value = linkEntrega(r); document.getElementById("ent-msg").textContent = "Salvo ✓"; }
+  });
+  document.getElementById("ent-salvar-copiar").addEventListener("click", async () => {
+    const r = await salvarEntrega(true);
+    if (r) modalEntrega.hidden = true;
+  });
+  document.getElementById("ent-abrir").addEventListener("click", () => {
+    const v = document.getElementById("ent-link").value; if (v) window.open(v, "_blank");
+  });
+
+  // Move os cards da Produção ligados ao roteiro (só os que estão nas colunas "de").
+  async function moverCardsDoRoteiro(roteiroId, de, para) {
+    try {
+      if (!colunasProducaoCarregadas) await carregarColunasProducao();
+      if (!COLUNAS_PRODUCAO.includes(para)) return;
+      const { data: tarefas } = await sb.from("tarefas_producao").select("*").ilike("link_roteiro", "%id=" + roteiroId + "%");
+      const projetos = new Set();
+      for (const t of (tarefas || [])) {
+        if (t.coluna === para || (de && !de.includes(t.coluna))) continue;
+        await moverTarefaPara(t, para);
+        projetos.add(t.projeto_id);
+      }
+      for (const p of projetos) await sincronizarCampanhaDoProjeto(p);
+      if (projetos.size) invalidarAbas("producao", "campanhas");
+    } catch (e) { console.warn("Não consegui mover o card pela entrega:", e); }
+  }
+
+  // A marca aprovou o vídeo na página → registra a data e põe o "Postar" na Agenda (uma vez por versão).
+  async function processarEntregasDasMarcas() {
+    try {
+      const { data: coments } = await sb.from("roteiro_comentarios").select("roteiro_id, texto, criado_em").ilike("texto", "%Vídeo aprovado!%");
+      if (!coments || !coments.length) return;
+      const ids = [...new Set(coments.map(c => c.roteiro_id))];
+      const { data: rots } = await sb.from("roteiros").select("id, titulo, marca, status, board").in("id", ids);
+      for (const r of (rots || [])) {
+        const e = r.board && r.board.entrega;
+        if (!e || e.aprovado_em) continue;
+        const c = coments.filter(x => x.roteiro_id === r.id && (!e.atualizado_em || new Date(x.criado_em) > new Date(e.atualizado_em)))
+          .sort((a, b) => new Date(b.criado_em) - new Date(a.criado_em))[0];
+        if (!c) continue;
+        const m = c.texto.match(/Data da postagem:\s*(\d{2})\/(\d{2})\/(\d{4})/);
+        const data = m ? m[3] + "-" + m[2] + "-" + m[1] : null;
+        const entrega = Object.assign({}, e, { aprovado_em: c.criado_em, data_postagem: data });
+        const ok = await salvarSeguro("roteiros", sb.from("roteiros").update({ board: Object.assign({}, r.board, { entrega }), status: "concluido" }).eq("id", r.id).select());
+        if (ok === null) continue;
+        if (data) await salvarSeguro("calendario", sb.from("calendario").insert({ titulo: "Postar: " + (e.titulo || r.titulo || "vídeo"), marca: r.marca || null, tipo: "postar", data, status: "a_fazer" }));
+        await moverCardPeloRoteiro(r.id, "concluido");
+        invalidarAbas("roteiros", "dashboard");
+      }
+    } catch (e) {
+      console.warn("Não consegui conferir as aprovações de vídeo:", e);
+    }
   }
 
   // ---- Linhas de cena e moodboard (dentro do modal) ----
@@ -11532,6 +11767,22 @@
   }
   const addGanchoVar = (g) => document.getElementById("bd-ganchos").insertAdjacentHTML("beforeend", htmlLinhaGancho(g));
   document.getElementById("bd-add-gancho").addEventListener("click", () => addGanchoVar());
+  function htmlLinhaCta(g) {
+    g = g || {};
+    return '<div class="bd-linha bd-cta-var">' +
+      '<input type="text" class="bd-cv-tipo" placeholder="Tipo (Cupom, Link na bio, Urgência…)" value="' + escaparAttr(g.tipo) + '" style="flex:0 1 190px">' +
+      '<input type="text" class="bd-cv-fala" placeholder="A fala do CTA" value="' + escaparAttr(g.fala) + '">' +
+      '<button type="button" class="bd-remover" title="Remover">&times;</button>' +
+      '<input type="text" class="bd-cv-visual" placeholder="Visual (opcional; vazio = o mesmo da cena original)" value="' + escaparAttr(g.visual) + '">' +
+      '<input type="text" class="bd-cv-tela" placeholder="Texto na tela (opcional)" value="' + escaparAttr(g.tela) + '"></div>';
+  }
+  const addCtaVar = (g) => document.getElementById("bd-ctas").insertAdjacentHTML("beforeend", htmlLinhaCta(g));
+  document.getElementById("bd-add-cta").addEventListener("click", () => addCtaVar());
+  // Preço padrão do adicional = "Variação" da Precificação (senão R$30).
+  function precoAdicionalPadrao() {
+    const it = precificacao && precificacao.tabela && precificacao.tabela.itens.find(i => i.id === "variacao");
+    return it && Number(it.preco) ? Number(it.preco) : 30;
+  }
   const addCor = (p) => document.getElementById("bd-paleta").insertAdjacentHTML("beforeend", htmlLinhaCor(p));
   const addProduto = (p) => document.getElementById("bd-produtos").insertAdjacentHTML("beforeend", htmlLinhaProduto(p));
   const addFotoBoard = (f) => document.getElementById("bd-fotos").insertAdjacentHTML("beforeend", htmlLinhaFoto(f));
@@ -11602,10 +11853,14 @@
       diferenciais_nota: valorDe("bd-diferenciais-nota"),
       evitar: linhasDe("bd-evitar"),
       cta: { texto: valorDe("bd-cta"), nota: valorDe("bd-cta-nota") },
+      ctas: Array.from(document.querySelectorAll("#bd-ctas .bd-cta-var")).map(el => ({
+        tipo: val(el, ".bd-cv-tipo"), fala: val(el, ".bd-cv-fala"), visual: val(el, ".bd-cv-visual"), tela: val(el, ".bd-cv-tela"),
+      })).filter(g => g.fala),
+      preco_adicional: valorDe("bd-preco-adicional") === "" ? precoAdicionalPadrao() : Math.max(0, Number(valorDe("bd-preco-adicional")) || 0),
       pendencias: linhasDe("bd-pendencias"),
     };
     const vazio = !b.campanha && !b.chips.length && !b.capa_url && !b.paleta.length && !b.clima.length && !b.clima_texto &&
-      !b.gancho.frase && !b.gancho.notas.length && !b.ganchos.length && !b.produtos.length && !b.fotos.length &&
+      !b.gancho.frase && !b.gancho.notas.length && !b.ganchos.length && !b.ctas.length && !b.produtos.length && !b.fotos.length &&
       !b.diferenciais.length && !b.evitar.length && !b.cta.texto && !b.pendencias.length;
     return vazio ? null : b;
   }
@@ -11614,7 +11869,7 @@
     const set = (id, v) => { if (v != null && (substituir || String(v).trim())) document.getElementById(id).value = v; };
     const setLinhas = (id, arr) => { if (Array.isArray(arr) && (substituir || arr.length)) document.getElementById(id).value = arr.join("\n"); };
     if (substituir) {
-      ["bd-paleta", "bd-produtos", "bd-fotos", "bd-ganchos"].forEach(id => document.getElementById(id).innerHTML = "");
+      ["bd-paleta", "bd-produtos", "bd-fotos", "bd-ganchos", "bd-ctas"].forEach(id => document.getElementById(id).innerHTML = "");
       boardEl.querySelectorAll("input[type=text], textarea").forEach(el => { if (el.id && el.id.startsWith("bd-")) el.value = ""; });
     }
     b = b || {};
@@ -11638,6 +11893,9 @@
     const cta = b.cta || {};
     set("bd-cta", cta.texto || "");
     set("bd-cta-nota", cta.nota || "");
+    if (Array.isArray(b.ctas) && b.ctas.length) { document.getElementById("bd-ctas").innerHTML = ""; b.ctas.forEach(addCtaVar); }
+    if (b.preco_adicional != null && b.preco_adicional !== "") document.getElementById("bd-preco-adicional").value = b.preco_adicional;
+    else if (substituir) document.getElementById("bd-preco-adicional").value = precoAdicionalPadrao();
     setLinhas("bd-pendencias", b.pendencias || []);
     const capa = boardEl.querySelector('[data-img-campo="capa"] .rot-mood-thumb');
     const capaUrl = valorDe("bd-capa");
@@ -11651,6 +11909,7 @@
 
   // ---- Abrir o modal (novo ou edição) ----
   async function abrirModalRoteiro(r) {
+    try { await carregarPrecificacaoDados(); } catch (e) { /* segue com R$30 */ }
     document.getElementById("form-roteiro").reset();
     document.getElementById("rot-cenas").innerHTML = "";
     document.getElementById("rot-moodboard").innerHTML = "";
@@ -11735,7 +11994,10 @@
     if (listaRoteiros.some(r => "logo_url" in r)) dados.logo_url = logoUrl;
     else if (logoUrl) alert("Pra logo aparecer, rode antes o arquivo banco-atualizacao-roteiros-logo.sql no Supabase. O resto do roteiro vai ser salvo normalmente.");
     // Mood board + tom/texto na tela: só se as colunas já existem (banco-atualizacao-roteiros-board.sql).
-    const board = lerBoardDoForm();
+    let board = lerBoardDoForm();
+    // A entrega do vídeo é editada na janela própria: mantém a que já existe.
+    const anterior = id ? listaRoteiros.find(x => x.id === id) : null;
+    if (anterior && anterior.board && anterior.board.entrega) board = Object.assign(board || {}, { entrega: anterior.board.entrega });
     const boardOk = await temColunasBoard();
     if (boardOk) dados.board = board;
     else if (board || lerCenasDoForm().some(c => c.tom || c.texto_tela)) alert("Pro mood board (e o tom/texto na tela das cenas) serem salvos, rode antes o arquivo banco-atualizacao-roteiros-board.sql no Supabase. O resto do roteiro vai ser salvo normalmente.");
@@ -11867,6 +12129,7 @@
       "gancho": "gancho", "gancho escolhido": "gancho", "referencia de gancho": "gancho",
       "variacoes de gancho": "ganchos", "variacoes do gancho": "ganchos", "variacoes": "ganchos",
       "ganchos alternativos": "ganchos", "outros ganchos": "ganchos", "ganchos": "ganchos", "opcoes de gancho": "ganchos",
+      "variacoes de cta": "ctas", "variacoes do cta": "ctas", "ctas alternativos": "ctas", "outros ctas": "ctas", "opcoes de cta": "ctas",
       "produtos": "produtos", "produto": "produtos", "minhas fotos": "fotos", "fotos": "fotos",
       "diferenciais": "diferenciais", "diferenciais que entram no video": "diferenciais",
       "evitar": "evitar", "nao fazer": "evitar", "cta": "cta",
@@ -11879,7 +12142,7 @@
       "tom": "tom", "na tela": "texto_tela", "texto na tela": "texto_tela", "tela": "texto_tela", "texto": "texto_tela",
     };
     const r = { titulo: "", subtitulo: "", formato: "", objetivo: "", pontos_importantes: "", sugestao_legenda: "", marca: "", cenas: [] };
-    const bd = { campanha: "", chips: [], paleta: [], clima: [], clima_texto: "", gancho: { frase: "", notas: [], nota: "" }, ganchos: [], produtos: [], fotos: [],
+    const bd = { campanha: "", chips: [], paleta: [], clima: [], clima_texto: "", gancho: { frase: "", notas: [], nota: "" }, ganchos: [], ctas: [], produtos: [], fotos: [],
       diferenciais: [], diferenciais_nota: "", evitar: [], cta: { texto: "", nota: "" }, pendencias: [], paleta_nota: "" };
     let campoTopo = null, secao = null, cena = null, subcena = null;
     const ehCena = /^cena\s*\d+/i;
@@ -11917,6 +12180,7 @@
           if (inline || !bd.gancho.frase && !/^\s*[-•*–]/.test(l)) bd.gancho.frase = tiraAspas(item(l));
           else bd.gancho.notas.push(item(l));
           break;
+        case "ctas":
         case "ganchos": {
           // "Curiosidade | fala | visual | na tela"  ou  "Curiosidade: “fala”"  ou só a fala
           let g;
@@ -11925,7 +12189,7 @@
             const mm = item(l).match(/^([^:“"]{1,30}):\s*(.+)$/);
             g = mm ? { tipo: mm[1].trim(), fala: tiraAspas(mm[2]), visual: "", tela: "" } : { tipo: "", fala: tiraAspas(item(l)), visual: "", tela: "" };
           }
-          if (g.fala) bd.ganchos.push(g);
+          if (g.fala) (secao === "ctas" ? bd.ctas : bd.ganchos).push(g);
           break;
         }
         case "produtos": {
@@ -11996,7 +12260,7 @@
       if (!r.titulo && linha) { r.titulo = linha; return; }
     });
     r.cenas = r.cenas.filter(c => c.tag || c.tempo || c.narracao || c.cena || c.tom || c.texto_tela);
-    const temBoard = bd.campanha || bd.chips.length || bd.paleta.length || bd.clima.length || bd.clima_texto || bd.gancho.frase || bd.ganchos.length ||
+    const temBoard = bd.campanha || bd.chips.length || bd.paleta.length || bd.clima.length || bd.clima_texto || bd.gancho.frase || bd.ganchos.length || bd.ctas.length ||
       bd.produtos.length || bd.fotos.length || bd.diferenciais.length || bd.evitar.length || bd.cta.texto || bd.pendencias.length;
     if (temBoard) r.board = bd;
     const temAlgo = r.titulo || r.objetivo || r.sugestao_legenda || r.cenas.length || temBoard;
@@ -12242,6 +12506,7 @@
     if (processandoAprovacoes) return;
     processandoAprovacoes = true;
     try {
+      await processarEntregasDasMarcas();
       const { data: coments } = await sb.from("roteiro_comentarios").select("roteiro_id, texto, criado_em").ilike("texto", "%Roteiro aprovado!%");
       if (!coments || coments.length === 0) return;
       const ids = [...new Set(coments.map(c => c.roteiro_id))];

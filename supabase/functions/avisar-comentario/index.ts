@@ -63,7 +63,14 @@ Deno.serve(async (req) => {
   const quem = nome || r.marca || "A marca";
   let title = "💬 Novo comentário no roteiro";
   let body = `${quem} comentou em "${r.titulo}". Abra o painel pra ver.`;
-  if (texto.includes("Roteiro aprovado!")) {
+  if (texto.includes("Vídeo aprovado!")) {
+    const data = (texto.match(/Data da postagem:\s*([^\n]+)/) || [])[1];
+    title = `🎬 ${quem} aprovou o vídeo`;
+    body = data ? `"${r.titulo}" aprovado! Postagem: ${data}. Já foi pra Agenda.` : `"${r.titulo}" aprovado!`;
+  } else if (texto.includes("Pediu revisão do vídeo")) {
+    title = `✏️ ${quem} pediu revisão do vídeo`;
+    body = `Revisão em "${r.titulo}". Abra o painel pra ver o que ajustar.`;
+  } else if (texto.includes("Roteiro aprovado!")) {
     title = `✅ ${quem} aprovou o roteiro`;
     body = texto.includes("Observações:")
       ? `"${r.titulo}" aprovado, com observações. Abra o painel pra ver.`

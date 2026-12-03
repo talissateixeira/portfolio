@@ -223,6 +223,80 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
 .erro { color: #b23a2e; font-weight: 600; margin: 12px 0 0; }
 .btn-link { background: none; border: 0; padding: 4px 0; margin-top: 8px; font-size: .9rem; font-weight: 500; color: var(--tinta-suave); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
+/* ---------- Trocar x Adicional ---------- */
+.tipos-uso { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: -8px 0 22px; }
+@media (max-width: 620px) { .tipos-uso { grid-template-columns: 1fr; } }
+.tipos-uso div { padding: 14px 18px; border-radius: 16px; border: 1px solid var(--linha); font-size: .88rem; line-height: 1.45; color: var(--tinta-suave); }
+.tipos-uso b { display: block; color: var(--tinta); font-size: .93rem; margin-bottom: 2px; }
+.gancho .tipo-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gancho .canal { font-size: .64rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; background: rgba(0,0,0,.06); color: var(--tinta-suave); }
+.btn-adicional { border-radius: 99px; padding: 9px 16px; font-weight: 600; font-size: .86rem; cursor: pointer; border: 1.5px dashed var(--marca); background: transparent; color: var(--marca-texto); }
+.btn-adicional.on { border-style: solid; background: var(--marca-clara); }
+.adicionais { margin-top: 18px; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--linha); }
+.adicionais h3 { margin: 0 0 2px; font-size: 1.02rem; font-weight: 600; }
+.adicionais .ad-sub { margin: 0 0 10px; font-size: .85rem; color: var(--tinta-suave); }
+.ad-linha { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid var(--linha); font-size: .92rem; }
+.ad-linha span { display: block; color: var(--tinta-suave); font-size: .84rem; }
+.ad-linha strong { white-space: nowrap; }
+.ad-total { font-size: 1rem; }
+.ad-confirma { display: flex !important; gap: 10px; align-items: flex-start; margin: 12px 0 0 !important; font-size: .9rem !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--tinta) !important; cursor: pointer; }
+.ad-confirma input { width: 18px !important; height: 18px; margin: 2px 0 0 !important; padding: 0 !important; flex-shrink: 0; accent-color: var(--marca); }
+
+/* ---------- Abas Roteiro | Entrega ---------- */
+.topo-meio { display: flex; align-items: center; gap: 14px; }
+.abas-topo { display: inline-flex; background: var(--cinza); border-radius: 99px; padding: 3px; }
+.abas-topo button { border: 0; background: none; padding: 7px 16px; border-radius: 99px; font-weight: 600; font-size: .84rem; color: var(--tinta-suave); cursor: pointer; }
+.abas-topo button.on { background: var(--tinta); color: #fff; }
+@media (max-width: 560px) { .topo { flex-wrap: wrap; } .topo .assina { display: none; } }
+
+/* ---------- Entrega do vídeo ---------- */
+.ent-hero { padding: 40px 0 8px; }
+.ent-hero h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.05; margin: 10px 0 6px; }
+.ent-sub { margin: 0; color: var(--tinta-suave); }
+.ent-secao { margin-top: 40px; }
+.ent-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.ent-cab h3, .ent-col h3 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
+.ent-cab p, .ent-col > p { margin: 2px 0 0; font-size: .88rem; color: var(--tinta-suave); }
+.btn-pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; padding: 10px 18px; font-weight: 600; font-size: .88rem; cursor: pointer; border: 1px solid var(--linha); background: #fff; color: var(--tinta); text-decoration: none; }
+.btn-pill.escuro { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.ent-arquivos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.ent-arq .quadro { position: relative; border-radius: 16px; overflow: hidden; background: var(--cinza); aspect-ratio: 9 / 16; cursor: pointer; }
+.ent-arq .quadro video, .ent-arq .quadro img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ent-arq .quadro .play { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; }
+.ent-arq .quadro .play::after { content: ""; margin-left: 4px; border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.ent-arq .quadro .doc { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 600; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .08em; }
+.ent-arq .nome { margin: 8px 0 8px; font-size: .84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ent-arq .acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ent-arq .acoes .btn-pill { justify-content: center; padding: 7px 8px; font-size: .8rem; }
+.ent-duas { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: start; margin-top: 44px; }
+@media (max-width: 760px) { .ent-duas { grid-template-columns: 1fr; } }
+.cal { margin-top: 14px; border: 1px solid var(--linha); border-radius: 20px; padding: 16px; }
+.cal-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.cal-topo b { font-size: .95rem; }
+.cal-nav { display: flex; gap: 6px; }
+.cal-nav button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--linha); background: #fff; cursor: pointer; }
+.cal-nav button:disabled { opacity: .35; cursor: default; }
+.cal-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-sem { font-size: .64rem; font-weight: 600; letter-spacing: .06em; text-align: center; color: var(--tinta-suave); padding-bottom: 4px; }
+.cal-dia { aspect-ratio: 1.15 / 1; border-radius: 10px; border: 0; font-size: .86rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.cal-dia small { font-size: .55rem; font-weight: 500; }
+.cal-dia.livre { background: #e7f4ea; color: #1e6b37; cursor: pointer; }
+.cal-dia.livre:hover { outline: 2px solid #1e6b37; }
+.cal-dia.ocupado { background: transparent; color: #b8b8bd; text-decoration: line-through; }
+.cal-dia.passado { background: transparent; color: #d1d1d6; }
+.cal-dia.escolhido { background: var(--tinta); color: #fff; }
+.cal-legenda { display: flex; gap: 14px; margin-top: 12px; font-size: .74rem; color: var(--tinta-suave); }
+.cal-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.cal-escolha { margin: 12px 0 0; font-size: .9rem; font-weight: 600; }
+.legenda-box { margin-top: 14px; padding: 16px 18px; border-radius: 16px; background: var(--cinza); white-space: pre-wrap; font-size: .95rem; line-height: 1.55; }
+.ent-resposta { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--linha); }
+.ent-resposta .botoes { justify-content: center; }
+.ent-resposta .btn { flex: 0 1 220px; }
+.ent-resposta textarea { display: block; width: 100%; min-height: 110px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 14px; background: var(--cinza); font-size: .95rem; resize: vertical; }
+.visor { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.86); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.visor video, .visor img { max-width: 100%; max-height: 86vh; border-radius: 14px; background: #000; }
+.visor button { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; font-size: 1.3rem; cursor: pointer; }
+
 .rodape { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--linha); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: .8rem; color: var(--tinta-suave); }
 .rodape .assinatura { font-family: var(--assinatura); font-size: 1.25rem; color: var(--tinta); }
 </style>
@@ -287,6 +361,15 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
     area.hidden = true;
   }
   $("#btn-recarregar").addEventListener("click", () => location.reload());
+  $("#topo").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-vista]"); if (!b || !ultimoDesenho) return;
+    VISTA = b.dataset.vista;
+    const u = new URL(location.href);
+    if (VISTA === "entrega") u.searchParams.set("ver", "entrega"); else u.searchParams.delete("ver");
+    history.replaceState(null, "", u);
+    desenhar.apply(null, ultimoDesenho);
+    window.scrollTo({ top: 0 });
+  });
   if (!id || !token) { mostrarEstado("#erro"); return; }
 
   // Rascunho dos comentários neste aparelho (não perde se fechar a página)
@@ -318,11 +401,16 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
   }
 
   // ---------- Topo: logo da marca (painel → portfólio → nome escrito) ----------
+  function temEntrega(b) { const e = b && b.entrega; return !!(e && (lista(e.arquivos).some((a) => urlSegura(a && a.url)) || urlSegura(e.drive_url))); }
+  let VISTA = params.get("ver") === "entrega" ? "entrega" : "roteiro";
   function desenharTopo(r) {
     const marca = txt(r.marca);
+    const b = (r.board && typeof r.board === "object") ? r.board : {};
+    const abas = temEntrega(b) ? `<span class="abas-topo"><button type="button" data-vista="roteiro"${VISTA === "roteiro" ? ' class="on"' : ""}>Roteiro</button><button type="button" data-vista="entrega"${VISTA === "entrega" ? ' class="on"' : ""}>Entrega</button></span>` : "";
+    const e = b.entrega || {};
     $("#topo").innerHTML =
       `<span class="marca-logo" id="topo-logo"${marca ? "" : " hidden"}><span class="marca-nome">${esc(marca)}</span></span>` +
-      `<span class="assina"><b>Roteiro UGC</b>por Talissa Müller</span>`;
+      `<span class="topo-meio">${abas}<span class="assina"><b>${VISTA === "entrega" ? "Entrega UGC" + (txt(e.versao) ? " · versão " + esc(e.versao) : "") : "Roteiro UGC"}</b>por Talissa Müller</span></span>`;
     const fontes = [urlSegura(r.logo_url), marca ? "../logos-marcas/" + slug(marca) + ".png" : ""].filter(Boolean);
     (function tentar(i) {
       if (i >= fontes.length) return;
@@ -354,9 +442,14 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
   let cenasAtuais = [];
   let ultimoDesenho = null;
 
-  // ---------- Variações de gancho ----------
-  // G.lista = board.ganchos; G.idx = cena do gancho; G.escolha = variação em uso (null = original)
+  // ---------- Variações de gancho e de CTA ----------
+  // V.lista = board.ganchos / board.ctas; V.idx = cena trocada; V.escolha = variação em uso (null = original)
   const G = { lista: [], idx: -1, original: null, fraseOriginal: "", escolha: null };
+  const C = { lista: [], idx: -1, original: null, fraseOriginal: "", escolha: null };
+  const VAR = { g: G, c: C };
+  // Adicionais pagos: AD.sel guarda "g0", "c1"… (gancho/CTA + índice)
+  const AD = { preco: 0, sel: [], confirmado: false };
+  const moeda = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
   function camposCena(c) {
     const fala = semAspas(c.narracao);
@@ -364,32 +457,55 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
       (txt(c.cena) ? `<p class="campo visual"><b>Visual</b>${esc(c.cena)}</p>` : "") +
       (txt(c.texto_tela) ? `<p class="campo"><b>Texto na tela</b><span class="tela">${esc(semAspas(c.texto_tela))}</span></p>` : "");
   }
-  function ganchoEscolhido() { return G.escolha == null ? null : G.lista[G.escolha] || null; }
-  function camposGancho() {
-    const g = ganchoEscolhido(), o = G.original || {};
-    if (!g) return camposCena(o);
-    return `<div class="trocado"><b>Gancho trocado</b>${txt(g.tipo) ? `<span>Variação: ${esc(g.tipo)}</span>` : ""}<button type="button" class="btn-link" data-original>Voltar ao original</button></div>` +
-      camposCena({ narracao: g.fala, tom: "", cena: txt(g.visual) || o.cena, texto_tela: txt(g.tela) ? g.tela : "" });
+  function varEscolhida(V) { return V.escolha == null ? null : V.lista[V.escolha] || null; }
+  function ganchoEscolhido() { return varEscolhida(G); }
+  function camposVar(k) {
+    const V = VAR[k], v = varEscolhida(V), o = V.original || {};
+    if (!v) return camposCena(o);
+    return `<div class="trocado"><b>${k === "g" ? "Gancho trocado" : "CTA trocado"}</b>${txt(v.tipo) ? `<span>Variação: ${esc(v.tipo)}</span>` : ""}<button type="button" class="btn-link" data-original data-k="${k}">Voltar ao original</button></div>` +
+      camposCena({ narracao: v.fala, tom: "", cena: txt(v.visual) || o.cena, texto_tela: txt(v.tela) ? v.tela : "" });
   }
-  function listaGanchosHtml() {
-    return G.lista.map((g, i) => {
-      const emUso = G.escolha === i;
+  function listaVarHtml(k) {
+    const V = VAR[k];
+    return V.lista.map((v, i) => {
+      const emUso = V.escolha === i, chave = k + i, ad = AD.sel.includes(chave);
       return `<div class="gancho${emUso ? " em-uso" : ""}">` +
-        (txt(g.tipo) ? `<span class="tipo">${esc(g.tipo)}</span>` : "") +
-        `<span class="fala-g">“${esc(semAspas(g.fala))}”</span>` +
-        (txt(g.visual) ? `<p class="extra"><b>Visual:</b> ${esc(g.visual)}</p>` : "") +
-        (txt(g.tela) ? `<p class="extra"><b>Texto na tela:</b> ${esc(semAspas(g.tela))}</p>` : "") +
+        (txt(v.tipo) || txt(v.canal) ? `<div class="tipo-linha">${txt(v.tipo) ? `<span class="tipo">${esc(v.tipo)}</span>` : ""}${txt(v.canal) ? `<span class="canal">${esc(v.canal)}</span>` : ""}</div>` : "") +
+        `<span class="fala-g">“${esc(semAspas(v.fala))}”</span>` +
+        (txt(v.visual) ? `<p class="extra"><b>Visual:</b> ${esc(v.visual)}</p>` : "") +
+        (txt(v.tela) ? `<p class="extra"><b>Texto na tela:</b> ${esc(semAspas(v.tela))}</p>` : "") +
         `<div class="acoes">${emUso
-          ? `<span class="selo-uso">Em uso no roteiro</span><button type="button" class="btn-link" data-original>Voltar ao original</button>`
-          : `<button type="button" class="btn-trocar" data-trocar="${i}">Trocar por esse</button>`}</div></div>`;
+          ? `<span class="selo-uso">Em uso no roteiro</span><button type="button" class="btn-link" data-original data-k="${k}">Voltar ao original</button>`
+          : `<button type="button" class="btn-trocar" data-trocar="${i}" data-k="${k}">Trocar por esse</button>`}` +
+        (AD.preco ? `<button type="button" class="btn-adicional${ad ? " on" : ""}" data-adicional="${chave}">${ad ? "✓ Adicionado" : "+ Adicional"} · ${moeda(AD.preco)}</button>` : "") +
+        `</div></div>`;
     }).join("");
   }
-  function trocarGancho(i) {
-    G.escolha = i;
-    const campos = $("#campos-gancho"); if (campos) campos.innerHTML = camposGancho();
-    const lista = $("#lista-ganchos"); if (lista) lista.innerHTML = listaGanchosHtml();
-    const ref = $("#gancho-ref"), g = ganchoEscolhido();
-    if (ref) ref.textContent = "“" + (g ? semAspas(g.fala) : G.fraseOriginal) + "”";
+  function trocarVar(k, i) {
+    const V = VAR[k];
+    V.escolha = i;
+    const campos = $("#campos-" + k); if (campos) campos.innerHTML = camposVar(k);
+    const l = $("#lista-" + k); if (l) l.innerHTML = listaVarHtml(k);
+    const v = varEscolhida(V);
+    if (k === "g") { const ref = $("#gancho-ref"); if (ref) ref.textContent = "“" + (v ? semAspas(v.fala) : G.fraseOriginal) + "”"; }
+    else { const ref = $("#cta-ref"); if (ref) ref.textContent = v ? semAspas(v.fala) : C.fraseOriginal; }
+  }
+  function itensAdicionais() {
+    return AD.sel.map((chave) => {
+      const k = chave[0], v = (VAR[k] || { lista: [] }).lista[Number(chave.slice(1))];
+      return v ? { chave, rot: (k === "g" ? "Gancho adicional" : "CTA adicional") + (txt(v.tipo) ? " · " + txt(v.tipo) : ""), fala: semAspas(v.fala) } : null;
+    }).filter(Boolean);
+  }
+  function renderAdicionais() {
+    const box = $("#adicionais-box"); if (!box) return;
+    const itens = itensAdicionais();
+    if (!itens.length || !AD.preco) { box.hidden = true; box.innerHTML = ""; return; }
+    const total = itens.length * AD.preco;
+    box.hidden = false;
+    box.innerHTML = `<h3>Adicionais</h3><p class="ad-sub">Cada adicional é uma versão extra do mesmo vídeo, com outro gancho ou outro CTA.</p>` +
+      itens.map((it) => `<div class="ad-linha"><div><b>${esc(it.rot)}</b><span>“${esc(it.fala)}”</span></div><strong>${moeda(AD.preco)}</strong></div>`).join("") +
+      `<div class="ad-linha ad-total"><b>Total</b><strong>${moeda(total)}</strong></div>` +
+      `<label class="ad-confirma"><input type="checkbox" id="ad-confirmo"${AD.confirmado ? " checked" : ""}> Confirmo a compra de ${itens.length} ${itens.length === 1 ? "adicional" : "adicionais"}, no valor total de ${moeda(total)}.</label>`;
   }
 
   function desenhar(r, cenas, moodboard) {
@@ -398,7 +514,9 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
     const b = (r.board && typeof r.board === "object") ? r.board : {};
     const paleta = lista(b.paleta).filter((p) => p && typeof p === "object");
     aplicarTema(paleta);
+    if (VISTA === "entrega" && !temEntrega(b)) VISTA = "roteiro";
     desenharTopo(r);
+    if (VISTA === "entrega") { desenharEntrega(r, b); return; }
     document.title = "Roteiro " + (txt(r.marca) ? r.marca + " · " : "") + (r.titulo || "") + " | Talissa Müller";
 
     const faixa = (tempo) => { const m = String(tempo || "").match(/(\d+)\s*(?:-|–|a|até)\s*(\d+)/); return m ? [Number(m[1]), Number(m[2])] : null; };
@@ -448,6 +566,21 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
     G.fraseOriginal = fraseGancho;
     const salvoG = (ler(chaveRascunho) || {}).gancho || (respondi && respondi.gancho);
     G.escolha = salvoG && typeof salvoG.indice === "number" && G.lista[salvoG.indice] ? salvoG.indice : null;
+    // CTA: a cena com tag CTA/chamada (senão a última), e o texto do quadro "Chamada final"
+    const ctaB = b.cta || {};
+    let idxCta = cenas.findIndex((c) => /cta|chamada|fechamento/i.test(c.tag || ""));
+    C.lista = lista(b.ctas).filter((x) => x && typeof x === "object" && txt(x.fala));
+    if (idxCta < 0 && C.lista.length && cenas.length) idxCta = cenas.length - 1;
+    if (idxCta === G.idx && G.lista.length) idxCta = -1;
+    C.idx = idxCta;
+    C.original = cenas[idxCta] || null;
+    C.fraseOriginal = txt(ctaB.texto) || (C.original ? semAspas(C.original.narracao) : "");
+    const salvoC = (ler(chaveRascunho) || {}).cta || (respondi && respondi.cta);
+    C.escolha = salvoC && typeof salvoC.indice === "number" && C.lista[salvoC.indice] ? salvoC.indice : null;
+    AD.preco = Number(b.preco_adicional) || 0;
+    const salvoAd = (ler(chaveRascunho) || {}).adicionais || (respondi && respondi.adicionais) || [];
+    AD.sel = salvoAd.map((x) => (typeof x === "string" ? x : x && x.chave)).filter((k) => k && VAR[k[0]] && VAR[k[0]].lista[Number(k.slice(1))]);
+    AD.confirmado = false;
     const fraseBloco = ganchoEscolhido() ? semAspas(ganchoEscolhido().fala) : fraseGancho;
     const notasGancho = lista(g.notas).concat(txt(g.nota) ? [g.nota] : []);
     const blocoGancho = fraseBloco
@@ -506,7 +639,7 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
       return `<article class="cena${i === idxGancho && fraseGancho ? " destaque" : ""}">
         <div class="cena-lado"><span class="num">${num}</span>${txt(c.tag) ? `<span class="nome">${esc(c.tag)}</span>` : ""}${txt(c.tempo) ? `<span class="tempo">${esc(c.tempo)}</span>` : ""}</div>
         <div class="cena-corpo">
-          ${i === G.idx && G.lista.length ? `<div id="campos-gancho">${camposGancho()}</div>` : camposCena(c)}
+          ${i === G.idx && G.lista.length ? `<div id="campos-g">${camposVar("g")}</div>` : i === C.idx && C.lista.length ? `<div id="campos-c">${camposVar("c")}</div>` : camposCena(c)}
           <div class="comentar">
             <button type="button" class="btn-comentar" data-abrir="${i}"${rasc ? " hidden" : ""}>Comentar esta cena</button>
             <textarea class="caixa-comentario" data-cena="${i}" placeholder="O que você gostaria de mudar nesta cena?" aria-label="Comentário da cena ${num}"${rasc ? "" : " hidden"}>${esc(rasc)}</textarea>
@@ -519,10 +652,17 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
     const secaoCenas = cenas.length
       ? `<section class="secao"><span class="eyebrow">Roteiro</span><h2>Cena a cena</h2><div class="cenas">${htmlCenas}</div>${lerFalas}</section>` : "";
 
+    const tiposUso = (oque) => AD.preco ? `<div class="tipos-uso"><div><b>Trocar (sem custo)</b>Substitui ${oque} do roteiro. Fica um vídeo só, com ${oque} que você escolher.</div><div><b>Adicional (${moeda(AD.preco)} cada)</b>Mantém o roteiro e eu gravo também uma versão extra do vídeo com essa opção.</div></div>` : "";
     const secaoGanchos = G.lista.length
-      ? `<section class="secao"><span class="eyebrow">Para escolher</span><h2>Variações de gancho</h2>
-         <p class="intro">Prefere outro começo? Toque em <b>Trocar por esse</b> e ${G.idx >= 0 ? "a cena " + String(G.idx + 1).padStart(2, "0") + " muda" : "o gancho muda"} na hora. Dá para voltar ao original quando quiser.</p>
-         <div class="ganchos" id="lista-ganchos">${listaGanchosHtml()}</div></section>` : "";
+      ? `<section class="secao"><span class="eyebrow">Para testar</span><h2>Variações de gancho</h2>
+         <p class="intro">Prefere outro começo? ${AD.preco ? "Escolha como usar cada variação:" : `Toque em <b>Trocar por esse</b> e ${G.idx >= 0 ? "a cena " + String(G.idx + 1).padStart(2, "0") + " muda" : "o gancho muda"} na hora. Dá para voltar ao original quando quiser.`}</p>
+         ${tiposUso("o gancho")}
+         <div class="ganchos" id="lista-g">${listaVarHtml("g")}</div></section>` : "";
+    const secaoCtas = C.lista.length
+      ? `<section class="secao"><span class="eyebrow">Para testar</span><h2>Variações de CTA</h2>
+         <p class="intro">Prefere outro fechamento? ${AD.preco ? "Escolha como usar cada variação:" : "Toque em <b>Trocar por esse</b> e o final do vídeo muda na hora."}</p>
+         ${tiposUso("o CTA")}
+         <div class="ganchos" id="lista-c">${listaVarHtml("c")}</div></section>` : "";
 
     // ---- Detalhes: gravação e cuidados ----
     const pontos = txt(r.pontos_importantes).split(/\n+/).map((l) => l.replace(/^\s*(?:[-•*–✓✅]|\d+[.)])\s*/, "").trim()).filter(Boolean);
@@ -533,7 +673,7 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
     if (pontos.length) col.push(`<div><h3>O que não pode faltar</h3>${ul(pontos)}</div>`);
     if (dif.length) col.push(`<div><h3>Diferenciais que entram no vídeo</h3>${ul(dif)}${txt(b.diferenciais_nota) ? `<p class="nota">${esc(b.diferenciais_nota)}</p>` : ""}</div>`);
     if (evitar.length) col.push(`<div><h3>O que eu evito</h3>${ul(evitar)}</div>`);
-    if (txt(cta.texto)) col.push(`<div class="cta-box"><span class="sub">Chamada final</span><p class="cta-txt">${esc(cta.texto)}</p>${txt(cta.nota) ? `<p class="nota">${esc(cta.nota)}</p>` : ""}</div>`);
+    if (txt(cta.texto) || C.lista.length) col.push(`<div class="cta-box"><span class="sub">Chamada final</span><p class="cta-txt" id="cta-ref">${esc(varEscolhida(C) ? semAspas(varEscolhida(C).fala) : (txt(cta.texto) || C.fraseOriginal))}</p>${txt(cta.nota) ? `<p class="nota">${esc(cta.nota)}</p>` : ""}</div>`);
     const confirmar = pend.length ? `<div class="confirmar-box"><h3>Preciso confirmar com você</h3><ol>${pend.map((p) => `<li>${esc(p)}</li>`).join("")}</ol><p>Pode me responder no comentário geral, lá embaixo.</p></div>` : "";
     const detalhes = col.length || confirmar
       ? `<section class="secao"><span class="eyebrow">Detalhes</span><h2>Gravação e cuidados</h2>${col.length ? `<div class="colunas">${col.join("")}</div>` : ""}${confirmar}</section>` : "";
@@ -551,6 +691,7 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
           <textarea class="caixa-comentario" id="comentario-geral" maxlength="4000" placeholder="Ex.: o tom está ótimo, só quero trocar a frase final.">${esc(rascunho.geral || "")}</textarea>
           <label for="nome-marca">Seu nome (opcional)</label>
           <input id="nome-marca" type="text" maxlength="80" placeholder="Ex.: Ana, da ${esc(txt(r.marca) || "marca")}" value="${esc(rascunho.nome || "")}">
+          <div class="adicionais" id="adicionais-box" hidden></div>
           <p class="contador" id="contador"></p>
           <div class="botoes" id="botoes">
             <button type="button" class="btn btn-ajuste" id="btn-ajuste">Solicitar ajuste</button>
@@ -561,13 +702,188 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
         </div>
       </section>`;
 
-    area.innerHTML = hero + aviso + blocoGancho + mood + secaoCenas + secaoGanchos + detalhes + resposta +
+    area.innerHTML = hero + aviso + blocoGancho + mood + secaoCenas + secaoGanchos + secaoCtas + detalhes + resposta +
       `<footer class="rodape"><span>Roteiro ${esc(txt(r.marca) ? r.marca + " · " : "")}${esc(r.titulo || "")}</span><span class="assinatura">Talissa Müller</span></footer>`;
 
     $("#carregando").hidden = true;
     area.hidden = false;
+    renderAdicionais();
     atualizarContador();
   }
+
+
+  // =====================================================================
+  // ENTREGA DO VÍDEO (aba "Entrega", board.entrega): arquivos pra assistir
+  // e baixar, data da postagem num calendário (dias ocupados vêm do painel),
+  // legenda, e "Aprovar vídeo" / "Solicitar revisão" (vira 1 comentário).
+  // =====================================================================
+  const CAL = { mes: null, escolhido: null, ocupados: new Set(), min: null };
+  const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const SEMANA = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const isoDe = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const dataLonga = (iso) => { const d = new Date(iso + "T12:00:00"); return SEMANA[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()]; };
+  const dataCurta = (iso) => iso.split("-").reverse().join("/");
+  function tipoArquivo(a) {
+    if (txt(a.tipo)) return a.tipo;
+    const u = String(a.url || "").split("?")[0].toLowerCase();
+    if (/\.(mp4|mov|m4v|webm)$/.test(u)) return "video";
+    if (/\.(jpe?g|png|webp|gif|heic)$/.test(u)) return "imagem";
+    return "arquivo";
+  }
+  function urlBaixar(a) {
+    const u = urlSegura(a.url);
+    if (/\/storage\/v1\/object\/public\//.test(u)) return u + (u.includes("?") ? "&" : "?") + "download=" + encodeURIComponent(txt(a.nome) || "arquivo");
+    return u;
+  }
+  let chaveEntrega = "";
+  function desenharEntrega(r, b) {
+    const e = b.entrega || {};
+    chaveEntrega = "entrega_resp_" + String(token).slice(0, 12) + "_v" + (txt(e.versao) || "1");
+    const resp = ler(chaveEntrega);
+    const arquivos = lista(e.arquivos).filter((a) => a && urlSegura(a.url));
+    const pedirData = e.pedir_data !== false;
+    document.title = "Entrega " + (txt(r.marca) ? r.marca + " · " : "") + (txt(e.titulo) || r.titulo || "") + " | Talissa Müller";
+    CAL.ocupados = new Set(lista(e.ocupados));
+    const hoje = new Date(); hoje.setHours(12, 0, 0, 0);
+    CAL.min = isoDe(hoje);
+    const rasc = ler(chaveEntrega + "_rasc") || {};
+    CAL.escolhido = (resp && resp.data) || rasc.data || null;
+    const base = CAL.escolhido ? new Date(CAL.escolhido + "T12:00:00") : hoje;
+    CAL.mes = new Date(base.getFullYear(), base.getMonth(), 1, 12);
+
+    let aviso = "";
+    if (txt(e.aprovado_em) || (resp && resp.acao === "aprovar")) {
+      const d = txt(e.data_postagem) || (resp && resp.data);
+      aviso = `<div class="aviso aprovado" style="margin-top:24px"><b>Vídeo aprovado</b>${d ? "Postagem marcada para " + esc(dataLonga(d)) + ". " : ""}Obrigada! 💛</div>`;
+    } else if (resp && resp.acao === "revisao") {
+      aviso = `<div class="aviso ajuste" style="margin-top:24px"><b>Revisão pedida</b>Recebi o seu pedido em ${esc(dataHora(resp.quando))}. Ajusto e te mando a nova versão neste mesmo link.</div>`;
+    }
+    const cards = arquivos.map((a, i) => {
+      const tipo = tipoArquivo(a), u = urlSegura(a.url), nome = txt(a.nome) || ("Arquivo " + (i + 1));
+      const quadro = tipo === "video" ? `<video src="${esc(u)}#t=0.1" muted playsinline preload="metadata"></video><span class="play"></span>`
+        : tipo === "imagem" ? `<img src="${esc(u)}" alt="${esc(nome)}" loading="lazy">` : `<span class="doc">Arquivo</span>`;
+      return `<div class="ent-arq"><div class="quadro" data-ver="${i}">${quadro}</div><div class="nome" title="${esc(nome)}">${esc(nome)}</div>
+        <div class="acoes"><button type="button" class="btn-pill" data-ver="${i}">${tipo === "video" ? "Assistir" : tipo === "imagem" ? "Ver" : "Abrir"}</button><a class="btn-pill" href="${esc(urlBaixar(a))}" download="${esc(nome)}" target="_blank" rel="noopener">Baixar</a></div></div>`;
+    }).join("");
+    const drive = urlSegura(e.drive_url);
+    const legenda = txt(e.legenda) || txt(r.sugestao_legenda);
+    const respondido = !!resp || !!txt(e.aprovado_em);
+    area.innerHTML = `<div class="ent">
+      <section class="ent-hero"><div class="eyebrow">Entrega do vídeo${txt(e.versao) ? " · versão " + esc(e.versao) : ""}</div>
+        <h1>${esc(txt(e.titulo) || r.titulo || "Seu vídeo")}</h1>
+        <p class="ent-sub">${esc([txt(r.marca), txt(r.subtitulo)].filter(Boolean).join(" · "))}</p></section>
+      ${aviso}
+      <section class="ent-secao"><div class="ent-cab"><div><h3>Arquivos da entrega</h3><p>${arquivos.length ? "Assista aqui ou baixe cada arquivo." : "Os arquivos estão na pasta do Drive."}</p></div>
+        ${drive ? `<a class="btn-pill escuro" href="${esc(drive)}" target="_blank" rel="noopener">Abrir no Drive ↗</a>` : ""}</div>
+        ${arquivos.length ? `<div class="ent-arquivos">${cards}</div>` : ""}</section>
+      <div class="ent-duas">
+        ${pedirData ? `<section class="ent-col"><h3>Data da postagem</h3><p>Os dias em verde estão livres na minha agenda.</p><div class="cal" id="cal"></div><p class="cal-escolha" id="cal-escolha"></p></section>` : "<div></div>"}
+        ${legenda ? `<section class="ent-col"><h3>Legenda</h3><p>Vai no perfil da marca.</p><div class="legenda-box" id="legenda-txt">${esc(legenda)}</div><button type="button" class="btn-pill" id="copiar-legenda" style="margin-top:10px">Copiar legenda</button></section>` : ""}
+      </div>
+      <section class="ent-resposta" id="ent-resposta">
+        <div id="ent-feito"${respondido ? "" : " hidden"} style="text-align:center"><p style="margin:0;color:var(--tinta-suave)">Sua resposta já chegou pra mim. Obrigada! 💛</p><button type="button" class="btn-link" id="ent-de-novo">Quero mandar outra resposta</button></div>
+        <div id="ent-form"${respondido ? " hidden" : ""}>
+          <div class="botoes" id="ent-botoes"><button type="button" class="btn btn-aprovar" id="ent-aprovar">Aprovar vídeo</button><button type="button" class="btn btn-ajuste" id="ent-revisao">Solicitar revisão</button></div>
+          <div id="ent-revisao-box" hidden><textarea id="ent-revisao-txt" maxlength="4000" placeholder="O que você quer que eu ajuste? Pode citar o arquivo e o segundo do vídeo.">${esc(rasc.revisao || "")}</textarea>
+            <div class="botoes"><button type="button" class="btn btn-ajuste" id="ent-revisao-voltar">Voltar</button><button type="button" class="btn btn-aprovar" id="ent-revisao-enviar">Enviar pedido de revisão</button></div></div>
+          <div class="confirmar" id="ent-confirmar" hidden></div>
+          <p class="erro" id="ent-erro" hidden style="text-align:center"></p>
+        </div>
+      </section>
+      <footer class="rodape"><span>Entrega feita por Talissa Müller · UGC Creator</span><span class="assinatura">Talissa Müller</span></footer>
+    </div>`;
+    area._arquivos = arquivos;
+    $("#carregando").hidden = true;
+    area.hidden = false;
+    if (pedirData) renderCal();
+  }
+  function renderCal() {
+    const box = $("#cal"); if (!box) return;
+    const m = CAL.mes, ano = m.getFullYear(), mes = m.getMonth();
+    const primeiro = new Date(ano, mes, 1, 12).getDay(), dias = new Date(ano, mes + 1, 0).getDate();
+    const hoje = new Date(); const limite = new Date(hoje.getFullYear(), hoje.getMonth() + 4, 1);
+    const podeVoltar = new Date(ano, mes, 1) > new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+    const podeIr = new Date(ano, mes + 1, 1) < limite;
+    let cel = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"].map((d) => `<span class="cal-sem">${d}</span>`).join("");
+    for (let i = 0; i < primeiro; i++) cel += "<span></span>";
+    for (let d = 1; d <= dias; d++) {
+      const iso = isoDe(new Date(ano, mes, d, 12));
+      let cls = "livre", extra = "";
+      if (iso < CAL.min) cls = "passado";
+      else if (CAL.ocupados.has(iso)) { cls = "ocupado"; extra = "<small>ocupado</small>"; }
+      if (iso === CAL.escolhido) cls = "escolhido";
+      cel += `<button type="button" class="cal-dia ${cls}"${cls === "livre" || cls === "escolhido" ? ` data-dia="${iso}"` : " disabled"}>${d}${extra}</button>`;
+    }
+    box.innerHTML = `<div class="cal-topo"><b>${MESES[mes].charAt(0).toUpperCase() + MESES[mes].slice(1)} de ${ano}</b><span class="cal-nav"><button type="button" data-cal="-1"${podeVoltar ? "" : " disabled"} aria-label="Mês anterior">‹</button><button type="button" data-cal="1"${podeIr ? "" : " disabled"} aria-label="Próximo mês">›</button></span></div>
+      <div class="cal-grade">${cel}</div>
+      <div class="cal-legenda"><span><i style="background:#e7f4ea;border:1px solid #1e6b37"></i>Livre</span><span><i style="background:var(--tinta)"></i>Escolhido</span><span><i style="background:#eee"></i>Indisponível</span></div>`;
+    const esc2 = $("#cal-escolha");
+    if (esc2) esc2.textContent = CAL.escolhido ? "Postagem em " + dataLonga(CAL.escolhido) + "." : "Escolha um dia livre no calendário.";
+  }
+  function textoEntrega(acao) {
+    const e = ((ultimoDesenho[0].board || {}).entrega) || {};
+    const v = txt(e.versao) ? " (versão " + txt(e.versao) + ")" : "";
+    if (acao === "aprovar") return "🎬 Vídeo aprovado!" + v + (CAL.escolhido ? "\nData da postagem: " + dataCurta(CAL.escolhido) + " (" + SEMANA[new Date(CAL.escolhido + "T12:00:00").getDay()] + ")" : "");
+    return "✏️ Pediu revisão do vídeo" + v + ":\n\n" + ($("#ent-revisao-txt").value.trim());
+  }
+  async function enviarEntrega(acao, botao, rotulo) {
+    botao.disabled = true; botao.textContent = "Enviando…";
+    try {
+      const { error } = await sb.rpc("comentar_roteiro", { p_id: id, p_token: token, p_nome: "", p_texto: textoEntrega(acao) });
+      if (error) throw error;
+      gravar(chaveEntrega, { acao, quando: new Date().toISOString(), data: acao === "aprovar" ? CAL.escolhido : null });
+      apagar(chaveEntrega + "_rasc");
+      desenhar.apply(null, ultimoDesenho);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      botao.disabled = false; botao.textContent = rotulo;
+      const erro = $("#ent-erro"); erro.textContent = "Não consegui enviar agora. Confira a internet e tente de novo."; erro.hidden = false;
+    }
+  }
+  area.addEventListener("click", (e) => {
+    if (!e.target.closest(".ent")) return;
+    const ver = e.target.closest("[data-ver]");
+    if (ver) {
+      const a = (area._arquivos || [])[Number(ver.dataset.ver)]; if (!a) return;
+      const tipo = tipoArquivo(a), u = urlSegura(a.url);
+      if (tipo === "arquivo") { window.open(u, "_blank", "noopener"); return; }
+      const visor = document.createElement("div");
+      visor.className = "visor";
+      visor.innerHTML = (tipo === "video" ? `<video src="${esc(u)}" controls autoplay playsinline></video>` : `<img src="${esc(u)}" alt="">`) + `<button type="button" aria-label="Fechar">×</button>`;
+      visor.addEventListener("click", (ev) => { if (ev.target === visor || ev.target.tagName === "BUTTON") visor.remove(); });
+      document.body.appendChild(visor);
+      return;
+    }
+    const nav = e.target.closest("[data-cal]");
+    if (nav) { CAL.mes = new Date(CAL.mes.getFullYear(), CAL.mes.getMonth() + Number(nav.dataset.cal), 1, 12); renderCal(); return; }
+    const dia = e.target.closest("[data-dia]");
+    if (dia) { CAL.escolhido = dia.dataset.dia; gravar(chaveEntrega + "_rasc", Object.assign(ler(chaveEntrega + "_rasc") || {}, { data: CAL.escolhido })); $("#ent-erro").hidden = true; renderCal(); return; }
+    if (e.target.closest("#copiar-legenda")) {
+      const b = e.target.closest("#copiar-legenda");
+      navigator.clipboard.writeText($("#legenda-txt").textContent).then(() => { b.textContent = "Copiada ✓"; setTimeout(() => (b.textContent = "Copiar legenda"), 1500); });
+      return;
+    }
+    if (e.target.closest("#ent-de-novo")) { $("#ent-feito").hidden = true; $("#ent-form").hidden = false; return; }
+    if (e.target.closest("#ent-revisao")) { $("#ent-botoes").hidden = true; $("#ent-revisao-box").hidden = false; $("#ent-revisao-txt").focus(); return; }
+    if (e.target.closest("#ent-revisao-voltar")) { $("#ent-botoes").hidden = false; $("#ent-revisao-box").hidden = true; return; }
+    if (e.target.closest("#ent-revisao-enviar")) {
+      if (!$("#ent-revisao-txt").value.trim()) { const er = $("#ent-erro"); er.textContent = "Escreva o que você quer que eu ajuste."; er.hidden = false; return; }
+      enviarEntrega("revisao", e.target.closest("button"), "Enviar pedido de revisão");
+      return;
+    }
+    if (e.target.closest("#ent-aprovar")) {
+      const e2 = ((ultimoDesenho[0].board || {}).entrega) || {};
+      if (e2.pedir_data !== false && !CAL.escolhido) { const er = $("#ent-erro"); er.textContent = "Escolha um dia livre no calendário para a postagem."; er.hidden = false; $("#cal").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      const conf = $("#ent-confirmar");
+      conf.innerHTML = `<b>Aprovar o vídeo?</b><br>${CAL.escolhido ? "A postagem fica marcada para " + esc(dataLonga(CAL.escolhido)) + "." : ""}<div class="botoes"><button type="button" class="btn btn-ajuste" id="ent-nao">Voltar</button><button type="button" class="btn btn-aprovar" id="ent-sim">Sim, aprovar</button></div>`;
+      conf.hidden = false; $("#ent-botoes").hidden = true;
+      $("#ent-nao").onclick = () => { conf.hidden = true; $("#ent-botoes").hidden = false; };
+      $("#ent-sim").onclick = function () { enviarEntrega("aprovar", this, "Sim, aprovar"); };
+    }
+  });
+  area.addEventListener("input", (e) => {
+    if (e.target.id === "ent-revisao-txt") gravar(chaveEntrega + "_rasc", Object.assign(ler(chaveEntrega + "_rasc") || {}, { revisao: e.target.value }));
+  });
 
   // ---------- Comentários: juntar, contar, guardar rascunho ----------
   function coletar() {
@@ -578,6 +894,9 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
     const saida = { cenas, geral: geral ? geral.value.trim() : "", nome: nome ? nome.value.trim() : "" };
     const g = ganchoEscolhido();
     if (g) saida.gancho = { indice: G.escolha, tipo: txt(g.tipo), fala: semAspas(g.fala) };
+    const ct = varEscolhida(C);
+    if (ct) saida.cta = { indice: C.escolha, tipo: txt(ct.tipo), fala: semAspas(ct.fala) };
+    saida.adicionais = itensAdicionais();
     return saida;
   }
   function rotuloCena(i) {
@@ -588,6 +907,12 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
   function montarTexto(acao, c) {
     const partes = [];
     if (c.gancho) partes.push("Gancho trocado" + (c.gancho.tipo ? " (" + c.gancho.tipo + ")" : "") + ": “" + c.gancho.fala + "”");
+    if (c.cta) partes.push("CTA trocado" + (c.cta.tipo ? " (" + c.cta.tipo + ")" : "") + ": “" + c.cta.fala + "”");
+    if (c.adicionais && c.adicionais.length) {
+      const total = c.adicionais.length * AD.preco;
+      partes.push((acao === "aprovar" ? "💰 Adicionais confirmados" : "Adicionais que quero") + " (" + c.adicionais.length + " × " + moeda(AD.preco) + " = " + moeda(total) + "):\n" +
+        c.adicionais.map((a) => "• " + a.rot + ": “" + a.fala + "” — " + moeda(AD.preco)).join("\n"));
+    }
     Object.keys(c.cenas).sort((a, b) => a - b).forEach((i) => partes.push(rotuloCena(i) + ": " + c.cenas[i]));
     if (c.geral) partes.push("Geral: " + c.geral);
     if (acao === "aprovar") return "✅ Roteiro aprovado!" + (partes.length ? "\n\nObservações:\n" + partes.join("\n\n") : "");
@@ -599,16 +924,31 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
     const c = coletar(), n = Object.keys(c.cenas).length, partes = [];
     if (n) partes.push(n + (n === 1 ? " cena comentada" : " cenas comentadas"));
     if (c.gancho) partes.push("gancho trocado");
+    if (c.cta) partes.push("CTA trocado");
+    if (c.adicionais.length) partes.push(c.adicionais.length + (c.adicionais.length === 1 ? " adicional" : " adicionais"));
     el.textContent = partes.length ? partes.join(" · ") + "." : "";
   }
 
   area.addEventListener("click", (e) => {
+    if (e.target.closest(".ent")) return;
     const trocar = e.target.closest("[data-trocar]"), original = e.target.closest("[data-original]");
     if (trocar || original) {
-      trocarGancho(trocar ? Number(trocar.dataset.trocar) : null);
+      const k = (trocar || original).dataset.k || "g";
+      trocarVar(k, trocar ? Number(trocar.dataset.trocar) : null);
       gravar(chaveRascunho, coletar());
       atualizarContador();
-      if (trocar && $("#campos-gancho")) $("#campos-gancho").closest(".cena").scrollIntoView({ behavior: "smooth", block: "center" });
+      if (trocar && $("#campos-" + k)) $("#campos-" + k).closest(".cena").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    const adic = e.target.closest("[data-adicional]");
+    if (adic) {
+      const chave = adic.dataset.adicional;
+      AD.sel = AD.sel.includes(chave) ? AD.sel.filter((x) => x !== chave) : AD.sel.concat(chave);
+      AD.confirmado = false;
+      ["g", "c"].forEach((k) => { const l = $("#lista-" + k); if (l) l.innerHTML = listaVarHtml(k); });
+      renderAdicionais();
+      gravar(chaveRascunho, coletar());
+      atualizarContador();
       return;
     }
     const abrir = e.target.closest("[data-abrir]");
@@ -625,14 +965,22 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
     }
     if (e.target.closest("#btn-aprovar")) {
       const c = coletar();
-      const obs = (c.gancho ? " O gancho que você escolheu entra no lugar do original." : "") + (Object.keys(c.cenas).length || c.geral ? " Os comentários que você escreveu vão junto, como observação." : "");
+      if (c.adicionais.length && !($("#ad-confirmo") && $("#ad-confirmo").checked)) {
+        const erro = $("#erro-envio");
+        erro.textContent = "Marque a caixinha confirmando os adicionais (ou tire eles) para aprovar.";
+        erro.hidden = false;
+        $("#adicionais-box").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const obs = (c.gancho ? " O gancho que você escolheu entra no lugar do original." : "") + (c.cta ? " O CTA que você escolheu entra no lugar do original." : "") +
+        (c.adicionais.length ? " Os " + c.adicionais.length + " adicionais (" + moeda(c.adicionais.length * AD.preco) + ") entram como versões extras." : "") + (Object.keys(c.cenas).length || c.geral ? " Os comentários que você escreveu vão junto, como observação." : "");
       perguntar("<b>Aprovar o roteiro?</b><br>Depois de aprovado, eu sigo para a gravação." + obs, "Sim, aprovar", "aprovar");
       return;
     }
     if (e.target.closest("#btn-ajuste")) {
       const c = coletar();
       const erro = $("#erro-envio");
-      if (!Object.keys(c.cenas).length && !c.geral && !c.gancho) {
+      if (!Object.keys(c.cenas).length && !c.geral && !c.gancho && !c.cta && !c.adicionais.length) {
         erro.textContent = "Escreva pelo menos um comentário (numa cena ou no comentário geral) ou troque o gancho, para eu saber o que ajustar.";
         erro.hidden = false;
         return;
@@ -641,13 +989,16 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
       const resumo = [];
       if (n) resumo.push(n + (n === 1 ? " cena comentada" : " cenas comentadas"));
       if (c.gancho) resumo.push("gancho trocado");
+      if (c.cta) resumo.push("CTA trocado");
+      if (c.adicionais.length) resumo.push(c.adicionais.length + (c.adicionais.length === 1 ? " adicional" : " adicionais"));
       if (c.geral) resumo.push("comentário geral");
       const frase = resumo.join(", ").replace(/, ([^,]*)$/, " e $1");
       perguntar("<b>Enviar os ajustes?</b><br>" + frase.charAt(0).toUpperCase() + frase.slice(1) + ". Eu ajusto e te mando a nova versão neste mesmo link.", "Enviar ajustes", "ajuste");
     }
   });
+  area.addEventListener("change", (e) => { if (e.target.id === "ad-confirmo") { AD.confirmado = e.target.checked; $("#erro-envio").hidden = true; } });
   area.addEventListener("input", (e) => {
-    if (!/TEXTAREA|INPUT/.test(e.target.tagName)) return;
+    if (!/TEXTAREA|INPUT/.test(e.target.tagName) || e.target.closest(".ent")) return;
     gravar(chaveRascunho, coletar());
     atualizarContador();
   });
@@ -672,7 +1023,7 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
       if (error) throw error;
       // O push pra Talissa sai do próprio banco (trigger trg_avisar_comentario).
       apagar(chaveRascunho);
-      gravar(chaveResposta, { acao: acao, quando: new Date().toISOString(), gancho: c.gancho || null });
+      gravar(chaveResposta, { acao: acao, quando: new Date().toISOString(), gancho: c.gancho || null, cta: c.cta || null, adicionais: (c.adicionais || []).map((a) => a.chave) });
       desenhar.apply(null, ultimoDesenho); // redesenha já com o aviso de "aprovado"/"ajustes enviados"
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e) {
