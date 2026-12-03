@@ -1769,6 +1769,28 @@
     .central-redes { grid-template-columns: 1fr 1fr; }
     .central-fatos { gap: 18px; }
   }
+
+  /* === Leads no visual do CRM da Letícia: barra única, filtros escondidos === */
+  #aba-marcas .leads-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 22px 0 16px; }
+  #aba-marcas .leads-toolbar .leads-view-switch { margin-bottom: 0; }
+  #aba-marcas .leads-view-switch .seg-btn.ativo { background: var(--preto); color: var(--creme, #fff); box-shadow: none; }
+  .leads-toolbar-dir { display: flex; align-items: center; gap: 10px; }
+  .leads-icone-btn { position: relative; width: 40px; height: 40px; border-radius: 12px; border: 0; background: transparent; color: var(--texto); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .leads-icone-btn:hover, .leads-icone-btn.ativo { background: rgba(38, 34, 32, 0.07); color: var(--preto); }
+  .leads-filtro-badge { position: absolute; top: 3px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 100px; background: var(--acento, #5C7564); color: #fff; font-size: 0.62rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .leads-filtro-badge[hidden] { display: none; }
+  .leads-btn-novo { background: var(--preto) !important; border-color: var(--preto) !important; color: var(--creme, #fff) !important; }
+  .leads-filtros { background: var(--branco); border-radius: 18px; padding: 14px 16px; margin: -4px 0 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--sombra-1, 0 1px 2px rgba(0,0,0,0.05)); }
+  .leads-filtros[hidden], #selecao-barra-leads[hidden], #leads-view-followups[hidden], #leads-view-followups [hidden] { display: none !important; }
+  .leads-filtros-linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .leads-filtros-linha #busca-marcas { flex: 1 1 260px; }
+  .leads-filtros-ferramentas { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 8px; border-top: 1px solid var(--borda); font-size: 0.82rem; }
+  #leads-view-followups .painel-branco { max-width: 860px; }
+  #quadro-leads .crm-coluna-topo { padding: 14px 12px 10px; }
+  .crm-coluna-ponto { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+  .crm-coluna-nome { flex: 1; min-width: 0; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .crm-coluna-nome em { font-style: normal; color: var(--texto-suave); margin-left: 4px; }
+  .crm-coluna-vazia { text-align: center; color: var(--texto-suave); font-size: 0.92rem; padding: 18px 0 10px; margin: 0; }
   /* === MOTOR DO CRM (2026-12) === cards de próximo passo, modais e sequências */
   #modal-crm-mensagem [hidden], #modal-crm-resposta [hidden], .crm-motor [hidden], #prosp-sel-vazio[hidden] { display: none !important; }
   #cartoes-resumo-leads { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
@@ -2142,32 +2164,43 @@
 
       <div class="cartoes-resumo-topo" id="cartoes-resumo-leads"></div>
 
-      <div class="leads-view-switch" role="group" aria-label="Visualização dos leads">
-        <button type="button" class="seg-btn ativo" data-lead-view="quadro">▦ Funil</button>
-        <button type="button" class="seg-btn" data-lead-view="tabela">☰ Tabela</button>
+      <div class="leads-toolbar">
+        <div class="leads-view-switch" role="group" aria-label="Visualização dos leads">
+          <button type="button" class="seg-btn ativo" data-lead-view="quadro">Funil</button>
+          <button type="button" class="seg-btn" data-lead-view="tabela">Tabela</button>
+          <button type="button" class="seg-btn" data-lead-view="followups">Follow-ups pendentes</button>
+        </div>
+        <div class="leads-toolbar-dir">
+          <button type="button" class="leads-icone-btn" id="leads-abrir-filtros" title="Filtros e ferramentas" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+            <span class="leads-filtro-badge" id="leads-filtro-badge" hidden></span>
+          </button>
+          <button class="botao botao-principal leads-btn-novo" id="botao-add-marca">+ Novo lead</button>
+        </div>
       </div>
 
-      <div class="barra-acoes">
-        <div class="barra-acoes-esquerda">
+      <div class="leads-filtros" id="leads-filtros" hidden>
+        <div class="leads-filtros-linha">
           <input type="text" class="campo-busca" id="busca-marcas" placeholder="Buscar por empresa, contato, @ ou e-mail...">
           <select class="campo-busca" id="filtro-situacao-lead" style="display:none"><option value="todas">Qualquer status</option></select>
           <select class="campo-busca" id="filtro-origem-lead"><option value="todas">Qualquer origem</option></select>
           <select class="campo-busca" id="filtro-nicho-lead"><option value="todas">Qualquer nicho</option></select>
+        </div>
+        <div class="leads-filtros-linha">
           <button class="pill-filtro" data-filtro-prioridade-lead="alta">Prioridade alta</button>
           <button class="pill-filtro" data-filtro-com-email>Com e-mail</button>
           <button class="pill-filtro" data-filtro-favoritas>⭐ Favoritas</button>
         </div>
-        <div class="barra-acoes-direita">
-          <button class="botao botao-secundario" id="botao-importar-marcas">Importar planilha</button>
+        <div class="leads-filtros-ferramentas">
+          <button type="button" class="link-acao" id="selecionar-todas-filtro">Selecionar todas do filtro</button>
+          <button type="button" class="link-acao" id="botao-importar-marcas">Importar planilha</button>
           <input type="file" id="arquivo-csv-marcas" accept=".csv,text/csv,.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
-          <button class="botao botao-secundario" id="botao-corrigir-nomes-leads" title="Corrige nomes que vieram errados da importação, pelo @ do Instagram">🔧 Corrigir nomes</button>
-          <button class="botao botao-secundario" id="botao-exportar-marcas">Baixar CSV</button>
-          <button class="botao botao-principal" id="botao-add-marca">+ Novo lead</button>
+          <button type="button" class="link-acao" id="botao-corrigir-nomes-leads" title="Corrige nomes que vieram errados da importação, pelo @ do Instagram">Corrigir nomes</button>
+          <button type="button" class="link-acao" id="botao-exportar-marcas">Baixar CSV</button>
         </div>
       </div>
-      <div class="selecao-barra" id="selecao-barra-leads">
+      <div class="selecao-barra" id="selecao-barra-leads" hidden>
         <span class="selecao-texto"><strong id="selecao-contagem-leads">0</strong> marcas selecionadas</span>
-        <button type="button" class="link-acao" id="selecionar-todas-filtro">Selecionar todas do filtro</button>
         <button type="button" class="link-acao" id="limpar-selecao-leads">Limpar seleção</button>
         <button type="button" class="link-acao" id="favoritar-todas">★ Favoritar todas do filtro</button>
         <button type="button" class="link-acao" id="desfavoritar-todas">☆ Desfavoritar todas</button>
@@ -2189,8 +2222,8 @@
         <div class="quadro-kanban" id="quadro-leads"></div>
       </div>
 
-      <div class="linha-dashboard-dupla" style="margin-top:20px;">
-        <div class="painel-branco">
+      <div id="leads-view-followups" hidden>
+        <div class="painel-branco" hidden>
           <div class="painel-titulo">Funil comercial</div>
           <div id="funil-leads"></div>
         </div>
@@ -4836,8 +4869,7 @@
     if (st) st.addEventListener("click", () => {
       filtroFollowupLead = "atrasados";
       document.querySelectorAll("[data-filtro-followup]").forEach(b => b.classList.toggle("ativo", b.dataset.filtroFollowup === "atrasados"));
-      renderFollowupsLeads();
-      document.getElementById("lista-followups-leads").scrollIntoView({ behavior: "smooth", block: "center" });
+      setLeadView("followups");
     });
   }
   function renderFunilLeads() {
@@ -5028,7 +5060,10 @@
   // ---- Seleção de marcas (pra disparo de e-mail na aba Prospecção) ----
   function atualizarContagemSelecao() {
     const el = document.getElementById("selecao-contagem-leads");
-    if (el) el.textContent = listaMarcas.filter(m => m.selecionada).length;
+    const qtd = listaMarcas.filter(m => m.selecionada).length;
+    if (el) el.textContent = qtd;
+    const barra = document.getElementById("selecao-barra-leads");
+    if (barra) barra.hidden = qtd === 0;
   }
   const botaoSelTodas = document.getElementById("selecionar-todas-filtro");
   if (botaoSelTodas) {
@@ -5123,16 +5158,41 @@
   let leadViewMode = "quadro";
   function renderLeadsAtual() {
     atualizarContagemSelecao();
+    atualizarBadgeFiltrosLeads();
     if (leadViewMode === "quadro") renderQuadroLeads();
-    else renderTabelaMarcas();
+    else if (leadViewMode === "tabela") renderTabelaMarcas();
+    else renderFollowupsLeads();
   }
+  // Filtros ficam guardados atrás do ícone; a bolinha avisa quando tem algum ligado.
+  function atualizarBadgeFiltrosLeads() {
+    const painel = document.getElementById("leads-filtros");
+    const badge = document.getElementById("leads-filtro-badge");
+    if (!painel || !badge) return;
+    let n = painel.querySelectorAll(".pill-filtro.ativo").length;
+    if (document.getElementById("busca-marcas").value.trim()) n++;
+    ["filtro-origem-lead", "filtro-nicho-lead", "filtro-situacao-lead"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.style.display !== "none" && el.value && el.value !== "todas") n++;
+    });
+    badge.hidden = n === 0;
+    badge.textContent = n || "";
+  }
+  document.getElementById("leads-abrir-filtros").addEventListener("click", () => {
+    const painel = document.getElementById("leads-filtros");
+    painel.hidden = !painel.hidden;
+    document.getElementById("leads-abrir-filtros").setAttribute("aria-expanded", String(!painel.hidden));
+    document.getElementById("leads-abrir-filtros").classList.toggle("ativo", !painel.hidden);
+    if (!painel.hidden) document.getElementById("busca-marcas").focus();
+  });
+  ["input", "change", "click"].forEach(tipo => document.getElementById("leads-filtros").addEventListener(tipo, () => setTimeout(atualizarBadgeFiltrosLeads, 0)));
   function setLeadView(modo) {
-    leadViewMode = modo === "quadro" ? "quadro" : "tabela";
+    leadViewMode = ["quadro", "tabela", "followups"].includes(modo) ? modo : "quadro";
     document.getElementById("leads-view-tabela").hidden = leadViewMode !== "tabela";
     document.getElementById("leads-view-quadro").hidden = leadViewMode !== "quadro";
+    document.getElementById("leads-view-followups").hidden = leadViewMode !== "followups";
     // No quadro, as colunas já SÃO os status, então o filtro de status não faz
     // sentido — esconde pra não confundir.
-    document.getElementById("filtro-situacao-lead").style.display = leadViewMode === "quadro" ? "none" : "";
+    document.getElementById("filtro-situacao-lead").style.display = leadViewMode === "tabela" ? "" : "none";
     document.querySelectorAll("[data-lead-view]").forEach(b => b.classList.toggle("ativo", b.dataset.leadView === leadViewMode));
     renderLeadsAtual();
   }
@@ -5190,13 +5250,13 @@
       const itens = leads.filter(m => colunaDoLead(m.situacao) === estagio);
       const cor = CORES_ESTAGIO_LEAD[estagio] || "cinza";
       const corpo = itens.length === 0
-        ? '<p class="texto-vazio" style="padding:4px 2px;">—</p>'
+        ? '<p class="crm-coluna-vazia">Vazio</p>'
         : itens.map(cardLeadHtml).join("");
       return '<div class="coluna-kanban" data-estagio="' + escaparAtributo(estagio) + '">' +
-        '<div class="coluna-kanban-topo" style="color:var(--' + cor + ');">' +
-          '<span class="coluna-kanban-ponto"></span>' +
-          '<span class="coluna-kanban-nome" style="color:var(--preto);">' + estagio + "</span>" +
-          '<span class="coluna-kanban-contagem">' + itens.length + "</span>" +
+        '<div class="coluna-kanban-topo crm-coluna-topo" style="color:var(--' + cor + ');">' +
+          '<span class="crm-coluna-ponto"></span>' +
+          '<span class="crm-coluna-nome">' + estagio + ' <em>' + itens.length + "</em></span>" +
+          '<button type="button" class="coluna-kanban-add-topo" data-novo-lead-etapa="' + escaparAtributo(estagio) + '" title="Novo lead em ' + escaparAtributo(estagio) + '">+</button>' +
         "</div>" +
         '<div class="coluna-kanban-corpo">' + corpo + "</div>" +
       "</div>";
@@ -5299,6 +5359,12 @@
 
   const modalMarca = document.getElementById("modal-marca");
   document.getElementById("botao-add-marca").addEventListener("click", () => abrirModalMarca(null));
+  document.getElementById("quadro-leads").addEventListener("click", (evento) => {
+    const botao = evento.target.closest("[data-novo-lead-etapa]");
+    if (!botao) return;
+    abrirModalMarca(null);
+    document.getElementById("marca-situacao").value = botao.dataset.novoLeadEtapa;
+  });
   function abrirModalMarca(marca) {
     document.getElementById("form-marca").reset();
     document.getElementById("modal-marca-titulo").textContent = marca ? "Editar lead" : "Adicionar lead";
