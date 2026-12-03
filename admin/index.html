@@ -4947,6 +4947,7 @@
     await migrarFunilCrm();
     await carregarEstadoCrm(true);
     listaMarcas = await consultarSeguro("marcas", sb.from("marcas").select("*").order("created_at", { ascending: false }));
+    await distribuirAbordadosSemData();
     marcarLeadsComoVistos();
     popularFiltrosLead();
     renderCartoesLeadsResumo();
@@ -6346,6 +6347,33 @@
     await sb.from("configuracoes").upsert({ chave: "funil_crm_v2", valor: new Date().toISOString(), updated_at: new Date().toISOString() });
   }
 
+
+  // Uma vez só: quem ficou em Abordado sem data (veio das etapas antigas) ganha
+  // follow-up espalhado, 10 por dia útil a partir de amanhã, prioridade alta e
+  // contato mais antigo primeiro — pra não cair tudo no mesmo dia.
+  async function distribuirAbordadosSemData() {
+    const { data: flag, error } = await sb.from("configuracoes").select("valor").eq("chave", "crm_distribuir_v1").maybeSingle();
+    if (error || flag) return;
+    const POR_DIA = 10;
+    const peso = { alta: 0, media: 1, baixa: 2 };
+    const alvo = listaMarcas
+      .filter(m => etapaDoLead(m.situacao) === "Abordado" && !m.proximo_contato && passoAtualCrm(m))
+      .sort((a, b) => (peso[a.prioridade] ?? 1) - (peso[b.prioridade] ?? 1) ||
+        String(a.ultimo_contato || a.created_at || "").localeCompare(String(b.ultimo_contato || b.created_at || "")));
+    let dia = somarDiasUteisISO(hojeISO(), 1), ultimoDia = dia;
+    for (let i = 0; i < alvo.length; i += POR_DIA) {
+      const lote = alvo.slice(i, i + POR_DIA);
+      const { error: e } = await sb.from("marcas").update({ proximo_contato: dia }).in("id", lote.map(m => m.id));
+      if (e) return;   // tenta de novo na próxima vez
+      lote.forEach(m => m.proximo_contato = dia);
+      ultimoDia = dia;
+      dia = somarDiasUteisISO(dia, 1);
+    }
+    await sb.from("configuracoes").upsert({ chave: "crm_distribuir_v1", valor: new Date().toISOString(), updated_at: new Date().toISOString() });
+    if (alvo.length && typeof mostrarToastFav === "function") {
+      mostrarToastFav("Agendei o follow-up de " + alvo.length + " marcas em Abordado: " + POR_DIA + " por dia útil, até " + formatarData(ultimoDia));
+    }
+  }
 
   function baixarCsv(nomeArquivo, colunas, linhas) {
     const escapar = (valor) => '"' + String(valor == null ? "" : valor).replace(/"/g, '""') + '"';
