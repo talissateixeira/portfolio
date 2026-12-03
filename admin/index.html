@@ -1891,6 +1891,7 @@
   .crm-det-excluir { border: 0; background: none; color: var(--erro); font: inherit; font-size: 0.84rem; cursor: pointer; padding: 6px 4px; }
   .crm-det-excluir:hover { text-decoration: underline; }
   .crm-det-salvar { background: var(--preto) !important; color: var(--creme, #fff) !important; border-color: var(--preto) !important; }
+  .crm-fu-massa { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--fundo-acento, rgba(92,117,100,0.08)); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.86rem; }
   /* === MOTOR DO CRM (2026-12) === cards de próximo passo, modais e sequências */
   #modal-crm-mensagem [hidden], #modal-crm-resposta [hidden], .crm-motor [hidden], #prosp-sel-vazio[hidden] { display: none !important; }
   #cartoes-resumo-leads { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
@@ -5039,6 +5040,8 @@
     else if (filtroFollowupLead === "proximos") { atrasados = []; hojeArr = []; }
 
     const alvo = document.getElementById("lista-followups-leads");
+    const emailsHoje = followupsEmailHoje();
+    const atalho = emailsHoje.length ? '<div class="crm-fu-massa"><span>' + emailsHoje.length + (emailsHoje.length === 1 ? " follow-up é" : " follow-ups são") + ' por e-mail: dá pra mandar de uma vez.</span><button type="button" class="botao crm-det-salvar crm-btn-mini" id="crm-fu-massa-ir">Mandar e-mails de hoje →</button></div>' : "";
     const total = atrasados.length + hojeArr.length + proximos.length;
     if (total === 0) { alvo.innerHTML = '<p class="texto-vazio">Nada agendado por agora.</p>'; return; }
     const linha = (m, tagTexto, tagClasse) =>
@@ -5058,7 +5061,16 @@
       const dias = Math.round((new Date(m.proximo_contato) - hojeData) / 86400000);
       return linha(m, dias === 1 ? "amanhã" : "em " + dias + " dias", dias === 1 ? "amanha" : "normal");
     }).join("");
-    alvo.innerHTML = htmlAtrasados + htmlHoje + htmlProximos;
+    alvo.innerHTML = atalho + htmlAtrasados + htmlHoje + htmlProximos;
+    const irMassa = document.getElementById("crm-fu-massa-ir");
+    if (irMassa) irMassa.addEventListener("click", async (evento) => {
+      evento.stopPropagation();
+      abrirAba("prospeccao");
+      if (abasCarregadas.has("prospeccao")) popularDestinos();
+      const sel = document.getElementById("prosp-destino");
+      const primeiro = [...sel.options].find(o => o.value.indexOf("fu:email:") === 0);
+      if (primeiro) { sel.value = primeiro.value; sel.dispatchEvent(new Event("change")); }
+    });
     alvo.querySelectorAll(".linha-tarefa-unificada").forEach(linhaEl => {
       linhaEl.addEventListener("click", () => abrirMensagemCrm(listaMarcas.find(m => m.id === linhaEl.dataset.id)));
     });
@@ -8833,15 +8845,30 @@
     const limite = somarDiasCorridosISO(hojeISO(), -30);
     return (m.ultimo_contato && m.ultimo_contato >= limite) || (m.enviado_em && String(m.enviado_em).slice(0, 10) >= limite);
   }
+  // Quem está na sequência de e-mail com o próximo passo pra hoje (ou atrasado).
+  function followupsEmailHoje(passo) {
+    const hoje = hojeISO();
+    return listaMarcas.filter(m => {
+      const et = etapaDoLead(m.situacao);
+      if (et === "Fechado" || et === "Perdido" || !m.proximo_contato || m.proximo_contato > hoje || !temEmailLead(m)) return false;
+      const pa = passoAtualCrm(m);
+      return pa && pa.seqId === "email" && (passo == null || pa.i === passo);
+    });
+  }
+  function baseDoDestinoProsp(modo) {
+    if (modo === "selecionadas") return listaMarcas.filter(m => m.selecionada);
+    if (modo === "favoritas") return listaMarcas.filter(m => m.favorita);
+    if (modo === "com_email") return listaMarcas.slice();
+    if (modo.indexOf("situacao:") === 0) return listaMarcas.filter(m => m.situacao === modo.slice(9));
+    if (modo.indexOf("fu:email:") === 0) return followupsEmailHoje(Number(modo.slice(9)));
+    return [];
+  }
   function destinatariosProsp() {
     const modo = document.getElementById("prosp-destino").value;
     if (modo === "eu") return [{ marca: "Você (teste)", email: MEU_EMAIL }];
-    const incluirRecentes = document.getElementById("prosp-follow-up").checked;
-    let base = [];
-    if (modo === "selecionadas") base = listaMarcas.filter(m => m.selecionada);
-    else if (modo === "favoritas") base = listaMarcas.filter(m => m.favorita);
-    else if (modo === "com_email") base = listaMarcas.slice();
-    else if (modo.indexOf("situacao:") === 0) { const s = modo.slice(9); base = listaMarcas.filter(m => m.situacao === s); }
+    // Follow-up da sequência: a marca recebeu e-mail há poucos dias de propósito, não filtra por "contato recente".
+    const incluirRecentes = document.getElementById("prosp-follow-up").checked || modo.indexOf("fu:") === 0;
+    const base = baseDoDestinoProsp(modo);
     const vistos = new Set(), out = [];
     base.forEach(m => {
       if (!temEmailLead(m)) return;
@@ -8857,7 +8884,15 @@
     const selN = listaMarcas.filter(m => m.selecionada && temEmailLead(m)).length;
     const favN = listaMarcas.filter(m => m.favorita && temEmailLead(m)).length;
     const comN = listaMarcas.filter(temEmailLead).length;
-    let html = '<option value="selecionadas">Só as marcas selecionadas (' + selN + ')</option>';
+    let html = "";
+    const passosHoje = {};
+    followupsEmailHoje().forEach(m => { const i = passoAtualCrm(m).i; passosHoje[i] = (passosHoje[i] || 0) + 1; });
+    const idxHoje = Object.keys(passosHoje).map(Number).sort();
+    if (idxHoje.length) {
+      html += '<optgroup label="Follow-up de e-mail de hoje (o motor acompanha)">' + idxHoje.map(i =>
+        '<option value="fu:email:' + i + '">EM-' + (i + 1) + " · " + escH(SEQUENCIAS_CRM.email.passos[i].t) + " (" + passosHoje[i] + ")</option>").join("") + "</optgroup>";
+    }
+    html += '<option value="selecionadas">Só as marcas selecionadas (' + selN + ')</option>';
     html += '<option value="favoritas">⭐ Só as marcas favoritadas (' + favN + ')</option>';
     html += '<option value="com_email">Todas as marcas com e-mail (' + comN + ')</option>';
     const situs = [...new Set(listaMarcas.map(m => m.situacao).filter(Boolean))];
@@ -8868,20 +8903,16 @@
     html += '<option value="eu">Só pra mim (teste)</option>';
     const anterior = sel.value;
     sel.innerHTML = html;
-    if (anterior) sel.value = anterior;
+    if (anterior && [...sel.options].some(o => o.value === anterior)) sel.value = anterior;
   }
   function updateContagemDestino() {
     const modo = document.getElementById("prosp-destino").value;
     const alvo = document.getElementById("prosp-contagem");
     if (modo === "eu") { alvo.textContent = "Vai só pra você (teste)."; return; }
-    let base = [];
-    if (modo === "selecionadas") base = listaMarcas.filter(m => m.selecionada);
-    else if (modo === "favoritas") base = listaMarcas.filter(m => m.favorita);
-    else if (modo === "com_email") base = listaMarcas.slice();
-    else if (modo.indexOf("situacao:") === 0) base = listaMarcas.filter(m => m.situacao === modo.slice(9));
+    const base = baseDoDestinoProsp(modo);
     const comEmail = destinatariosProsp().length;
     const semEmail = base.length - base.filter(temEmailLead).length;
-    const recentes = document.getElementById("prosp-follow-up").checked ? 0 : base.filter(m => temEmailLead(m) && contatoRecenteProsp(m)).length;
+    const recentes = document.getElementById("prosp-follow-up").checked || modo.indexOf("fu:") === 0 ? 0 : base.filter(m => temEmailLead(m) && contatoRecenteProsp(m)).length;
     alvo.textContent = comEmail + " marca(s) vão receber" + (semEmail > 0 ? " · " + semEmail + " sem e-mail ficaram de fora" : "") +
       (recentes > 0 ? " · " + recentes + " com contato nos últimos 30 dias ficaram de fora" : "");
     document.getElementById("prosp-sel-vazio").hidden = !(modo === "selecionadas" && !listaMarcas.some(m => m.selecionada));
@@ -8953,6 +8984,10 @@
 
     popularDestinos();
     await popularModelosProsp();
+    const destinoSel = document.getElementById("prosp-destino");
+    if (destinoSel.value.indexOf("fu:email:") === 0 && !document.getElementById("prosp-modelo").value && !document.getElementById("prosp-corpo-texto").value.trim()) {
+      destinoSel.dispatchEvent(new Event("change"));
+    }
     updateContagemDestino();
     updatePreview();
     renderHistoricoProsp();
@@ -9150,7 +9185,15 @@
   }
 
   // ---- Fios da aba Prospecção (uma vez só) ----
-  document.getElementById("prosp-destino").addEventListener("change", updateContagemDestino);
+  document.getElementById("prosp-destino").addEventListener("change", (evento) => {
+    updateContagemDestino();
+    const v = evento.target.value;
+    if (v.indexOf("fu:email:") === 0) {
+      const modelo = document.getElementById("prosp-modelo");
+      modelo.value = "seq:email:" + v.slice(9);
+      modelo.dispatchEvent(new Event("change"));
+    }
+  });
   ["prosp-assunto", "prosp-corpo-texto", "prosp-corpo-html", "prosp-botao-texto", "prosp-botao-link", "prosp-foto-link"].forEach(id => {
     const el = document.getElementById(id); if (el) el.addEventListener("input", updatePreview);
   });
