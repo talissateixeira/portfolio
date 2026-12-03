@@ -1779,9 +1779,11 @@
   .central-passos b { color: var(--texto); }
   .central-apbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--fundo-acento); border-radius: 16px; padding: 14px 18px; margin-bottom: 14px; font-size: 14px; }
   .central-apgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-  .central-peca-caixa { max-width: 1080px; width: calc(100vw - 48px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; max-height: calc(100vh - 48px); overflow: hidden; padding: 24px; }
-  .central-peca-visor { overflow: auto; display: flex; flex-direction: column; justify-content: center; }
-  .central-peca-info { overflow: auto; padding-right: 4px; }
+  .central-peca-caixa { max-width: 1080px; width: calc(100vw - 48px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; max-height: calc(100vh - 80px); overflow: hidden; padding: 24px; align-items: start; }
+  .central-peca-visor { max-height: calc(100vh - 128px); min-height: 0; overflow: auto; display: flex; flex-direction: column; justify-content: center; }
+  .central-peca-info { max-height: calc(100vh - 128px); min-height: 0; overflow: auto; padding-right: 4px; display: flex; flex-direction: column; }
+  .central-peca-info .central-texto { max-height: none; overflow: visible; }
+  .central-peca-info > .central-acoes { position: sticky; bottom: 0; margin-top: auto; padding: 14px 0 2px; background: var(--branco); border-top: 1px solid var(--borda); box-shadow: 0 -14px 18px -14px rgba(0,0,0,.18); z-index: 1; }
   .central-peca-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .central-etapa { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; color: var(--texto-suave); background: var(--fundo-sutil); border-radius: 999px; padding: 4px 12px; margin-bottom: 8px; }
   .central-fechar { font: inherit; font-size: 22px; line-height: 1; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--borda); background: var(--branco); color: var(--texto); cursor: pointer; flex: 0 0 auto; }
@@ -1805,7 +1807,7 @@
   .central-vidnota { font-size: 12px; color: var(--texto-suave); text-align: center; }
   .central-pauta-ref { margin: 4px 0 0; font-size: 12px; color: var(--texto-suave); }
   .central-perf { font-weight: 600; color: var(--pill-hoje); }
-  @media (max-width: 860px) { .central-peca-caixa { grid-template-columns: 1fr; overflow: auto; } .central-peca-info { overflow: visible; } .central-roteiro-card.grande { aspect-ratio: auto; } }
+  @media (max-width: 860px) { .central-peca-caixa { grid-template-columns: 1fr; overflow: auto; } .central-peca-info, .central-peca-visor { max-height: none; overflow: visible; } .central-roteiro-card.grande { aspect-ratio: auto; } }
   .central-teste { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); background: var(--fundo-sutil); border-radius: 999px; padding: 1px 6px; vertical-align: 2px; }
   .central-ideia { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; color: var(--texto); background: var(--fundo-sutil); border: 1px solid transparent; border-radius: 12px; padding: 10px 12px; resize: vertical; margin-bottom: 10px; }
   .central-ideia:focus { outline: none; border-color: var(--acento); background: var(--branco); }
