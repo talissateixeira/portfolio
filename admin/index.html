@@ -3703,6 +3703,7 @@
       <div><div class="crm-rot">Imagem do orçamento</div><h3 class="modal-titulo" style="margin:2px 0 0;" id="orc-img-sub"></h3></div>
       <button type="button" class="botao-icone" data-fechar-modal title="Fechar"><span class="icone"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span></button>
     </div>
+    <div class="campo-form" style="margin-bottom:10px"><label for="orc-img-marca">Para qual marca</label><input type="text" id="orc-img-marca" placeholder="Nome da marca"></div>
     <img id="orc-img-previa" alt="Prévia do orçamento">
     <p class="crm-modal-sub" style="margin:10px 0 0">Manda a imagem e, se quiser, o texto junto. No celular, "Compartilhar" já abre o WhatsApp.</p>
     <div class="crm-canais" style="margin-top:12px">
@@ -7055,7 +7056,7 @@
     if (atual) linhas.push(atual);
     return linhas;
   }
-  async function gerarArteOrc(lead) {
+  async function gerarArteOrc(lead, nomeMarca) {
     await fontesArteOrc();
     const o = orcAtual, c = calcularOrc(o), t = precificacao.tabela, C = ARTE_ORC;
     const dir = direitoTabela(o.direito), exc = exclusTabela(o.exclusividade);
@@ -7106,7 +7107,7 @@
     y += 70;
     ctx.fillStyle = C.suave; ctx.font = "400 30px " + SANS; ctx.fillText("Para", M, y);
     y += 100;
-    const marca = lead ? lead.marca : "Sua marca";
+    const marca = (nomeMarca || "").trim() || (lead ? lead.marca : "") || "Sua marca";
     let tam = 104; ctx.font = "400 " + tam + "px " + SERIF;
     while (ctx.measureText(marca).width > larg && tam > 54) { tam -= 4; ctx.font = "400 " + tam + "px " + SERIF; }
     ctx.fillStyle = C.marrom; ctx.fillText(marca, M, y);
@@ -7152,25 +7153,41 @@
     return cv;
   }
   let arteOrcBlob = null, arteOrcNome = "orcamento.png";
+  // Nome na arte: o campo da janela; senão a oportunidade; senão o que está escrito na mensagem.
+  function marcaDaMensagemOrc() {
+    const m = document.getElementById("orc-msg-texto").value.match(/proposta pra\s+(.+?):/i);
+    return m && !/\[MARCA\]/i.test(m[1]) ? m[1].trim() : "";
+  }
+  async function renderArteOrc() {
+    const lead = leadDoOrc();
+    const nome = document.getElementById("orc-img-marca").value.trim();
+    const cv = await gerarArteOrc(lead, nome);
+    arteOrcBlob = await new Promise(res => cv.toBlob(res, "image/png"));
+    const rotulo = nome || (lead ? lead.marca : "");
+    arteOrcNome = "Orcamento " + (rotulo ? rotulo.replace(/[^\w\sÀ-ÿ-]/g, "").trim() : "UGC") + ".png";
+    const img = document.getElementById("orc-img-previa");
+    if (img.src && img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
+    img.src = URL.createObjectURL(arteOrcBlob);
+    document.getElementById("orc-img-sub").textContent = (rotulo ? rotulo + " · " : "") + formatarMoeda(calcularOrc(orcAtual).total);
+    const arq = new File([arteOrcBlob], arteOrcNome, { type: "image/png" });
+    document.getElementById("orc-img-compartilhar").hidden = !(navigator.canShare && navigator.canShare({ files: [arq] }));
+    document.getElementById("orc-img-whats").hidden = !(lead && lead.telefone);
+  }
   document.getElementById("orc-msg-imagem").addEventListener("click", async (e) => {
     const b = e.currentTarget, rot = b.textContent;
     b.disabled = true; b.textContent = "Gerando…";
     try {
       const lead = leadDoOrc();
-      const cv = await gerarArteOrc(lead);
-      arteOrcBlob = await new Promise(res => cv.toBlob(res, "image/png"));
-      arteOrcNome = "Orcamento " + (lead ? lead.marca.replace(/[^\w\s-]/g, "").trim() : "UGC") + ".png";
-      const img = document.getElementById("orc-img-previa");
-      if (img.src && img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
-      img.src = URL.createObjectURL(arteOrcBlob);
-      document.getElementById("orc-img-sub").textContent = (lead ? lead.marca + " · " : "") + formatarMoeda(calcularOrc(orcAtual).total);
-      const arq = new File([arteOrcBlob], arteOrcNome, { type: "image/png" });
-      document.getElementById("orc-img-compartilhar").hidden = !(navigator.canShare && navigator.canShare({ files: [arq] }));
-      document.getElementById("orc-img-whats").hidden = !(lead && lead.telefone);
+      document.getElementById("orc-img-marca").value = (lead ? lead.marca : "") || marcaDaMensagemOrc();
+      await renderArteOrc();
       document.getElementById("modal-orc-imagem").hidden = false;
     } catch (err) {
       alert("Não consegui gerar a imagem: " + (err && err.message ? err.message : err));
     } finally { b.disabled = false; b.textContent = rot; }
+  });
+  let timerArteOrc = null;
+  document.getElementById("orc-img-marca").addEventListener("input", () => {
+    clearTimeout(timerArteOrc); timerArteOrc = setTimeout(() => renderArteOrc().catch(() => {}), 250);
   });
   document.getElementById("orc-img-baixar").addEventListener("click", () => {
     if (!arteOrcBlob) return;
