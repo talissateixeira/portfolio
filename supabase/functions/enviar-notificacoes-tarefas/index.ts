@@ -78,7 +78,7 @@ Deno.serve(async (req) => {
       .select("id,marca,situacao,proximo_contato")
       .not("proximo_contato", "is", null)
       .lte("proximo_contato", hoje)
-      .not("situacao", "in", '("Fechado","Perdido")'),
+      .neq("situacao", "Perdido"),
     sb.from("configuracoes").select("chave,valor").like("chave", "crm_lead_%"),
   ]);
 
@@ -91,13 +91,17 @@ Deno.serve(async (req) => {
     proposta: ["Perguntar se ficou dúvida", "Mostrar que dá pra ajustar", "Pedir uma resposta", "Encerrar com a porta aberta"],
     antigo: ["Como foram os vídeos", "Resultados + ideia nova", "Check-in com ideia nova"],
     retomar: ["Retomar o contato combinado", "Lembrete curto"],
+    direito: ["Direito de uso vencendo", "Lembrete da renovação", "Último aviso do direito de uso"],
   };
+  // Cliente (Fechado) só entra quando está numa sequência de pós-venda.
+  const seqDoLead: Record<string, string> = {};
   const passoDoLead: Record<string, string> = {};
   for (const c of passosRes.data ?? []) {
     try {
       const st = JSON.parse(c.valor);
       const nome = st && st.seq && PASSOS[st.seq] ? PASSOS[st.seq][Math.min(st.passo || 0, PASSOS[st.seq].length - 1)] : "";
       if (nome) passoDoLead[String(c.chave).slice(9)] = nome;
+      if (st && st.seq) seqDoLead[String(c.chave).slice(9)] = st.seq;
     } catch (_) { /* linha quebrada: ignora */ }
   }
 
@@ -116,6 +120,7 @@ Deno.serve(async (req) => {
   }
   let followups = 0;
   for (const m of crmRes.data ?? []) {
+    if (m.situacao === "Fechado" && !["antigo", "direito"].includes(seqDoLead[m.id])) continue;
     followups++;
     const texto = `💬 ${passoDoLead[m.id] || "Follow-up"}: ${m.marca}`;
     if (m.proximo_contato === hoje) deHoje.push(texto);

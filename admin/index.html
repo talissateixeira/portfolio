@@ -1985,6 +1985,25 @@
   .orc-pacote-total span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cor-pac); }
   .orc-pacote-total strong { font-size: 1.35rem; color: var(--preto); }
   .orc-pacote-usar { border: 0; background: var(--preto); color: var(--creme, #fff); border-radius: 100px; padding: 8px 12px; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  /* === PÓS-VENDA (fase 4) === */
+  #leads-view-clientes[hidden] { display: none !important; }
+  .pv-stats { margin-bottom: 16px; }
+  .pv-dica { font-size: 0.8rem; color: var(--texto-suave); max-width: 620px; }
+  .pv-tabela { display: flex; flex-direction: column; }
+  .pv-linha { display: grid; grid-template-columns: 1.5fr 0.9fr 1fr 0.9fr 1.25fr 1.6fr 130px; gap: 14px; align-items: center; padding: 12px 4px; border-top: 1px solid var(--borda); font-size: 0.86rem; color: var(--texto); }
+  .pv-linha > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .pv-linha small { font-size: 0.74rem; color: var(--texto-suave); }
+  .pv-cab { border-top: 0; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-suave); padding-top: 4px; }
+  .pv-nome { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--preto); text-align: left; cursor: pointer; }
+  .pv-nome:hover { text-decoration: underline; }
+  .pv-suave { color: var(--texto-suave); }
+  .pv-tag { align-self: flex-start; white-space: nowrap; font-size: 0.76rem; font-weight: 600; padding: 3px 9px; border-radius: 100px; background: var(--fundo-cinza); color: var(--texto); }
+  .pv-tag.atencao { background: var(--fundo-aviso); color: var(--aviso); }
+  .pv-tag.perto, .pv-tag.vencido { background: var(--fundo-erro); color: var(--erro); }
+  .pv-acao { align-items: flex-end; }
+  .pv-camp-vence { font-size: 0.8rem; color: var(--texto-suave); margin: -6px 0 12px; }
+  @media (max-width: 900px) { .pv-linha { grid-template-columns: 1fr 1fr; } .pv-cab { display: none; } }
+
   /* === ARTE DO ORÇAMENTO: fontes da identidade do site === */
   @font-face { font-family: "The Seasons"; src: url("../fontes/The-Seasons-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Snell Roundhand"; src: url("../fontes/SnellRoundhand-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
@@ -2386,6 +2405,7 @@
           <button type="button" class="seg-btn ativo" data-lead-view="quadro">Funil</button>
           <button type="button" class="seg-btn" data-lead-view="tabela">Tabela</button>
           <button type="button" class="seg-btn" data-lead-view="followups">Follow-ups pendentes</button>
+          <button type="button" class="seg-btn" data-lead-view="clientes">Clientes</button>
         </div>
         <div class="leads-toolbar-dir">
           <button type="button" class="leads-icone-btn" id="leads-abrir-filtros" title="Filtros e ferramentas" aria-expanded="false">
@@ -2442,6 +2462,16 @@
         <div class="quadro-kanban" id="quadro-leads"></div>
       </div>
 
+      <div id="leads-view-clientes" hidden>
+        <div class="cartoes-resumo-topo pv-stats" id="pv-stats"></div>
+        <div class="painel-branco">
+          <div class="painel-titulo-linha painel-titulo-linha-compacta">
+            <div class="painel-titulo">Clientes</div>
+            <span class="pv-dica">Quem já fechou com você. O painel agenda sozinho o "Chamar cliente antigo" (60 dias depois da entrega) e o "Direito de uso vencendo" (30 dias antes de vencer).</span>
+          </div>
+          <div id="pv-lista"></div>
+        </div>
+      </div>
       <div id="leads-view-followups" hidden>
         <div class="painel-branco" hidden>
           <div class="painel-titulo">Funil comercial</div>
@@ -2650,6 +2680,7 @@
             <div><div class="prosp-rot">Pagamento</div><input type="text" id="orc-tab-pagamento" class="campo-busca prosp-campo"></div>
             <div><div class="prosp-rot">Entrega expressa <span>% a mais</span></div><input type="number" min="0" id="orc-tab-expressa" class="campo-busca prosp-campo"></div>
             <div><div class="prosp-rot">Expressa entrega em <span>dias úteis</span></div><input type="number" min="1" id="orc-tab-expressa-dias" class="campo-busca prosp-campo"></div>
+            <div><div class="prosp-rot">Renovar direito de uso <span>% do valor da campanha, por +12 meses</span></div><input type="number" min="0" id="orc-tab-renovacao" class="campo-busca prosp-campo"></div>
           </div>
           <div class="prosp-acoes"><button type="button" class="botao prosp-btn-disparar" id="orc-tab-salvar">Salvar tabela</button></div>
         </div>
@@ -3837,6 +3868,11 @@
           <select id="camp-pagamento"><option value="pendente">Pendente</option><option value="pago">Pago</option></select>
         </div>
       </div>
+      <div class="linha-form-2" id="bloco-camp-direito">
+        <div class="campo-form"><label>Direito de uso</label><select id="camp-direito"></select></div>
+        <div class="campo-form"><label>Vídeos entregues em <span style="font-weight:400;color:var(--texto-suave)">(vazio = quando virar "Entregue")</span></label><input type="date" id="camp-entregue-em"></div>
+      </div>
+      <p class="pv-camp-vence" id="camp-direito-vence"></p>
       <div class="campo-form" id="bloco-camp-dias-produto">
         <label>📦 A marca disse "X dias depois de receber o produto"? (opcional)</label>
         <input type="number" id="camp-dias-produto" min="1" step="1" placeholder="ex.: 10 — sem prazo nenhum, uso uma previsão de 15 dias">
@@ -4469,7 +4505,9 @@
     });
     // Follow-ups do motor do CRM (proximo_contato das oportunidades abertas).
     await carregarEstadoCrm();
-    marcasTodas.filter(m => m.proximo_contato && etapaDoLead(m.situacao) !== "Fechado" && etapaDoLead(m.situacao) !== "Perdido").forEach(m => {
+    await processarPosVenda();
+    const marcaAtual = (m) => listaMarcas.find(x => x.id === m.id) || marcasPosVenda.find(x => x.id === m.id) || m;
+    marcasTodas.map(marcaAtual).filter(followupAtivoCrm).forEach(m => {
       itensProducaoDash.push({ id: "crm::" + m.id, tarefaId: m.id, data: m.proximo_contato, marca: m.marca, tipo: "Follow-up", titulo: escH(tituloFollowupCrm(m)), origem: "crm" });
     });
     const tarefasHoje = tarefasHojeRaw.concat(itensProducaoDash.filter(i => i.data === hoje));
@@ -5226,6 +5264,7 @@
     await carregarEstadoCrm(true);
     listaMarcas = await consultarSeguro("marcas", sb.from("marcas").select("*").order("created_at", { ascending: false }));
     await distribuirAbordadosSemData();
+    await processarPosVenda();
     marcarLeadsComoVistos();
     popularFiltrosLead();
     renderCartoesLeadsResumo();
@@ -5307,7 +5346,7 @@
   function renderFollowupsLeads() {
     const hoje = hojeISO();
     const hojeData = new Date(hoje);
-    const comFollowup = listaMarcas.filter(m => m.proximo_contato && etapaDoLead(m.situacao) !== "Fechado" && etapaDoLead(m.situacao) !== "Perdido");
+    const comFollowup = listaMarcas.filter(followupAtivoCrm);
     let atrasados = comFollowup.filter(m => m.proximo_contato < hoje).sort((a, b) => a.proximo_contato < b.proximo_contato ? -1 : 1);
     let hojeArr = comFollowup.filter(m => m.proximo_contato === hoje);
     let proximos = comFollowup.filter(m => m.proximo_contato > hoje && Math.round((new Date(m.proximo_contato) - hojeData) / 86400000) <= 7)
@@ -5590,6 +5629,7 @@
     atualizarBadgeFiltrosLeads();
     if (leadViewMode === "quadro") renderQuadroLeads();
     else if (leadViewMode === "tabela") renderTabelaMarcas();
+    else if (leadViewMode === "clientes") renderClientesPosVenda();
     else renderFollowupsLeads();
   }
   // Filtros ficam guardados atrás do ícone; a bolinha avisa quando tem algum ligado.
@@ -5615,7 +5655,8 @@
   });
   ["input", "change", "click"].forEach(tipo => document.getElementById("leads-filtros").addEventListener(tipo, () => setTimeout(atualizarBadgeFiltrosLeads, 0)));
   function setLeadView(modo) {
-    leadViewMode = ["quadro", "tabela", "followups"].includes(modo) ? modo : "quadro";
+    leadViewMode = ["quadro", "tabela", "followups", "clientes"].includes(modo) ? modo : "quadro";
+    document.getElementById("leads-view-clientes").hidden = leadViewMode !== "clientes";
     document.getElementById("leads-view-tabela").hidden = leadViewMode !== "tabela";
     document.getElementById("leads-view-quadro").hidden = leadViewMode !== "quadro";
     document.getElementById("leads-view-followups").hidden = leadViewMode !== "followups";
@@ -6054,10 +6095,14 @@
       passos: [{ t: "Perguntar se ficou alguma dúvida", d: 2 }, { t: "Mostrar que dá pra ajustar", d: 5 }, { t: "Pedir uma resposta", d: 10 }, { t: "Encerrar com a porta aberta", d: 20 }] },
     antigo: { nome: "Chamar cliente antigo", resumo: "Retomo o contato com quem já fechou comigo: resultado dos vídeos, ideia nova, check-in.", canal: "direct", estagio: null, fimVai: null,
       passos: [{ t: "Como foram os vídeos", d: 0 }, { t: "Resultados e uma ideia nova", d: 7 }, { t: "Check-in com ideia nova", d: 30 }] },
+    direito: { nome: "Direito de uso vencendo", resumo: "Uns 30 dias antes do direito de uso dos vídeos vencer: aviso a marca e ofereço renovar (ou vídeos novos).", canal: "direct", estagio: null, fimVai: null,
+      passos: [{ t: "Avisar que o direito vence e oferecer renovação", d: 0 }, { t: "Lembrete da renovação", d: 5 }, { t: "Último aviso antes de vencer", d: 15 }] },
     retomar: { nome: "Retomar contato", resumo: "Quando a marca pediu pra chamar mais pra frente (ou ficou em stand-by): o motor me lembra na data combinada.", canal: "direct", estagio: null, fimVai: "Perdido",
       passos: [{ t: "Retomar o contato combinado", d: 0 }, { t: "Lembrete curto", d: 4 }] }
   };
-  const ORDEM_SEQUENCIAS_CRM = ["entender", "pequena", "grande", "email", "proposta", "antigo", "retomar"];
+  const ORDEM_SEQUENCIAS_CRM = ["entender", "pequena", "grande", "email", "proposta", "antigo", "direito", "retomar"];
+  // Sequências de pós-venda: rodam com a marca já em "Fechado".
+  const SEQS_POS_VENDA = ["antigo", "direito"];
   const TEXTOS_PADRAO_CRM = {
     pequena: [
       "Oi, {{contato}}! Tudo bem? Sou a {{meu_nome}}, criadora de conteúdo UGC. Acompanho a {{marca}} e tive uma ideia de vídeo com {{produto}} que tem tudo a ver com vocês: {{ideia}}\n\nÉ um vídeo com cara de cliente real, pensado pra anúncio e pro perfil de vocês. Meu portfólio tá aqui: {{meu_link}}\n\nPosso te mandar como eu faria?",
@@ -6092,6 +6137,11 @@
       "Oi, {{contato}}! Tudo bem? Os vídeos da {{marca}} já foram pro ar? Queria saber como eles se saíram pra vocês 😊",
       "Oi, {{contato}}! Fiquei pensando numa ideia nova pra {{marca}}: {{ideia}}\n\nSe os últimos vídeos foram bem, esse formato pode render ainda mais. Quer que eu te mande como eu faria?",
       "Oi, {{contato}}! Passando pra dar um oi e saber se vocês têm alguma ação vindo por aí. Tô com agenda aberta pro próximo mês e adoraria fazer mais vídeos pra {{marca}} 💚"
+    ],
+    direito: [
+      "Oi, {{contato}}! Tudo bem? Passando pra avisar que o direito de uso dos vídeos que eu fiz pra {{marca}} ({{campanha}}) vence em {{vence}}.\n\nSe vocês ainda estão usando nos anúncios, dá pra renovar por mais 12 meses por {{renovacao}}. Quer que eu já deixe renovado?",
+      "Oi, {{contato}}! Lembrete rapidinho: o direito de uso dos vídeos da {{marca}} vence em {{vence}}. Depois dessa data eles precisam sair dos anúncios. Querem renovar ou preferem aproveitar pra fazer vídeos novos? 😊",
+      "Oi, {{contato}}! O direito de uso dos vídeos vence agora, em {{vence}}. Se quiserem renovar, me avisa que eu mando tudo certinho. E se for a hora de vídeos novos, tô com agenda aberta 💚"
     ],
     retomar: [
       "Oi, {{contato}}! Tudo bem? A gente combinou de retomar a conversa por agora 😊 Faz sentido falarmos sobre os vídeos da {{marca}}?",
@@ -6145,6 +6195,7 @@
     }
     crmCarregado = true;
     await semearModelosCrm();
+    await semearModelosPosVenda();
   }
   // Primeira vez: grava os textos padrão das sequências em mensagens_modelos
   // (só uma vez, flag crm_modelos_v1, pra não recriar o que ela apagar).
@@ -6162,6 +6213,18 @@
       if (Array.isArray(criados)) modelosCrm = modelosCrm.concat(criados);
     }
     await sb.from("configuracoes").upsert({ chave: "crm_modelos_v1", valor: new Date().toISOString(), updated_at: new Date().toISOString() });
+  }
+  // Pós-venda (fase 4): grava os textos da "Direito de uso vencendo" uma vez, pra ela poder editar em Mensagens.
+  async function semearModelosPosVenda() {
+    const { data: flag, error } = await sb.from("configuracoes").select("valor").eq("chave", "crm_modelos_posvenda_v1").maybeSingle();
+    if (error || flag) return;
+    const cat = categoriaSeqCrm("direito");
+    if (!modelosCrm.some(m => m.categoria === cat)) {
+      const novos = SEQUENCIAS_CRM.direito.passos.map((p, i) => ({ categoria: cat, titulo: p.t, corpo: TEXTOS_PADRAO_CRM.direito[i], ordem: i }));
+      const criados = await salvarSeguro("mensagens_modelos", sb.from("mensagens_modelos").insert(novos).select());
+      if (Array.isArray(criados)) modelosCrm = modelosCrm.concat(criados);
+    }
+    await sb.from("configuracoes").upsert({ chave: "crm_modelos_posvenda_v1", valor: new Date().toISOString(), updated_at: new Date().toISOString() });
   }
   async function salvarEstadoCrm(leadId, st) {
     estadoCrm[leadId] = st;
@@ -6212,9 +6275,12 @@
     const v = {
       contato: contatoDoLead(lead), marca: lead.marca || "[MARCA]", nicho: lead.nicho || "[NICHO]",
       produto: st.produto || (st.perguntas && st.perguntas.produto) || "[PRODUTO]",
-      ideia: st.ideia || "[IDEIA DE VÍDEO]", referencia: st.referencia || "[LINK DA REFERÊNCIA]"
+      ideia: st.ideia || "[IDEIA DE VÍDEO]", referencia: st.referencia || "[LINK DA REFERÊNCIA]",
+      campanha: (st.pos && st.pos.campanha) || "[CAMPANHA]",
+      vence: st.pos && st.pos.vence ? formatarData(st.pos.vence) : "[DATA]",
+      renovacao: st.pos && st.pos.renovacao ? formatarMoeda(st.pos.renovacao) : "[VALOR]"
     };
-    let t = (texto || "").replace(/\{\{(contato|marca|nicho|produto|ideia|referencia)\}\}/g, (m, k) => v[k]);
+    let t = (texto || "").replace(/\{\{(contato|marca|nicho|produto|ideia|referencia|campanha|vence|renovacao)\}\}/g, (m, k) => v[k]);
     t = t.replace(/\{\{nome\}\}/g, v.contato);
     return substituirMeusDados(t);
   }
@@ -6290,6 +6356,7 @@
     opcoes = opcoes || {};
     const atual = estadoDoLead(lead);
     const st = { seq: seqId, passo: 0, inicio: opcoes.inicio || null, enviados: atual.enviados || [], produto: atual.produto, ideia: atual.ideia, referencia: atual.referencia, perguntas: atual.perguntas || {}, canal: atual.canal || null, orcamento: atual.orcamento || null };
+    if (opcoes.pos) st.pos = opcoes.pos;
     const campos = {};
     const seq = seqId ? SEQUENCIAS_CRM[seqId] : null;
     if (!seq) { st.seq = null; campos.proximo_contato = null; }
@@ -6563,10 +6630,261 @@
     const bOrc = document.getElementById("crm-det-orcamento"); if (bOrc) bOrc.addEventListener("click", () => abrirOrcamentoDoLead(lead));
   }
 
+  // ===================== PÓS-VENDA (fase 4) =====================
+  // Por campanha (configuracoes "posvenda_v1"): direito de uso, quando os vídeos
+  // foram entregues e se os avisos já foram agendados. Sem SQL novo.
+  let posVenda = null;            // { [campanha_id]: { direito, inicio, aviso_direito, aviso_antigo } }
+  let campanhasPosVenda = [];
+  let marcasPosVenda = [];   // leads usados pelo pós-venda quando a aba Leads ainda não carregou
+  let processandoPosVenda = null;
+  let ultimoPosVenda = 0;
+  const DIAS_CLIENTE_ANTIGO = 60, DIAS_AVISO_DIREITO = 30, RENOVACAO_PCT_PADRAO = 30;
+  async function carregarPosVenda() {
+    const { data } = await sb.from("configuracoes").select("valor").eq("chave", "posvenda_v1").maybeSingle();
+    try { posVenda = data && data.valor ? JSON.parse(data.valor) : {}; } catch (e) { posVenda = {}; }
+    if (!posVenda || typeof posVenda !== "object") posVenda = {};
+  }
+  async function salvarPosVenda() {
+    await salvarSeguro("configuracoes", sb.from("configuracoes").upsert({ chave: "posvenda_v1", valor: JSON.stringify(posVenda), updated_at: new Date().toISOString() }));
+  }
+  function somarMesesISO(iso, n) {
+    const d = new Date(iso + "T12:00:00"), dia = d.getDate();
+    d.setMonth(d.getMonth() + n);
+    if (d.getDate() < dia) d.setDate(0);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  const diasEntreISO = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
+  // "12m" / "24 meses (redes e anúncios)" → 12 / 24. Sem prazo ou só orgânico → null (não vence).
+  function mesesDoDireito(id) {
+    const d = precificacao && precificacao.tabela.direitos.find(x => x.id === id);
+    const nome = d ? d.nome : "";
+    if (/sem prazo|perp|vital/i.test(nome + " " + id)) return null;
+    const m = String(id).match(/^(\d+)m$/) || nome.match(/(\d+)\s*mes/i) || nome.match(/(\d+)\s*ano/i);
+    if (!m) return null;
+    return /ano/i.test(m[0]) ? Number(m[1]) * 12 : Number(m[1]);
+  }
+  function nomeDireito(id) { const d = precificacao && precificacao.tabela.direitos.find(x => x.id === id); return d ? d.nome : (id || "—"); }
+  function leadDaCampanha(c) {
+    const marcas = listaMarcas.length ? listaMarcas : marcasPosVenda;
+    if (c.marca_id) { const l = marcas.find(m => m.id === c.marca_id); if (l) return l; }
+    const nome = String(c.cliente || "").trim().toLowerCase();
+    return nome ? marcas.find(m => String(m.marca || "").trim().toLowerCase() === nome) || null : null;
+  }
+  function infoPosVenda(c) {
+    const pv = posVenda[c.id] || {};
+    const entregue = c.status === "Entregue";
+    const inicio = pv.inicio || null;
+    const direito = pv.direito || "";
+    const meses = direito ? mesesDoDireito(direito) : null;
+    const vence = inicio && meses ? somarMesesISO(inicio, meses) : null;
+    const pct = (precificacao && precificacao.tabela.renovacaoPct != null) ? Number(precificacao.tabela.renovacaoPct) : RENOVACAO_PCT_PADRAO;
+    return { pv, entregue, inicio, direito, meses, vence, renovacao: Math.round(Number(c.valor || 0) * pct / 100) };
+  }
+
+  // Agenda sozinho as sequências de pós-venda (no máximo uma vez a cada 5 min).
+  async function processarPosVenda(forcar) {
+    if (processandoPosVenda) return processandoPosVenda;
+    if (!forcar && Date.now() - ultimoPosVenda < 5 * 60 * 1000 && posVenda) return;
+    processandoPosVenda = (async () => {
+      try {
+        await carregarPrecificacaoDados();
+        await carregarEstadoCrm();
+        marcasPosVenda = listaMarcas.length ? listaMarcas : await consultarSeguro("marcas", sb.from("marcas").select("*").order("created_at", { ascending: false }));
+        await carregarPosVenda();
+        campanhasPosVenda = await consultarSeguro("campanhas", sb.from("campanhas").select("*"));
+        const hoje = hojeISO();
+        let mudou = false;
+        // 1) Campanha entregue ganha data de início e direito de uso (do orçamento, senão 12 meses).
+        campanhasPosVenda.forEach(c => {
+          if (c.status !== "Entregue") return;
+          const pv = posVenda[c.id] || (posVenda[c.id] = {});
+          if (!pv.inicio) { pv.inicio = c.prazo && c.prazo <= hoje ? c.prazo : hoje; mudou = true; }
+          if (!pv.direito) {
+            const lead = leadDaCampanha(c);
+            const orc = lead && estadoCrm[lead.id] && estadoCrm[lead.id].orcamento;
+            pv.direito = (orc && orc.direito) || ((precificacao.tabela.direitos[0] || {}).id) || "12m";
+            mudou = true;
+          }
+        });
+        // 2) Por cliente: agenda "Direito de uso vencendo" ou "Chamar cliente antigo".
+        const porLead = {};
+        campanhasPosVenda.filter(c => c.status === "Entregue").forEach(c => {
+          const lead = leadDaCampanha(c); if (!lead) return;
+          (porLead[lead.id] = porLead[lead.id] || { lead, camps: [] }).camps.push(c);
+        });
+        for (const { lead, camps } of Object.values(porLead)) {
+          if (etapaDoLead(lead.situacao) !== "Fechado") continue;          // cliente negociando de novo: o motor normal cuida
+          const st = estadoDoLead(lead);
+          const ocupado = st.seq && !SEQS_POS_VENDA.includes(st.seq);
+          if (ocupado) continue;
+          // Direito: o que vence primeiro e ainda não foi avisado (até 15 dias depois de vencido)
+          const dir = camps.map(c => Object.assign({ c }, infoPosVenda(c)))
+            .filter(x => x.vence && !x.pv.aviso_direito && x.vence >= somarDiasCorridosISO(hoje, -15))
+            .sort((a, b) => a.vence < b.vence ? -1 : 1)[0];
+          if (dir) {
+            let data = somarDiasCorridosISO(dir.vence, -DIAS_AVISO_DIREITO); if (data < hoje) data = hoje;
+            const podeTrocar = !st.seq || (st.seq === "antigo" && !(st.passo > 0) && (!lead.proximo_contato || lead.proximo_contato > data));
+            if (podeTrocar && diasEntreISO(hoje, data) <= 60) {
+              await iniciarSequenciaCrm(lead, "direito", { dataPrimeiro: data, pos: { campanha_id: dir.c.id, campanha: dir.c.campanha, vence: dir.vence, renovacao: dir.renovacao } });
+              dir.pv.aviso_direito = hoje; mudou = true;
+              await registrarAtividadeCrm(lead.id, "pós-venda", "Direito de uso vence em " + formatarData(dir.vence) + ": aviso agendado pra " + formatarData(data));
+              continue;
+            }
+          }
+          if (st.seq) continue;
+          // Cliente antigo: a entrega mais recente ainda não "reativada"
+          const rec = camps.map(c => Object.assign({ c }, infoPosVenda(c))).filter(x => x.inicio).sort((a, b) => a.inicio < b.inicio ? 1 : -1)[0];
+          if (rec && !rec.pv.aviso_antigo) {
+            let data = somarDiasCorridosISO(rec.inicio, DIAS_CLIENTE_ANTIGO); if (data < hoje) data = hoje;
+            await iniciarSequenciaCrm(lead, "antigo", { dataPrimeiro: data, pos: { campanha_id: rec.c.id, campanha: rec.c.campanha, vence: rec.vence, renovacao: rec.renovacao } });
+            rec.pv.aviso_antigo = hoje; mudou = true;
+            await registrarAtividadeCrm(lead.id, "pós-venda", "Chamar cliente antigo agendado pra " + formatarData(data));
+          }
+        }
+        if (mudou) await salvarPosVenda();
+        ultimoPosVenda = Date.now();
+      } catch (e) {
+        console.warn("Não consegui processar o pós-venda:", e);
+      } finally { processandoPosVenda = null; }
+    })();
+    return processandoPosVenda;
+  }
+
+  // ---- Campanha: direito de uso e data da entrega ----
+  async function preencherDireitoCampanha(campanha, leadParaNova) {
+    const sel = document.getElementById("camp-direito");
+    try { await carregarPrecificacaoDados(); if (!posVenda) await carregarPosVenda(); } catch (e) { /* segue */ }
+    const pv = (campanha && posVenda && posVenda[campanha.id]) || {};
+    let atual = pv.direito || "";
+    if (!atual) {
+      const lead = campanha ? leadDaCampanha(campanha) : leadParaNova;
+      const orc = lead && estadoCrm[lead.id] && estadoCrm[lead.id].orcamento;
+      atual = (orc && orc.direito) || ((precificacao.tabela.direitos[0] || {}).id) || "";
+    }
+    sel.innerHTML = precificacao.tabela.direitos.map(d => '<option value="' + escH(d.id) + '"' + (d.id === atual ? " selected" : "") + ">" + escH(d.nome) + "</option>").join("");
+    document.getElementById("camp-entregue-em").value = pv.inicio || "";
+    atualizarVenceCampanha();
+  }
+  function atualizarVenceCampanha() {
+    const meses = mesesDoDireito(document.getElementById("camp-direito").value);
+    const ini = document.getElementById("camp-entregue-em").value;
+    const el = document.getElementById("camp-direito-vence");
+    el.textContent = !meses ? "Esse direito não vence: sem aviso de renovação." :
+      ini ? "Direito de uso vence em " + formatarData(somarMesesISO(ini, meses)) + ". Te aviso 30 dias antes, com a mensagem de renovação pronta." :
+      "Vence " + meses + " meses depois da entrega. Te aviso 30 dias antes.";
+  }
+  document.getElementById("camp-direito").addEventListener("change", atualizarVenceCampanha);
+  document.getElementById("camp-entregue-em").addEventListener("change", atualizarVenceCampanha);
+  async function salvarDireitoCampanha(c) {
+    if (!posVenda) await carregarPosVenda();
+    const pv = posVenda[c.id] || (posVenda[c.id] = {});
+    const direito = document.getElementById("camp-direito").value;
+    const inicio = document.getElementById("camp-entregue-em").value || (c.status === "Entregue" ? (pv.inicio || hojeISO()) : null);
+    const mudouVence = direito !== pv.direito || inicio !== (pv.inicio || null);
+    pv.direito = direito;
+    if (inicio) pv.inicio = inicio; else delete pv.inicio;
+    if (mudouVence && pv.aviso_direito) {
+      // Reagenda: se o aviso ainda não foi mandado, desliga a sequência pra ela ser recriada com a data nova.
+      delete pv.aviso_direito;
+      const lead = leadDaCampanha(c);
+      const st = lead && estadoCrm[lead.id];
+      if (st && st.seq === "direito" && st.pos && st.pos.campanha_id === c.id && !(st.passo > 0)) await iniciarSequenciaCrm(lead, null);
+    }
+    await salvarPosVenda();
+    ultimoPosVenda = 0;
+    processarPosVenda(true).then(() => { if (listaMarcas.length) aposMudancaCrm(); });
+  }
+
+  // ---- Visão "Clientes" (Leads) ----
+  function renderClientesPosVenda() {
+    const alvo = document.getElementById("pv-lista");
+    if (!posVenda) { alvo.innerHTML = '<p class="texto-vazio">Carregando…</p>'; processarPosVenda(true).then(renderClientesPosVenda); return; }
+    const hoje = hojeISO();
+    const grupos = {};
+    campanhasPosVenda.forEach(c => {
+      const lead = leadDaCampanha(c);
+      const chave = lead ? lead.id : "nome:" + String(c.cliente || "").trim().toLowerCase();
+      const g = grupos[chave] || (grupos[chave] = { lead, nome: lead ? lead.marca : c.cliente, camps: [] });
+      g.camps.push(c);
+    });
+    const lista = Object.values(grupos).map(g => {
+      const infos = g.camps.map(c => Object.assign({ c }, infoPosVenda(c)));
+      const ultimo = infos.map(x => x.inicio || x.c.prazo || String(x.c.created_at || "").slice(0, 10)).filter(Boolean).sort().pop() || "";
+      const vence = infos.filter(x => x.vence && x.vence >= somarDiasCorridosISO(hoje, -30)).map(x => x.vence).sort()[0] || "";
+      return Object.assign(g, {
+        infos, ultimo, vence,
+        total: g.camps.reduce((t, c) => t + Number(c.valor || 0), 0),
+        videos: g.camps.reduce((t, c) => t + Number(c.qtd || 0), 0),
+        pago: g.camps.filter(c => c.pagamento === "pago").reduce((t, c) => t + Number(c.valor || 0), 0)
+      });
+    }).sort((a, b) => (a.vence || "9999") < (b.vence || "9999") ? -1 : (a.vence || "9999") > (b.vence || "9999") ? 1 : (a.ultimo < b.ultimo ? 1 : -1));
+
+    const faturado = lista.reduce((t, g) => t + g.total, 0);
+    const vencendo = lista.filter(g => g.vence && diasEntreISO(hoje, g.vence) <= 60).length;
+    const recorrentes = lista.filter(g => g.camps.length > 1).length;
+    const stat = (cls, rot, num, sub) => '<div class="crm-stat crm-stat-' + cls + '"><div class="crm-stat-rot">' + rot + '</div><div class="crm-stat-num">' + num + '</div><div class="crm-stat-sub">' + sub + "</div></div>";
+    document.getElementById("pv-stats").innerHTML =
+      stat("verde", "Clientes", lista.length, recorrentes ? recorrentes + " já voltaram a comprar" : "Quem já fechou com você") +
+      stat("lilas", "Faturado", formatarMoeda(faturado), lista.length ? "Ticket médio " + formatarMoeda(faturado / lista.length) : "—") +
+      stat("amarelo", "Direito vencendo", vencendo, "Nos próximos 60 dias") +
+      stat("azul", "Pós-venda agendado", lista.filter(g => g.lead && emPosVendaCrm(g.lead)).length, "Avisos no motor do CRM");
+
+    if (!lista.length) { alvo.innerHTML = '<p class="texto-vazio">Ainda não tem campanha fechada. Quando uma marca fechar, ela aparece aqui.</p>'; return; }
+    alvo.innerHTML = '<div class="pv-tabela">' +
+      '<div class="pv-linha pv-cab"><span>Cliente</span><span>Trabalhos</span><span>Faturado</span><span>Último trabalho</span><span>Direito de uso</span><span>Pós-venda</span><span></span></div>' +
+      lista.map(g => {
+        let dirHtml = '<span class="pv-suave">—</span>';
+        if (g.vence) {
+          const n = diasEntreISO(hoje, g.vence);
+          const cls = n < 0 ? "vencido" : n <= 30 ? "perto" : n <= 60 ? "atencao" : "";
+          dirHtml = '<span class="pv-tag ' + cls + '">' + (n < 0 ? "Venceu em " : "Vence em ") + formatarData(g.vence) + "</span>" + (n >= 0 && n <= 60 ? '<small>' + (n === 0 ? "hoje" : "faltam " + n + " dias") + "</small>" : "");
+        } else if (g.infos.some(x => x.direito && !x.meses)) dirHtml = '<span class="pv-suave">Sem prazo</span>';
+        else if (g.infos.every(x => !x.entregue)) dirHtml = '<span class="pv-suave">Ainda em produção</span>';
+        let posHtml = '<span class="pv-suave">—</span>', acao = "";
+        if (g.lead) {
+          const pa = emPosVendaCrm(g.lead) ? passoAtualCrm(g.lead) : null;
+          if (pa) {
+            const rot = rotuloProximoCrm(g.lead);
+            posHtml = "<strong>" + escH(pa.seq.nome) + "</strong><small>" + escH(pa.passo.t) + (g.lead.proximo_contato ? ' · <span class="crm-card-data ' + rot + '">' + (rot === "hoje" ? "hoje" : formatarData(g.lead.proximo_contato)) + "</span>" : "") + "</small>";
+            acao = '<button type="button" class="botao botao-secundario crm-btn-mini" data-crm-acao="ver" data-id="' + g.lead.id + '">Ver mensagem</button>';
+          } else if (etapaDoLead(g.lead.situacao) !== "Fechado") {
+            posHtml = '<span class="pv-suave">Negociando de novo · ' + escH(etapaDoLead(g.lead.situacao)) + "</span>";
+          } else {
+            acao = '<button type="button" class="botao botao-secundario crm-btn-mini" data-pv-chamar="' + g.lead.id + '">Chamar agora</button>';
+          }
+        } else posHtml = '<span class="pv-suave">Campanha sem lead ligado</span>';
+        const nomeHtml = g.lead ? '<button type="button" class="pv-nome" data-pv-abrir="' + g.lead.id + '">' + escH(g.nome) + "</button>" : "<strong>" + escH(g.nome || "—") + "</strong>";
+        return '<div class="pv-linha">' +
+          "<span>" + nomeHtml + "<small>" + escH(g.camps.map(c => c.campanha).filter(Boolean).slice(0, 2).join(" · ")) + (g.camps.length > 2 ? " +" + (g.camps.length - 2) : "") + "</small></span>" +
+          "<span>" + g.camps.length + (g.camps.length === 1 ? " campanha" : " campanhas") + "<small>" + g.videos + (g.videos === 1 ? " conteúdo" : " conteúdos") + "</small></span>" +
+          "<span><strong>" + formatarMoeda(g.total) + "</strong>" + (g.pago < g.total ? "<small>" + formatarMoeda(g.total - g.pago) + " a receber</small>" : "<small>tudo pago</small>") + "</span>" +
+          "<span>" + (g.ultimo ? formatarData(g.ultimo) : "—") + "</span>" +
+          "<span>" + dirHtml + "</span>" +
+          "<span>" + posHtml + "</span>" +
+          '<span class="pv-acao">' + acao + "</span>" +
+        "</div>";
+      }).join("") + "</div>";
+  }
+  document.getElementById("pv-lista").addEventListener("click", async (e) => {
+    const ver = e.target.closest('[data-crm-acao="ver"]');
+    if (ver) { abrirMensagemCrm(listaMarcas.find(m => m.id === ver.dataset.id)); return; }
+    const abrir = e.target.closest("[data-pv-abrir]");
+    if (abrir) { const l = listaMarcas.find(m => m.id === abrir.dataset.pvAbrir); if (l && typeof abrirDetalheLead === "function") abrirDetalheLead(l); return; }
+    const chamar = e.target.closest("[data-pv-chamar]");
+    if (chamar) {
+      const lead = listaMarcas.find(m => m.id === chamar.dataset.pvChamar); if (!lead) return;
+      const camp = campanhasPosVenda.filter(c => leadDaCampanha(c) === lead).map(c => Object.assign({ c }, infoPosVenda(c))).sort((a, b) => (a.inicio || "") < (b.inicio || "") ? 1 : -1)[0];
+      await iniciarSequenciaCrm(lead, "antigo", { dataPrimeiro: hojeISO(), pos: camp ? { campanha_id: camp.c.id, campanha: camp.c.campanha, vence: camp.vence, renovacao: camp.renovacao } : null });
+      if (camp) { camp.pv.aviso_antigo = hojeISO(); posVenda[camp.c.id] = camp.pv; await salvarPosVenda(); }
+      aposMudancaCrm();
+      abrirMensagemCrm(lead);
+    }
+  });
+
   // ---- Card do quadro no formato "próximo passo" ----
   function blocoProximoPassoHtml(m) {
     const etapa = etapaDoLead(m.situacao);
-    if (etapa === "Fechado" || etapa === "Perdido") return "";
+    if (etapa === "Perdido" || (etapa === "Fechado" && !emPosVendaCrm(m))) return "";
     const pa = passoAtualCrm(m);
     if (!pa) return etapa === "Negociação" ? '<div class="crm-card-acoes"><button type="button" class="crm-link" data-crm-acao="respondeu" data-id="' + m.id + '">Atualizar →</button></div>' : "";
     const st = pa.st;
@@ -6601,6 +6919,14 @@
   });
 
   // Rótulo do follow-up pra listas (Leads, Início, push).
+  // Tem follow-up pra fazer? (aberta, ou cliente em sequência de pós-venda)
+  function emPosVendaCrm(m) { const st = estadoCrm[m.id]; return !!(st && SEQS_POS_VENDA.includes(st.seq)); }
+  function followupAtivoCrm(m) {
+    if (!m.proximo_contato) return false;
+    const et = etapaDoLead(m.situacao);
+    if (et === "Perdido") return false;
+    return et !== "Fechado" || emPosVendaCrm(m);
+  }
   function tituloFollowupCrm(lead) {
     const pa = passoAtualCrm(lead);
     return pa ? pa.passo.t : "Follow-up";
@@ -6928,6 +7254,7 @@
     document.getElementById("orc-tab-expressa").value = t.expressaPct;
     document.getElementById("orc-tab-expressa-dias").value = t.expressaDias;
     document.getElementById("orc-tab-alteracoes").value = t.alteracoes;
+    document.getElementById("orc-tab-renovacao").value = t.renovacaoPct != null ? t.renovacaoPct : RENOVACAO_PCT_PADRAO;
   }
   function lerTabelaPrecos() {
     const t = precificacao.tabela;
@@ -6946,6 +7273,8 @@
     t.expressaPct = Number(document.getElementById("orc-tab-expressa").value) || 0;
     t.expressaDias = parseInt(document.getElementById("orc-tab-expressa-dias").value, 10) || 2;
     t.alteracoes = parseInt(document.getElementById("orc-tab-alteracoes").value, 10) || 0;
+    const ren = document.getElementById("orc-tab-renovacao").value;
+    t.renovacaoPct = ren === "" ? RENOVACAO_PCT_PADRAO : Math.max(0, Number(ren) || 0);
   }
 
   // ---------- Pacotes prontos ----------
@@ -7926,6 +8255,7 @@
     document.getElementById("camp-dias-produto").value = "";
     document.getElementById("lista-entregas-campanha-form").innerHTML = "";
     if (!campanha) adicionarLinhaEntrega("lista-entregas-campanha-form");
+    preencherDireitoCampanha(campanha, leadParaNova);
     modalCampanha.hidden = false;
   }
   document.getElementById("botao-add-linha-entrega-campanha").addEventListener("click", () => adicionarLinhaEntrega("lista-entregas-campanha-form"));
@@ -7984,10 +8314,12 @@
     };
     if (id) {
       await salvarSeguro("campanhas", sb.from("campanhas").update(registro).eq("id", id));
+      await salvarDireitoCampanha(Object.assign({ id: id }, registro));
       modalCampanha.hidden = true;
       carregarCampanhas();
     } else {
       const novaCampanha = await salvarSeguro("campanhas", sb.from("campanhas").insert(registro).select().single());
+      if (novaCampanha && novaCampanha.id) await salvarDireitoCampanha(Object.assign({}, registro, { id: novaCampanha.id }));
       modalCampanha.hidden = true;
       carregarCampanhas();
       // Cria o projeto em Produção sozinho, com um card por entrega, e já
