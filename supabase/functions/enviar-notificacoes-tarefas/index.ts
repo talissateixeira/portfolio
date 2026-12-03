@@ -1,7 +1,8 @@
 // ============================================================================
 // Edge Function: enviar-notificacoes-tarefas
 //
-// Lê as tarefas do dia (calendario + tarefas_producao), monta um resumo e
+// Lê as tarefas do dia (calendario + tarefas_producao + follow-ups do CRM em
+// marcas.proximo_contato, com o passo do motor), monta um resumo e
 // envia uma notificação push para cada dispositivo inscrito em
 // push_subscriptions. É chamada todo dia de manhã pelo agendador (pg_cron).
 //
@@ -60,7 +61,7 @@ Deno.serve(async (req) => {
   const hoje = hojeNoFuso();
 
   // Pega as tarefas até hoje (inclui atrasadas) que ainda não foram concluídas.
-  const [calRes, prodRes] = await Promise.all([
+  const [calRes, prodRes, crmRes, passosRes] = await Promise.all([
     sb.from("calendario")
       .select("titulo,marca,tipo,data")
       .eq("status", "a_fazer")
@@ -72,7 +73,33 @@ Deno.serve(async (req) => {
       .not("prazo", "is", null)
       .lte("prazo", hoje)
       .order("prazo", { ascending: true }),
+    // Follow-ups do motor do CRM (oportunidades abertas com data até hoje).
+    sb.from("marcas")
+      .select("id,marca,situacao,proximo_contato")
+      .not("proximo_contato", "is", null)
+      .lte("proximo_contato", hoje)
+      .not("situacao", "in", '("Fechado","Perdido")'),
+    sb.from("configuracoes").select("chave,valor").like("chave", "crm_lead_%"),
   ]);
+
+  // Nome do passo de cada lead (ex.: "Follow-up curto"), guardado pelo painel.
+  const PASSOS: Record<string, string[]> = {
+    pequena: ["Primeira mensagem", "Follow-up curto", "Follow-up com referência", "Encerrar com a porta aberta"],
+    grande: ["Pedir o contato do marketing", "Lembrete curto", "Encerrar com a porta aberta"],
+    email: ["Apresentação por e-mail", "Lembrete curto", "Follow-up com referência", "Encerrar com a porta aberta"],
+    entender: ["Agradecer e fazer as perguntas", "Lembrar das perguntas", "Facilitar a resposta", "Encerrar com a porta aberta"],
+    proposta: ["Perguntar se ficou dúvida", "Mostrar que dá pra ajustar", "Pedir uma resposta", "Encerrar com a porta aberta"],
+    antigo: ["Como foram os vídeos", "Resultados + ideia nova", "Check-in com ideia nova"],
+    retomar: ["Retomar o contato combinado", "Lembrete curto"],
+  };
+  const passoDoLead: Record<string, string> = {};
+  for (const c of passosRes.data ?? []) {
+    try {
+      const st = JSON.parse(c.valor);
+      const nome = st && st.seq && PASSOS[st.seq] ? PASSOS[st.seq][Math.min(st.passo || 0, PASSOS[st.seq].length - 1)] : "";
+      if (nome) passoDoLead[String(c.chave).slice(9)] = nome;
+    } catch (_) { /* linha quebrada: ignora */ }
+  }
 
   const deHoje: string[] = [];
   let atrasadas = 0;
@@ -86,6 +113,13 @@ Deno.serve(async (req) => {
     const texto = `📦 ${t.titulo}`;
     if (t.prazo === hoje) deHoje.push(texto);
     else atrasadas++;
+  }
+  let followups = 0;
+  for (const m of crmRes.data ?? []) {
+    followups++;
+    const texto = `💬 ${passoDoLead[m.id] || "Follow-up"}: ${m.marca}`;
+    if (m.proximo_contato === hoje) deHoje.push(texto);
+    else deHoje.push(texto + " (atrasado)");
   }
 
   const total = deHoje.length + atrasadas;
@@ -128,5 +162,5 @@ Deno.serve(async (req) => {
     await sb.from("push_subscriptions").delete().in("endpoint", expiradas);
   }
 
-  return responder({ enviadas, total, atrasadas, hoje, limpas: expiradas.length });
+  return responder({ enviadas, total, atrasadas, followups, hoje, limpas: expiradas.length });
 });

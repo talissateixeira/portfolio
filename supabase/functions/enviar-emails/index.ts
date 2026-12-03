@@ -39,10 +39,11 @@ function json(body: unknown, status = 200): Response {
 function primeiroNome(n: string): string {
   return (n || "").trim().split(/\s+/)[0] || "";
 }
-function aplicar(txt: string, d: { nome?: string; marca?: string }): string {
+function aplicar(txt: string, d: { nome?: string; marca?: string; contato?: string }): string {
   return (txt || "")
     .replace(/\{\{nome\}\}/g, primeiroNome(d.marca || d.nome || ""))
-    .replace(/\{\{marca\}\}/g, d.marca || "");
+    .replace(/\{\{marca\}\}/g, d.marca || "")
+    .replace(/\{\{contato\}\}/g, d.contato || ("time da " + (d.marca || "marca")));
 }
 const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -61,7 +62,7 @@ Deno.serve(async (req) => {
 
   if (!RESEND_API_KEY) return json({ erro: "O Resend ainda não foi configurado (falta a RESEND_API_KEY)." }, 400);
 
-  let payload: { destinatarios?: { email?: string; nome?: string; marca?: string }[]; assunto?: string; html?: string };
+  let payload: { destinatarios?: { email?: string; nome?: string; marca?: string; contato?: string }[]; assunto?: string; html?: string };
   try { payload = await req.json(); } catch { return json({ erro: "corpo inválido" }, 400); }
 
   const destinatarios = Array.isArray(payload.destinatarios) ? payload.destinatarios : [];

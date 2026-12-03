@@ -1769,6 +1769,101 @@
     .central-redes { grid-template-columns: 1fr 1fr; }
     .central-fatos { gap: 18px; }
   }
+  /* === MOTOR DO CRM (2026-12) === cards de próximo passo, modais e sequências */
+  #modal-crm-mensagem [hidden], #modal-crm-resposta [hidden], .crm-motor [hidden], #prosp-sel-vazio[hidden] { display: none !important; }
+  #cartoes-resumo-leads { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+  .crm-stat { border-radius: 18px; padding: 16px 18px; background: var(--fundo-cinza); }
+  .crm-stat[role="button"] { cursor: pointer; }
+  .crm-stat-rot { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--texto); display: flex; align-items: center; gap: 7px; }
+  .crm-stat-rot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.85; }
+  .crm-stat-num { font-size: 1.6rem; font-weight: 700; margin: 6px 0 2px; color: var(--preto); }
+  .crm-stat-sub { font-size: 0.8rem; color: var(--texto-suave); }
+  .crm-stat-azul { background: var(--fundo-azul); } .crm-stat-azul .crm-stat-rot::before { background: var(--azul); }
+  .crm-stat-lilas { background: rgba(124, 99, 186, 0.12); } .crm-stat-lilas .crm-stat-rot::before { background: #7C63BA; }
+  .crm-stat-verde { background: var(--fundo-sucesso); } .crm-stat-verde .crm-stat-rot::before { background: var(--sucesso); }
+  .crm-stat-rosa { background: var(--fundo-erro); } .crm-stat-rosa .crm-stat-rot::before { background: var(--erro); }
+  .crm-stat-amarelo { background: var(--fundo-aviso); } .crm-stat-amarelo .crm-stat-rot::before { background: var(--aviso); }
+  .crm-stat-amarelo .crm-stat-num { color: var(--aviso); }
+
+  #quadro-leads .coluna-kanban { min-width: 250px; max-width: 250px; }
+  .card-lead-crm { gap: 4px; }
+  .crm-card-sub { font-size: 0.78rem; color: var(--acento, #5C7564); margin-top: -2px; }
+  .crm-card-passo { margin-top: 8px; background: var(--fundo-sutil, rgba(92,117,100,0.07)); border-radius: 10px; padding: 9px 10px; }
+  .crm-card-passo-topo { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-suave); }
+  .crm-card-data { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 0.72rem; color: var(--texto); }
+  .crm-card-data.hoje { color: var(--aviso); }
+  .crm-card-data.atrasado { color: var(--erro); }
+  .crm-card-passo-txt { font-size: 0.86rem; font-weight: 600; color: var(--preto); margin: 3px 0 7px; line-height: 1.3; }
+  .crm-card-barras { display: flex; align-items: center; gap: 4px; }
+  .crm-card-barras span { flex: 1; height: 3px; border-radius: 3px; background: rgba(120, 120, 128, 0.22); }
+  .crm-card-barras span.feito { background: var(--acento, #5C7564); opacity: 0.55; }
+  .crm-card-barras span.atual { background: var(--acento, #5C7564); }
+  .crm-card-barras em { font-style: normal; font-size: 0.7rem; color: var(--texto-suave); margin-left: 6px; white-space: nowrap; }
+  .crm-card-perg { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--texto-suave); padding: 6px 2px 0; border-top: 1px solid var(--borda); margin-top: 6px; }
+  .crm-card-ver { margin-top: 8px; width: 100%; border: 0; border-radius: 100px; padding: 8px 10px; background: var(--preto); color: var(--creme, #fff); font-weight: 600; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
+  .crm-card-ver:hover { opacity: 0.88; }
+  .crm-card-acoes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; margin-top: 4px; }
+  .crm-link { border: 0; background: none; padding: 3px 2px; font-size: 0.76rem; color: var(--acento, #5C7564); cursor: pointer; font-family: inherit; font-weight: 600; }
+  .crm-link:hover { text-decoration: underline; }
+  .crm-link:disabled { opacity: 0.4; }
+  .crm-btn-mini { padding: 5px 12px !important; font-size: 0.76rem !important; flex-shrink: 0; }
+  #lista-followups-leads .linha-tarefa-unificada { display: flex; align-items: center; gap: 10px; }
+
+  .crm-rot { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-suave); }
+  .crm-modal-sub { font-size: 0.84rem; color: var(--texto-suave); }
+  .crm-modal-cab { margin-bottom: 14px; }
+  .crm-modal-grade { display: grid; grid-template-columns: 230px 1fr; gap: 20px; }
+  @media (max-width: 720px) { .crm-modal-grade { grid-template-columns: 1fr; } }
+  .crm-passos-chips { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 14px; }
+  .crm-passo-chip { text-align: left; border: 1px solid var(--borda); background: transparent; border-radius: 10px; padding: 7px 10px; font-size: 0.8rem; color: var(--texto-suave); cursor: pointer; font-family: inherit; }
+  .crm-passo-chip.feito { color: var(--sucesso); }
+  .crm-passo-chip.atual { border-color: var(--acento, #5C7564); color: var(--preto); font-weight: 600; background: var(--fundo-sutil, rgba(92,117,100,0.07)); }
+  #crm-msg-texto { min-height: 230px; line-height: 1.5; }
+  .crm-falta { font-size: 0.78rem; color: var(--aviso); margin: -4px 0 8px; }
+  .crm-canais { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .crm-resp-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 16px; }
+  @media (max-width: 560px) { .crm-resp-grade { grid-template-columns: 1fr; } }
+  .crm-resp-opcao { text-align: left; border: 1px solid var(--borda); background: var(--branco); border-radius: 14px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; font-family: inherit; color: var(--texto); }
+  .crm-resp-opcao strong { font-size: 0.9rem; color: var(--preto); }
+  .crm-resp-opcao span { font-size: 0.78rem; color: var(--texto-suave); }
+  .crm-resp-opcao:hover { border-color: var(--acento, #5C7564); }
+  .crm-resp-opcao.ativa { border-color: var(--acento, #5C7564); box-shadow: 0 0 0 2px var(--fundo-sutil, rgba(92,117,100,0.15)); background: var(--fundo-sutil, rgba(92,117,100,0.07)); }
+
+  .crm-motor { background: var(--fundo-sutil, rgba(92,117,100,0.06)); border-radius: 16px; padding: 14px 16px; margin: 10px 0 16px; }
+  .crm-motor:empty { display: none; }
+  .crm-motor-topo { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 8px; }
+  .crm-motor-topo select { min-width: 220px; margin-top: 4px; }
+  .crm-motor-proximo strong { display: block; margin-top: 4px; color: var(--preto); }
+  .crm-lista-passos { list-style: none; margin: 8px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 4px; counter-reset: passo; }
+  .crm-lista-passos li { counter-increment: passo; display: flex; justify-content: space-between; gap: 10px; font-size: 0.84rem; color: var(--texto-suave); padding: 4px 0; }
+  .crm-lista-passos li::before { content: counter(passo); width: 20px; height: 20px; border-radius: 50%; background: var(--fundo-cinza); font-size: 0.7rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .crm-lista-passos li.feito::before { content: "✓"; background: var(--fundo-sucesso); color: var(--sucesso); }
+  .crm-lista-passos li.atual::before { background: var(--acento, #5C7564); color: #fff; }
+  .crm-lista-passos li.atual { color: var(--preto); font-weight: 600; }
+  .crm-passo-nome { flex: 1; }
+  .crm-passo-data { white-space: nowrap; font-size: 0.78rem; }
+  .crm-motor-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .crm-perguntas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
+  @media (max-width: 640px) { .crm-perguntas { grid-template-columns: 1fr 1fr; } }
+
+  .prosp-sel-vazio { font-size: 0.84rem; color: var(--texto-suave); margin: -4px 0 8px; }
+
+  .crm-seqs-msg-titulo { font-size: 1.05rem; margin: 18px 0 4px; }
+  .crm-seqs-msg-dica { font-size: 0.82rem; color: var(--texto-suave); margin: 0 0 14px; }
+  .crm-seq-bloco { margin-bottom: 18px; }
+  .crm-seq-bloco-cab { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+  .crm-seq-bloco-cab span { font-size: 0.8rem; color: var(--texto-suave); }
+  .crm-seq-passos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .crm-seq-passo { background: var(--branco); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--sombra-1, 0 1px 2px rgba(0,0,0,0.05)); }
+  .crm-seq-passo-cab { display: flex; gap: 8px; align-items: flex-start; }
+  .crm-seq-passo-cab strong { display: block; font-size: 0.86rem; color: var(--preto); }
+  .crm-seq-passo-cab small { display: block; font-size: 0.74rem; color: var(--texto-suave); margin-top: 2px; }
+  .crm-seq-num { width: 22px; height: 22px; border-radius: 50%; background: var(--fundo-cinza); font-size: 0.72rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .crm-seq-canal { margin-left: auto; font-size: 0.66rem; padding: 2px 8px; border-radius: 100px; background: var(--fundo-cinza); color: var(--texto-suave); white-space: nowrap; }
+  .crm-seq-passo-txt { font-size: 0.8rem; color: var(--texto-suave); white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .crm-seq-passo-acoes { margin-top: auto; }
+
 </style>
 <!-- Aplica o tema salvo (claro/escuro) antes da página desenhar, sem flash. -->
 <script>
@@ -2048,14 +2143,14 @@
       <div class="cartoes-resumo-topo" id="cartoes-resumo-leads"></div>
 
       <div class="leads-view-switch" role="group" aria-label="Visualização dos leads">
-        <button type="button" class="seg-btn ativo" data-lead-view="tabela">☰ Tabela</button>
-        <button type="button" class="seg-btn" data-lead-view="quadro">▦ Quadro</button>
+        <button type="button" class="seg-btn ativo" data-lead-view="quadro">▦ Funil</button>
+        <button type="button" class="seg-btn" data-lead-view="tabela">☰ Tabela</button>
       </div>
 
       <div class="barra-acoes">
         <div class="barra-acoes-esquerda">
           <input type="text" class="campo-busca" id="busca-marcas" placeholder="Buscar por empresa, contato, @ ou e-mail...">
-          <select class="campo-busca" id="filtro-situacao-lead"><option value="todas">Qualquer status</option></select>
+          <select class="campo-busca" id="filtro-situacao-lead" style="display:none"><option value="todas">Qualquer status</option></select>
           <select class="campo-busca" id="filtro-origem-lead"><option value="todas">Qualquer origem</option></select>
           <select class="campo-busca" id="filtro-nicho-lead"><option value="todas">Qualquer nicho</option></select>
           <button class="pill-filtro" data-filtro-prioridade-lead="alta">Prioridade alta</button>
@@ -2076,10 +2171,11 @@
         <button type="button" class="link-acao" id="limpar-selecao-leads">Limpar seleção</button>
         <button type="button" class="link-acao" id="favoritar-todas">★ Favoritar todas do filtro</button>
         <button type="button" class="link-acao" id="desfavoritar-todas">☆ Desfavoritar todas</button>
+        <button type="button" class="link-acao" id="ir-prospeccao-selecionadas">✉️ Mandar e-mail pras selecionadas</button>
         <select class="campo-busca" id="bulk-situacao-leads" style="max-width:220px;"><option value="">Mudar situação para…</option></select>
         <button type="button" class="link-acao" id="apagar-selecionadas-leads" style="color:var(--erro);">🗑 Apagar selecionadas</button>
       </div>
-      <div class="painel-branco tabela-scroll" id="leads-view-tabela">
+      <div class="painel-branco tabela-scroll" id="leads-view-tabela" hidden>
         <table class="tabela">
           <thead>
             <tr>
@@ -2089,7 +2185,7 @@
           <tbody id="corpo-tabela-marcas"></tbody>
         </table>
       </div>
-      <div id="leads-view-quadro" hidden>
+      <div id="leads-view-quadro">
         <div class="quadro-kanban" id="quadro-leads"></div>
       </div>
 
@@ -2148,8 +2244,10 @@
             <select id="prosp-destino" class="campo-busca"></select>
           </div>
           <p class="prosp-contagem" id="prosp-contagem">—</p>
+          <p class="prosp-sel-vazio" id="prosp-sel-vazio" hidden>Nenhuma marca selecionada ainda. <button type="button" class="link-acao" id="prosp-ir-selecionar">Selecionar na aba Leads</button></p>
 
           <label class="prosp-check-linha"><input type="checkbox" id="prosp-pular-recebidos" checked> Pular quem já recebeu este mesmo assunto</label>
+          <label class="prosp-check-linha"><input type="checkbox" id="prosp-follow-up"> É follow-up: incluir quem teve contato nos últimos 30 dias</label>
 
           <div class="prosp-subtitulo">Como enviar</div>
           <div class="prosp-metodo-toggle">
@@ -2172,6 +2270,10 @@
             </div>
           </div>
 
+          <div class="campo-form">
+            <label>Começar de um modelo</label>
+            <select id="prosp-modelo" class="campo-busca"><option value="">Escrever do zero</option></select>
+          </div>
           <div class="campo-form">
             <label>Assunto</label>
             <input type="text" id="prosp-assunto" class="campo-busca" placeholder="Ex: Parceria de conteúdo com a {{marca}}">
@@ -2512,6 +2614,9 @@
         </form>
       </div>
 
+      <div class="crm-seqs-msg" id="crm-sequencias-mensagens"></div>
+
+      <h3 class="crm-seqs-msg-titulo" style="margin-top:28px;">Outros modelos</h3>
       <div class="barra-acoes">
         <div class="barra-acoes-esquerda" id="filtros-categoria-mensagens">
           <button class="pill-filtro ativo" data-filtro-categoria-msg="todas">Todas</button>
@@ -3123,6 +3228,7 @@
       <h3 class="modal-titulo" id="lead-detalhe-titulo" style="margin-bottom:0;"></h3>
       <button type="button" class="botao botao-principal" id="botao-editar-lead-detalhe"><span class="icone" style="width:14px;height:14px;"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span> Editar</button>
     </div>
+    <div id="lead-detalhe-motor" class="crm-motor"></div>
     <div id="lead-detalhe-info" class="lead-info-grid" style="margin-bottom:8px;"></div>
     <p class="lead-info-dica">Pra preencher ou mudar qualquer campo, toque em <strong>Editar</strong> ali em cima. ✏️</p>
 
@@ -3154,6 +3260,57 @@
     <div class="modal-acoes">
       <div class="modal-acoes-direita">
         <button type="button" class="botao botao-secundario" data-fechar-modal>Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-fundo" id="modal-crm-mensagem" hidden>
+  <div class="modal-caixa crm-modal" style="max-width:760px;">
+    <div class="crm-modal-cab">
+      <div class="crm-rot" id="crm-msg-marca"></div>
+      <h3 class="modal-titulo" id="crm-msg-titulo" style="margin:2px 0 2px;"></h3>
+      <div class="crm-modal-sub" id="crm-msg-sub"></div>
+    </div>
+    <div class="crm-modal-grade">
+      <div>
+        <div class="campo-form"><label>Sequência</label><select id="crm-msg-seq" class="campo-busca"></select></div>
+        <div class="crm-passos-chips" id="crm-msg-passos"></div>
+        <div id="crm-msg-campos"></div>
+      </div>
+      <div>
+        <div class="campo-form" id="crm-msg-assunto-linha" hidden><label>Assunto</label><input type="text" id="crm-msg-assunto"></div>
+        <div class="campo-form"><label>Mensagem (pode mexer à vontade antes de mandar)</label><textarea id="crm-msg-texto" rows="11"></textarea></div>
+        <p class="crm-falta" id="crm-msg-falta" hidden>Ainda tem [COLCHETE] no texto: preencha ao lado ou edite aqui.</p>
+        <div class="crm-canais">
+          <button type="button" class="botao botao-secundario" id="crm-msg-copiar">Copiar</button>
+          <button type="button" class="botao botao-secundario" id="crm-msg-insta">Copiar e abrir Direct</button>
+          <button type="button" class="botao botao-secundario" id="crm-msg-whats">WhatsApp</button>
+          <button type="button" class="botao botao-secundario" id="crm-msg-email">E-mail</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-acoes">
+      <button type="button" class="link-acao" id="crm-msg-editar-modelo">Editar o texto padrão deste passo</button>
+      <div class="modal-acoes-direita">
+        <button type="button" class="botao botao-secundario" id="crm-msg-respondeu">A marca respondeu</button>
+        <button type="button" class="botao botao-principal" id="crm-msg-enviei">Já enviei ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-fundo" id="modal-crm-resposta" hidden>
+  <div class="modal-caixa" style="max-width:620px;">
+    <div class="crm-rot" id="crm-resp-marca"></div>
+    <h3 class="modal-titulo" style="margin-top:2px;">O que a marca respondeu?</h3>
+    <div class="crm-resp-grade" id="crm-resp-opcoes"></div>
+    <div class="campo-form" id="crm-resp-data-linha" hidden><label id="crm-resp-data-rot">Quando chamar de novo</label><input type="date" id="crm-resp-data"></div>
+    <div class="campo-form"><label>O que ela disse (opcional, vai pra timeline)</label><textarea id="crm-resp-nota" rows="3" placeholder="Ex.: pediu pra chamar em março, quando lança a coleção nova"></textarea></div>
+    <div class="modal-acoes">
+      <div class="modal-acoes-direita">
+        <button type="button" class="botao botao-secundario" data-fechar-modal>Cancelar</button>
+        <button type="button" class="botao botao-principal" id="crm-resp-confirmar" disabled>Confirmar</button>
       </div>
     </div>
   </div>
@@ -3822,7 +3979,7 @@
       consultarSeguro("calendario", sb.from("calendario").select("*").eq("status", "a_fazer").lt("data", hoje).order("data", { ascending: true })),
       consultarSeguro("calendario", sb.from("calendario").select("*").eq("status", "a_fazer").gt("data", hoje).order("data", { ascending: true }).limit(8)),
       carregarMetaFechamento(),
-      consultarSeguro("marcas", sb.from("marcas").select("id,situacao,created_at")),
+      consultarSeguro("marcas", sb.from("marcas").select("id,marca,situacao,created_at,proximo_contato")),
       consultarSeguro("tarefas_producao", sb.from("tarefas_producao").select("id,titulo,prazo,coluna,projeto_id,checklist").neq("coluna", "Concluído")),
       consultarSeguro("projetos_producao", sb.from("projetos_producao").select("id,marca")),
       consultarSeguro("roteiros", sb.from("roteiros").select("id,titulo,marca,status,atualizado_em").order("atualizado_em", { ascending: false })),
@@ -3860,6 +4017,11 @@
         });
       }
     });
+    // Follow-ups do motor do CRM (proximo_contato das oportunidades abertas).
+    await carregarEstadoCrm();
+    marcasTodas.filter(m => m.proximo_contato && etapaDoLead(m.situacao) !== "Fechado" && etapaDoLead(m.situacao) !== "Perdido").forEach(m => {
+      itensProducaoDash.push({ id: "crm::" + m.id, tarefaId: m.id, data: m.proximo_contato, marca: m.marca, tipo: "Follow-up", titulo: escH(tituloFollowupCrm(m)), origem: "crm" });
+    });
     const tarefasHoje = tarefasHojeRaw.concat(itensProducaoDash.filter(i => i.data === hoje));
     const tarefasAtrasadas = tarefasAtrasadasRaw.concat(itensProducaoDash.filter(i => i.data < hoje)).sort((a, b) => a.data < b.data ? -1 : 1);
     const tarefasProximas = tarefasProximasRaw.concat(itensProducaoDash.filter(i => i.data > hoje)).sort((a, b) => a.data < b.data ? -1 : 1).slice(0, 8);
@@ -3884,7 +4046,7 @@
       emProducao: tarefasProducaoPendentes.length,
       comMarca: roteirosDash.filter(r => r.status === "enviado").length,
       semana: tarefasProducaoPendentes.filter(t => t.prazo && t.prazo >= hoje && t.prazo <= em7dias).length,
-      negociando: marcasTodas.filter(m => m.situacao === "Proposta enviada" || m.situacao === "Em negociação").length,
+      negociando: marcasTodas.filter(m => etapaDoLead(m.situacao) === "Proposta enviada" || etapaDoLead(m.situacao) === "Negociação").length,
     });
     renderCartoesResumoTopo(recebidoMes, aReceberTotal, meta, abertas.length, diasPrazoMaisProximo, leadsLista.length, leadsMes);
     renderRoteirosDash(roteirosDash, comentNovosDash);
@@ -4185,7 +4347,13 @@
     alvo.querySelectorAll(".botao-concluir-tarefa-dash").forEach(botao => {
       botao.addEventListener("click", async (evento) => {
         evento.stopPropagation();
-        if (botao.dataset.origem === "producao" && botao.dataset.indiceChecklist !== "") {
+        if (botao.dataset.origem === "crm") {
+          // ✓ num follow-up = "Já enviei" (o motor agenda o próximo passo).
+          if (!listaMarcas.length) await carregarMarcas();
+          const lead = listaMarcas.find(m => m.id === botao.dataset.tarefaId);
+          if (lead) await jaEnveiCrm(lead, null, true);
+          invalidarAbas("marcas");
+        } else if (botao.dataset.origem === "producao" && botao.dataset.indiceChecklist !== "") {
           // É a data de um item do checklist, não a da tarefa inteira: marca
           // só aquele item como feito, sem mexer na coluna do card.
           const item = encontrarItemTarefaDash(botao.dataset.id);
@@ -4230,6 +4398,11 @@
   // Clicar numa linha de "Precisa de você" leva direto pro card (Produção)
   // ou pro item da agenda (Calendário), já abrindo o card/modal certo.
   async function abrirTarefaDoDashboard(id, origem, projetoId) {
+    if (origem === "crm") {
+      if (!listaMarcas.length) await carregarMarcas();
+      abrirMensagemCrm(listaMarcas.find(m => m.id === id));
+      return;
+    }
     if (origem === "producao") {
       abasCarregadas.add("producao");
       abrirAba("producao");
@@ -4538,11 +4711,11 @@
   // ============================================================================
   // ABA 2 — LEADS (tabela "marcas": pipeline comercial de UGC creator)
   // ============================================================================
-  const ESTAGIOS_LEAD = ["Novo lead", "Contato realizado", "Interessado", "Proposta enviada", "Em negociação", "Fechado", "Perdido", "Sem resposta"];
+  const ESTAGIOS_LEAD = ["Lista", "Abordado", "Qualificação", "Proposta enviada", "Negociação", "Fechado", "Perdido"];
   const CORES_ESTAGIO_LEAD = {
-    "Novo lead": "cinza", "Contato realizado": "cinza", "Interessado": "aviso",
-    "Proposta enviada": "aviso", "Em negociação": "aviso",
-    "Fechado": "sucesso", "Perdido": "erro", "Sem resposta": "erro"
+    "Lista": "cinza", "Abordado": "azul", "Qualificação": "aviso",
+    "Proposta enviada": "aviso", "Negociação": "aviso",
+    "Fechado": "sucesso", "Perdido": "erro"
   };
   const ORIGENS_LEAD = ["Instagram", "E-mail", "WhatsApp", "Indicação", "Plataforma UGC", "Prospecção ativa", "Evento", "Outro"];
   const TIPOS_ATIVIDADE_LEGIVEL = { "observação": "📝", "ligação": "📞", "whatsapp": "💬", "e-mail": "✉️", "instagram": "📷", "reunião": "🤝", "proposta enviada": "📄", "follow-up": "⏰" };
@@ -4599,6 +4772,8 @@
   }
 
   async function carregarMarcas() {
+    await migrarFunilCrm();
+    await carregarEstadoCrm(true);
     listaMarcas = await consultarSeguro("marcas", sb.from("marcas").select("*").order("created_at", { ascending: false }));
     marcarLeadsComoVistos();
     popularFiltrosLead();
@@ -4643,14 +4818,27 @@
     return '<div class="cartao-resumo"><div class="cartao-resumo-rotulo">' + rotulo + '</div><div class="cartao-resumo-valor">' + valor + "</div></div>";
   }
   function renderCartoesLeadsResumo() {
-    const abertos = listaMarcas.filter(m => m.situacao !== "Fechado" && m.situacao !== "Perdido");
-    const valorPotencialAberto = abertos.reduce((soma, m) => soma + Number(m.valor_potencial || 0), 0);
+    const soma = (lista) => lista.reduce((t, m) => t + Number(m.valor_potencial || 0), 0);
+    const et = (m) => etapaDoLead(m.situacao);
+    const abertos = listaMarcas.filter(m => et(m) !== "Fechado" && et(m) !== "Perdido");
+    const negoc = listaMarcas.filter(m => et(m) === "Proposta enviada" || et(m) === "Negociação");
+    const fechados = listaMarcas.filter(m => et(m) === "Fechado");
+    const hoje = hojeISO();
+    const atrasados = abertos.filter(m => m.proximo_contato && m.proximo_contato < hoje);
+    const cartao = (cls, rot, num, sub, acao) => '<div class="crm-stat crm-stat-' + cls + '"' + (acao ? ' data-crm-stat="' + acao + '" role="button" tabindex="0"' : "") + '><div class="crm-stat-rot">' + rot + '</div><div class="crm-stat-num">' + num + '</div><div class="crm-stat-sub">' + sub + "</div></div>";
     document.getElementById("cartoes-resumo-leads").innerHTML =
-      cartaoResumoHtml("Total de leads", listaMarcas.length) +
-      cartaoResumoHtml("Novos", listaMarcas.filter(m => m.situacao === "Novo lead").length) +
-      cartaoResumoHtml("Em negociação", listaMarcas.filter(m => m.situacao === "Em negociação").length) +
-      cartaoResumoHtml("Fechados", listaMarcas.filter(m => m.situacao === "Fechado").length) +
-      cartaoResumoHtml("Valor potencial em aberto", formatarMoeda(valorPotencialAberto));
+      cartao("azul", "Abertas", abertos.length, formatarMoeda(soma(abertos)) + " estimados") +
+      cartao("lilas", "Em negociação", negoc.length, formatarMoeda(soma(negoc)) + " estimados") +
+      cartao("verde", "Fechadas", fechados.length, formatarMoeda(soma(fechados)) + " fechados") +
+      cartao("rosa", "Perdidas", listaMarcas.filter(m => et(m) === "Perdido").length, "Total geral") +
+      cartao("amarelo", "Follow-ups atrasados", atrasados.length, atrasados.length ? "Precisam de retorno" : "Tudo em dia ✨", "atrasados");
+    const st = document.querySelector('[data-crm-stat="atrasados"]');
+    if (st) st.addEventListener("click", () => {
+      filtroFollowupLead = "atrasados";
+      document.querySelectorAll("[data-filtro-followup]").forEach(b => b.classList.toggle("ativo", b.dataset.filtroFollowup === "atrasados"));
+      renderFollowupsLeads();
+      document.getElementById("lista-followups-leads").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
   }
   function renderFunilLeads() {
     const contagens = ESTAGIOS_LEAD.map(e => ({ nome: e, qtd: listaMarcas.filter(m => m.situacao === e).length }));
@@ -4669,7 +4857,7 @@
   function renderFollowupsLeads() {
     const hoje = hojeISO();
     const hojeData = new Date(hoje);
-    const comFollowup = listaMarcas.filter(m => m.proximo_contato);
+    const comFollowup = listaMarcas.filter(m => m.proximo_contato && etapaDoLead(m.situacao) !== "Fechado" && etapaDoLead(m.situacao) !== "Perdido");
     let atrasados = comFollowup.filter(m => m.proximo_contato < hoje).sort((a, b) => a.proximo_contato < b.proximo_contato ? -1 : 1);
     let hojeArr = comFollowup.filter(m => m.proximo_contato === hoje);
     let proximos = comFollowup.filter(m => m.proximo_contato > hoje && Math.round((new Date(m.proximo_contato) - hojeData) / 86400000) <= 7)
@@ -4685,8 +4873,9 @@
       '<div class="linha-tarefa-unificada" data-id="' + m.id + '">' +
         '<div class="linha-tarefa-corpo">' +
           '<div class="linha-tarefa-titulo">' + escaparAtributo(m.marca) + "</div>" +
-          '<div class="linha-tarefa-sub"><span>' + escaparAtributo(m.contato_nome || m.situacao) + '</span><span class="tag-prazo-mini ' + tagClasse + '">' + tagTexto + "</span></div>" +
+          '<div class="linha-tarefa-sub"><span>' + escH(tituloFollowupCrm(m)) + '</span><span class="tag-prazo-mini ' + tagClasse + '">' + tagTexto + "</span></div>" +
         "</div>" +
+        '<button type="button" class="botao botao-secundario crm-btn-mini" data-crm-acao="ver" data-id="' + m.id + '">Ver mensagem</button>' +
       "</div>";
     const htmlAtrasados = atrasados.map(m => {
       const dias = Math.round((hojeData - new Date(m.proximo_contato)) / 86400000);
@@ -4699,7 +4888,7 @@
     }).join("");
     alvo.innerHTML = htmlAtrasados + htmlHoje + htmlProximos;
     alvo.querySelectorAll(".linha-tarefa-unificada").forEach(linhaEl => {
-      linhaEl.addEventListener("click", () => abrirDetalheLead(listaMarcas.find(m => m.id === linhaEl.dataset.id)));
+      linhaEl.addEventListener("click", () => abrirMensagemCrm(listaMarcas.find(m => m.id === linhaEl.dataset.id)));
     });
   }
   document.querySelectorAll("[data-filtro-followup]").forEach(botao => {
@@ -4755,7 +4944,7 @@
       return '<span class="lead-obs-celula" title="' + escaparAtributo(obs) + '">' + escaparAtributo(obs) + "</span>";
     }
     corpo.innerHTML = filtradas.map(m => {
-      const cor = CORES_ESTAGIO_LEAD[m.situacao] || "cinza";
+      const cor = CORES_ESTAGIO_LEAD[etapaDoLead(m.situacao)] || "cinza";
       const temEmail = temEmailLead(m);
       return '<tr class="linha-clicavel' + (m.favorita ? " favorita" : "") + '" data-id="' + m.id + '">' +
         '<td><input type="checkbox" class="check-selecao-lead" data-sel-lead="' + m.id + '"' + (m.selecionada ? " checked" : "") + "></td>" +
@@ -4766,7 +4955,7 @@
         "<td>" + emailCelulaLead(m) + "</td>" +
         "<td>" + telefoneCelulaLead(m) + "</td>" +
         '<td><select class="select-status-lead" data-id="' + m.id + '" style="background-color:var(--fundo-' + cor + ');color:var(--' + cor + ');">' +
-          ESTAGIOS_LEAD.map(e => "<option" + (e === m.situacao ? " selected" : "") + ">" + e + "</option>").join("") +
+          ESTAGIOS_LEAD.map(e => "<option" + (e === etapaDoLead(m.situacao) ? " selected" : "") + ">" + e + "</option>").join("") +
         "</select></td>" +
         "<td>" + obsCelulaLead(m) + "</td>" +
         "<td>" + (m.ultimo_contato ? formatarData(m.ultimo_contato) : "—") + "</td>" +
@@ -4811,6 +5000,8 @@
       select.addEventListener("click", (evento) => evento.stopPropagation());
       select.addEventListener("change", async () => {
         await salvarSeguro("marcas", sb.from("marcas").update({ situacao: select.value }).eq("id", select.dataset.id));
+        const lead = listaMarcas.find(m => m.id === select.dataset.id);
+        if (lead) { lead.situacao = select.value; await aoMudarEtapaLeadCrm(lead, select.value); }
         carregarMarcas();
       });
     });
@@ -4860,6 +5051,14 @@
       renderLeadsAtual();
     });
   }
+  document.getElementById("ir-prospeccao-selecionadas").addEventListener("click", () => {
+    if (!listaMarcas.some(m => m.selecionada)) { alert("Selecione as marcas primeiro (marque as caixinhas na Tabela)."); return; }
+    abrirAba("prospeccao");
+    if (abasCarregadas.has("prospeccao")) { popularDestinos(); }
+    const sel = document.getElementById("prosp-destino");
+    sel.value = "selecionadas"; updateContagemDestino();
+  });
+
   // ---- Apagar as marcas selecionadas de uma vez ----
   const botaoApagarSel = document.getElementById("apagar-selecionadas-leads");
   if (botaoApagarSel) {
@@ -4921,7 +5120,7 @@
   }
 
   // ---- Visão Tabela / Quadro dos leads ----
-  let leadViewMode = "tabela";
+  let leadViewMode = "quadro";
   function renderLeadsAtual() {
     atualizarContagemSelecao();
     if (leadViewMode === "quadro") renderQuadroLeads();
@@ -4947,7 +5146,7 @@
   // outra coluna muda o status (situacao). Clicar (sem arrastar) abre o detalhe.
   let dragLead = null;
   function colunaDoLead(situacao) {
-    return ESTAGIOS_LEAD.includes(situacao) ? situacao : "Novo lead";
+    return etapaDoLead(situacao);
   }
   function leadsDoQuadro() {
     // Mesmos filtros da tabela, menos o de status (as colunas já são o status).
@@ -4971,11 +5170,16 @@
       prazoHtml = '<span class="card-kanban-prazo ' + classe + '">⏰ ' + formatarData(m.proximo_contato) + "</span>";
     }
     const prioridade = m.prioridade === "alta" ? '<span class="ponto-prioridade ponto-prioridade-alta" title="Prioridade alta"></span> ' : "";
-    const esquerda = m.valor_potencial ? formatarMoeda(m.valor_potencial) : (m.contato_nome ? escaparAtributo(m.contato_nome) : "");
-    return '<div class="card-kanban" data-id="' + m.id + '">' +
-      (m.nicho ? '<div class="card-kanban-marca">' + escaparAtributo(m.nicho) + "</div>" : "") +
-      '<div class="card-kanban-titulo">' + escaparAtributo(m.marca) + "</div>" +
-      '<div class="card-kanban-rodape"><span>' + prioridade + esquerda + "</span>" + prazoHtml + "</div>" +
+    const passo = blocoProximoPassoHtml(m);
+    const pa = passo ? passoAtualCrm(m) : null;
+    if (passo) prazoHtml = "";
+    const esquerda = m.valor_potencial ? formatarMoeda(m.valor_potencial) : "";
+    const sub = pa ? pa.seq.nome : (m.nicho || m.contato_nome || "");
+    const rodape = (esquerda || prazoHtml) ? '<div class="card-kanban-rodape"><span>' + esquerda + "</span>" + prazoHtml + "</div>" : "";
+    return '<div class="card-kanban card-lead-crm" data-id="' + m.id + '">' +
+      '<div class="card-kanban-titulo">' + prioridade + escH(m.marca) + "</div>" +
+      (sub ? '<div class="crm-card-sub">' + escH(sub) + "</div>" : "") +
+      rodape + passo +
     "</div>";
   }
   function renderQuadroLeads() {
@@ -5005,6 +5209,7 @@
   function wireLeadDrag(cardEl, lead) {
     cardEl.addEventListener("pointerdown", (evento) => {
       if (evento.button !== 0 && evento.pointerType === "mouse") return;
+      if (evento.target.closest("button")) return;   // botões do motor dentro do card
       evento.preventDefault();
       const rect = cardEl.getBoundingClientRect();
       dragLead = {
@@ -5067,6 +5272,7 @@
     renderFunilLeads();
     atualizarBadgeLeads(contarLeadsNovos(listaMarcas));
     await salvarSeguro("marcas", sb.from("marcas").update({ situacao: novoEstagio }).eq("id", leadId));
+    await aoMudarEtapaLeadCrm(lead, novoEstagio);
   }
 
   // Nichos de lead: mesmo padrão "escolha ou crie" já usado pros nichos de
@@ -5107,7 +5313,7 @@
     document.getElementById("marca-email").value = marca ? (marca.email || "") : "";
     document.getElementById("marca-telefone").value = marca ? (marca.telefone || "") : "";
     document.getElementById("marca-origem").value = marca && marca.origem ? marca.origem : "Instagram";
-    document.getElementById("marca-situacao").value = marca ? marca.situacao : "Novo lead";
+    document.getElementById("marca-situacao").value = marca ? etapaDoLead(marca.situacao) : "Lista";
     document.getElementById("marca-prioridade").value = marca ? marca.prioridade : "media";
     document.getElementById("marca-valor-potencial").value = marca ? (marca.valor_potencial || "") : "";
     document.getElementById("marca-ultimo-contato").value = marca ? (marca.ultimo_contato || "") : "";
@@ -5148,6 +5354,7 @@
       tags: tagsTexto ? tagsTexto.split(",").map(t => t.trim()).filter(Boolean) : [],
       obs: document.getElementById("marca-obs").value.trim() || null
     };
+    const etapaAntes = id ? etapaDoLead((listaMarcas.find(m => m.id === id) || {}).situacao) : null;
     const exec = (reg) => id ? sb.from("marcas").update(reg).eq("id", id) : sb.from("marcas").insert(reg);
     let { error } = await exec(registro);
     if (error && /seguidores/i.test(error.message || "")) {
@@ -5159,7 +5366,11 @@
     }
     if (error) { alert("Não consegui salvar em marcas: " + error.message); return; }
     modalMarca.hidden = true;
-    carregarMarcas();
+    await carregarMarcas();
+    if (id && etapaAntes !== registro.situacao) {
+      const lead = listaMarcas.find(m => m.id === id);
+      if (lead) await aoMudarEtapaLeadCrm(lead, registro.situacao);
+    }
   });
 
   // ---- Detalhe do lead: info + timeline de atividades + propostas ligadas ----
@@ -5179,9 +5390,11 @@
     if (!lead) return;
     leadDetalheAtualId = lead.id;
     document.getElementById("lead-detalhe-titulo").textContent = lead.marca;
-    const cor = CORES_ESTAGIO_LEAD[lead.situacao] || "cinza";
+    const cor = CORES_ESTAGIO_LEAD[etapaDoLead(lead.situacao)] || "cinza";
+    await carregarEstadoCrm();
+    renderMotorDoLead(lead);
     const linhasInfo = [
-      ["Status", '<span class="pill" style="background:var(--fundo-' + cor + ');color:var(--' + cor + ')">' + escaparAtributo(lead.situacao) + "</span>"],
+      ["Etapa", '<span class="pill" style="background:var(--fundo-' + cor + ');color:var(--' + cor + ')">' + escH(etapaDoLead(lead.situacao)) + "</span>"],
       ["Contato", lead.contato_nome ? escaparAtributo(lead.contato_nome) + (lead.cargo ? " · " + escaparAtributo(lead.cargo) : "") : "—"],
       ["E-mail", lead.email ? escaparAtributo(lead.email) : "—"],
       ["WhatsApp", lead.telefone ? escaparAtributo(lead.telefone) : "—"],
@@ -5254,6 +5467,629 @@
       renderTimelineLead();
     }
   });
+
+
+  // ============================================================================
+  // MOTOR DO CRM (2026-12) — sequências de follow-up por oportunidade
+  // ----------------------------------------------------------------------------
+  // Cada lead segue uma SEQUÊNCIA (prospectar marca pequena, entender o projeto,
+  // acompanhar a proposta...). O motor sabe o próximo passo, a data dele e a
+  // mensagem pronta. "Já enviei" agenda o passo seguinte em proximo_contato
+  // (o mesmo campo que alimenta os follow-ups, a Início e o push das 7h).
+  // "A marca respondeu" muda a sequência/etapa sozinho.
+  // Estado por lead em configuracoes, chave "crm_lead_<id>" (sem SQL novo):
+  //   { seq, passo, inicio, enviados:[{seq,passo,data}], produto, ideia,
+  //     referencia, perguntas:{produto,escopo,valor,prazo} }
+  // Textos dos passos: mensagens_modelos, categoria "Sequência · <nome>",
+  // ordem = índice do passo (editáveis na aba Mensagens). Sem linha = texto
+  // padrão de TEXTOS_PADRAO_CRM.
+  // ============================================================================
+  const SEQUENCIAS_CRM = {
+    pequena: { nome: "Prospectar marca pequena", resumo: "Eu chamo a marca no Direct com uma ideia de vídeo e faço até três follow-ups.", canal: "direct", estagio: "Abordado", fimVai: "Perdido",
+      passos: [{ t: "Primeira mensagem com ideia de vídeo", d: 0 }, { t: "Follow-up curto", d: 3 }, { t: "Follow-up com uma referência", d: 7 }, { t: "Encerrar com a porta aberta", d: 14 }] },
+    grande: { nome: "Prospectar marca grande", resumo: "Marca grande: peço no Direct o contato de quem cuida de marketing e depois sigo por e-mail.", canal: "direct", estagio: "Abordado", fimVai: "Perdido",
+      passos: [{ t: "Pedir o contato do marketing", d: 0 }, { t: "Lembrete curto", d: 3 }, { t: "Encerrar com a porta aberta", d: 7 }] },
+    email: { nome: "Prospectar por e-mail", resumo: "Apresentação por e-mail com uma ideia de vídeo e três follow-ups.", canal: "email", estagio: "Abordado", fimVai: "Perdido",
+      passos: [{ t: "Apresentação com ideia de vídeo", d: 0 }, { t: "Lembrete curto", d: 4 }, { t: "Follow-up com uma referência", d: 10 }, { t: "Encerrar com a porta aberta", d: 20 }] },
+    entender: { nome: "Entender o projeto", resumo: "A marca chegou sozinha ou respondeu: agradeço, faço as 4 perguntas (produto, quantidade, budget e prazo) e lembro se ela sumir.", canal: "direct", estagio: "Qualificação", fimVai: "Perdido",
+      passos: [{ t: "Agradecer e fazer as perguntas", d: 0 }, { t: "Lembrar das perguntas", d: 1 }, { t: "Facilitar a resposta", d: 5 }, { t: "Encerrar com a porta aberta", d: 10 }] },
+    proposta: { nome: "Acompanhar a proposta", resumo: "Depois que a proposta sai: lembretes pra tirar dúvidas, flexibilizar e pedir uma resposta.", canal: "direct", estagio: "Proposta enviada", fimVai: "Perdido", contaDoEnvioDaProposta: true,
+      passos: [{ t: "Perguntar se ficou alguma dúvida", d: 2 }, { t: "Mostrar que dá pra ajustar", d: 5 }, { t: "Pedir uma resposta", d: 10 }, { t: "Encerrar com a porta aberta", d: 20 }] },
+    antigo: { nome: "Chamar cliente antigo", resumo: "Retomo o contato com quem já fechou comigo: resultado dos vídeos, ideia nova, check-in.", canal: "direct", estagio: null, fimVai: null,
+      passos: [{ t: "Como foram os vídeos", d: 0 }, { t: "Resultados e uma ideia nova", d: 7 }, { t: "Check-in com ideia nova", d: 30 }] },
+    retomar: { nome: "Retomar contato", resumo: "Quando a marca pediu pra chamar mais pra frente (ou ficou em stand-by): o motor me lembra na data combinada.", canal: "direct", estagio: null, fimVai: "Perdido",
+      passos: [{ t: "Retomar o contato combinado", d: 0 }, { t: "Lembrete curto", d: 4 }] }
+  };
+  const ORDEM_SEQUENCIAS_CRM = ["entender", "pequena", "grande", "email", "proposta", "antigo", "retomar"];
+  const TEXTOS_PADRAO_CRM = {
+    pequena: [
+      "Oi, {{contato}}! Tudo bem? Sou a {{meu_nome}}, criadora de conteúdo UGC. Acompanho a {{marca}} e tive uma ideia de vídeo com {{produto}} que tem tudo a ver com vocês: {{ideia}}\n\nÉ um vídeo com cara de cliente real, pensado pra anúncio e pro perfil de vocês. Meu portfólio tá aqui: {{meu_link}}\n\nPosso te mandar como eu faria?",
+      "Oi, {{contato}}! Passando rapidinho pra saber se você conseguiu ver minha mensagem sobre o vídeo do {{produto}} 😊",
+      "Oi, {{contato}}! Separei uma referência do formato que eu pensei pra vocês: {{referencia}}\n\nÉ esse tipo de vídeo que segura a pessoa nos primeiros segundos. Se fizer sentido, te mando a ideia completa.",
+      "Oi, {{contato}}! Não quero lotar sua caixa, então esse é meu último toque por aqui. Se em algum momento vocês quiserem vídeos UGC pra {{marca}}, minha porta segue aberta: {{meu_link}}\n\nUm beijo!"
+    ],
+    grande: [
+      "Oi! Tudo bem? Sou a {{meu_nome}}, criadora de conteúdo UGC, e tenho uma ideia de vídeo pra {{marca}}. Vocês poderiam me passar o e-mail de quem cuida de marketing ou de creators? Assim eu mando tudo certinho pra pessoa certa 😊",
+      "Oi! Passando de novo por aqui: consegue me indicar o e-mail do marketing da {{marca}}? Prometo ser objetiva 🙏",
+      "Oi! Vou deixar vocês em paz 😊 Se um dia quiserem conteúdo UGC, é só me chamar por aqui ou pelo {{meu_link}}. Obrigada!"
+    ],
+    email: [
+      "Assunto: Ideia de vídeo pra {{marca}}\n\nOi, {{contato}}! Tudo bem?\n\nSou a {{meu_nome}}, criadora de conteúdo UGC. Pensei numa ideia de vídeo com {{produto}} pra {{marca}}: {{ideia}}\n\nSão vídeos com cara de cliente real, feitos pra anúncio e pro perfil de vocês. Meu portfólio: {{meu_link}}\n\nSe fizer sentido, te mando a ideia completa e os valores.\n\nUm beijo,\n{{meu_nome}}\n{{meu_instagram}} · {{meu_telefone}}",
+      "Assunto: Re: Ideia de vídeo pra {{marca}}\n\nOi, {{contato}}! Passando rapidinho pra saber se você conseguiu ver meu último e-mail e se a ideia faz sentido pra vocês.\n\nSe não for você quem cuida disso, me indica a pessoa certa? E se ficar mais fácil, a gente pode falar pelo WhatsApp: {{meu_telefone}}\n\nObrigada!\n{{meu_nome}}",
+      "Assunto: Re: Ideia de vídeo pra {{marca}}\n\nOi, {{contato}}! Separei uma referência do formato que eu pensei pra vocês: {{referencia}}\n\nÉ o tipo de vídeo que prende nos primeiros segundos e funciona muito bem em anúncio. Quer que eu adapte pro {{produto}}?\n\n{{meu_nome}}",
+      "Assunto: Re: Ideia de vídeo pra {{marca}}\n\nOi, {{contato}}! Esse é meu último e-mail por aqui, não quero lotar sua caixa 😊\n\nSe em algum momento vocês quiserem vídeos UGC, minha porta segue aberta: {{meu_link}}\n\nUm beijo,\n{{meu_nome}}"
+    ],
+    entender: [
+      "Oi, {{contato}}! Que bom receber sua mensagem, obrigada pelo interesse no meu trabalho 💚\n\nPra eu te mandar uma proposta certinha, me conta:\n1. Qual produto vocês querem divulgar?\n2. Quantos vídeos (e se precisam de fotos)?\n3. Já têm um budget pra essa ação?\n4. Tem algum prazo?\n\nMeu portfólio, caso queira ver antes: {{meu_link}}",
+      "Oi, {{contato}}! Passando pra saber se você conseguiu ver minhas perguntas 😊 Com essas informações eu já consigo montar uma proposta pra vocês.",
+      "Oi, {{contato}}! Imagino que a rotina esteja corrida. Se ficar mais fácil, me diz só o produto e quantos vídeos, que eu monto uma sugestão e a gente ajusta junto.",
+      "Oi, {{contato}}! Vou deixar a conversa por aqui pra não te atrapalhar. Quando fizer sentido retomar, é só me chamar que eu preparo tudo rapidinho 💚"
+    ],
+    proposta: [
+      "Oi, {{contato}}! Conseguiu dar uma olhada na proposta? Se ficou alguma dúvida sobre escopo, prazo ou direito de uso, me fala que eu explico.",
+      "Oi, {{contato}}! Queria reforçar que dá pra adaptar a proposta ao momento de vocês: começar com menos vídeos, ajustar o prazo ou o formato. O que faria sentido pra vocês?",
+      "Oi, {{contato}}! Tô organizando minha agenda de produção das próximas semanas e queria saber se seguro um espaço pra {{marca}} ou se prefere deixar pra outro momento 😊",
+      "Oi, {{contato}}! Vou entender que agora não é o momento, tudo bem? Se quiserem retomar a proposta mais pra frente, é só me chamar 💚"
+    ],
+    antigo: [
+      "Oi, {{contato}}! Tudo bem? Os vídeos da {{marca}} já foram pro ar? Queria saber como eles se saíram pra vocês 😊",
+      "Oi, {{contato}}! Fiquei pensando numa ideia nova pra {{marca}}: {{ideia}}\n\nSe os últimos vídeos foram bem, esse formato pode render ainda mais. Quer que eu te mande como eu faria?",
+      "Oi, {{contato}}! Passando pra dar um oi e saber se vocês têm alguma ação vindo por aí. Tô com agenda aberta pro próximo mês e adoraria fazer mais vídeos pra {{marca}} 💚"
+    ],
+    retomar: [
+      "Oi, {{contato}}! Tudo bem? A gente combinou de retomar a conversa por agora 😊 Faz sentido falarmos sobre os vídeos da {{marca}}?",
+      "Oi, {{contato}}! Passando de novo por aqui. Se ainda não for o momento, sem problema: me avisa que eu volto mais pra frente."
+    ]
+  };
+  const PERGUNTAS_PROJETO_CRM = [
+    { k: "produto", rot: "Produto", ph: "Qual produto?" },
+    { k: "escopo", rot: "Quantidade", ph: "Ex.: 3 vídeos + fotos" },
+    { k: "valor", rot: "Budget (R$)", ph: "Budget ou proposta" },
+    { k: "prazo", rot: "Prazo", ph: "Ex.: até 20/01" }
+  ];
+  const RESPOSTAS_CRM = {
+    interesse: { t: "Tem interesse", s: "Pediu proposta, valores ou quer saber mais" },
+    depois: { t: "Pediu pra chamar mais pra frente", s: "Agora não é o momento, mas tem uma época certa" },
+    standby: { t: "Stand-by", s: "“Quando surgir uma oportunidade, a gente te chama”" },
+    nao: { t: "Não tem interesse", s: "Disse que não" },
+    fechou: { t: "Fechou! 🎉", s: "Vira campanha na hora" }
+  };
+
+  let estadoCrm = {};          // leadId -> estado salvo
+  let modelosCrm = [];         // linhas de mensagens_modelos das sequências
+  let crmCarregado = false;
+  function categoriaSeqCrm(seqId) { return "Sequência · " + SEQUENCIAS_CRM[seqId].nome; }
+  function seqIdDaCategoria(cat) { return ORDEM_SEQUENCIAS_CRM.find(id => categoriaSeqCrm(id) === cat) || null; }
+  function escH(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  // Dias úteis (pula sábado e domingo).
+  function somarDiasUteisISO(dataIso, n) {
+    const d = new Date(dataIso + "T12:00:00");
+    let faltam = n;
+    while (faltam > 0) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6) faltam--; }
+    return isoData(d);
+  }
+  function somarDiasCorridosISO(dataIso, n) { const d = new Date(dataIso + "T12:00:00"); d.setDate(d.getDate() + n); return isoData(d); }
+  function proximoDiaUtilISO(dataIso) { const d = new Date(dataIso + "T12:00:00"); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); return isoData(d); }
+
+  async function carregarEstadoCrm(forcar) {
+    if (crmCarregado && !forcar) return;
+    const [linhas, modelos, dados] = await Promise.all([
+      consultarSeguro("configuracoes", sb.from("configuracoes").select("chave,valor").ilike("chave", "crm_lead_%")),
+      consultarSeguro("mensagens_modelos", sb.from("mensagens_modelos").select("*").ilike("categoria", "Sequência · %").order("ordem", { ascending: true })),
+      consultarSeguro("configuracoes", sb.from("configuracoes").select("chave,valor").in("chave", Object.values(CHAVES_MEUS_DADOS)))
+    ]);
+    estadoCrm = {};
+    (linhas || []).forEach(l => { try { estadoCrm[l.chave.slice(9)] = JSON.parse(l.valor); } catch (e) { /* ignora linha quebrada */ } });
+    modelosCrm = modelos || [];
+    if (!(meusDados.nome || meusDados.link)) {
+      const mapa = {}; (dados || []).forEach(c => { mapa[c.chave] = c.valor; });
+      meusDados = { nome: mapa[CHAVES_MEUS_DADOS.nome] || "", instagram: mapa[CHAVES_MEUS_DADOS.instagram] || "", telefone: mapa[CHAVES_MEUS_DADOS.telefone] || "", link: mapa[CHAVES_MEUS_DADOS.link] || "" };
+    }
+    crmCarregado = true;
+    await semearModelosCrm();
+  }
+  // Primeira vez: grava os textos padrão das sequências em mensagens_modelos
+  // (só uma vez, flag crm_modelos_v1, pra não recriar o que ela apagar).
+  async function semearModelosCrm() {
+    const { data: flag, error } = await sb.from("configuracoes").select("valor").eq("chave", "crm_modelos_v1").maybeSingle();
+    if (error || flag) return;
+    const novos = [];
+    ORDEM_SEQUENCIAS_CRM.forEach(id => {
+      const cat = categoriaSeqCrm(id);
+      if (modelosCrm.some(m => m.categoria === cat)) return;
+      SEQUENCIAS_CRM[id].passos.forEach((p, i) => novos.push({ categoria: cat, titulo: p.t, corpo: TEXTOS_PADRAO_CRM[id][i], ordem: i }));
+    });
+    if (novos.length) {
+      const criados = await salvarSeguro("mensagens_modelos", sb.from("mensagens_modelos").insert(novos).select());
+      if (Array.isArray(criados)) modelosCrm = modelosCrm.concat(criados);
+    }
+    await sb.from("configuracoes").upsert({ chave: "crm_modelos_v1", valor: new Date().toISOString(), updated_at: new Date().toISOString() });
+  }
+  async function salvarEstadoCrm(leadId, st) {
+    estadoCrm[leadId] = st;
+    await salvarSeguro("configuracoes", sb.from("configuracoes").upsert({ chave: "crm_lead_" + leadId, valor: JSON.stringify(st), updated_at: new Date().toISOString() }));
+  }
+
+  // Etapa "de verdade" do lead no funil novo (aceita os nomes antigos e o
+  // "lead" cru que chega do formulário do site = marca que veio sozinha).
+  const MAPA_ESTAGIO_ANTIGO = { "Novo lead": "Lista", "Contato realizado": "Abordado", "Interessado": "Qualificação", "Em negociação": "Negociação", "Sem resposta": "Perdido", "lead": "Qualificação" };
+  function etapaDoLead(situacao) {
+    if (ESTAGIOS_LEAD.includes(situacao)) return situacao;
+    return MAPA_ESTAGIO_ANTIGO[situacao] || "Lista";
+  }
+  // Sequência sugerida quando o lead ainda não tem estado salvo.
+  function seqPadraoDaEtapa(etapa, lead) {
+    if (etapa === "Qualificação") return "entender";
+    if (etapa === "Proposta enviada") return "proposta";
+    if (etapa === "Lista" || etapa === "Abordado") return (lead && temEmailLead(lead) && !lead.instagram && !lead.telefone) ? "email" : "pequena";
+    return null;
+  }
+  // Estado efetivo (salvo, ou derivado da etapa se ainda não tem nada salvo).
+  function estadoDoLead(lead) {
+    const salvo = estadoCrm[lead.id];
+    if (salvo) return Object.assign({ enviados: [], perguntas: {} }, salvo);
+    const etapa = etapaDoLead(lead.situacao);
+    const seq = seqPadraoDaEtapa(etapa, lead);
+    return { seq: seq, passo: etapa === "Abordado" ? 1 : 0, inicio: null, enviados: [], perguntas: {}, derivado: true };
+  }
+  function passoAtualCrm(lead) {
+    const st = estadoDoLead(lead);
+    if (!st.seq || !SEQUENCIAS_CRM[st.seq]) return null;
+    const seq = SEQUENCIAS_CRM[st.seq];
+    const i = Math.min(st.passo || 0, seq.passos.length - 1);
+    return { st: st, seqId: st.seq, seq: seq, i: i, passo: seq.passos[i], total: seq.passos.length };
+  }
+  function perguntasRespondidas(st) { return PERGUNTAS_PROJETO_CRM.filter(p => (st.perguntas || {})[p.k]).length; }
+
+  // ---- Texto da mensagem do passo, já preenchido ----
+  function textoModeloCrm(seqId, i) {
+    const linha = modelosCrm.find(m => m.categoria === categoriaSeqCrm(seqId) && Number(m.ordem) === i);
+    return linha ? linha.corpo : ((TEXTOS_PADRAO_CRM[seqId] || [])[i] || "");
+  }
+  function contatoDoLead(lead) {
+    const n = (lead.contato_nome || "").trim().split(/\s+/)[0];
+    return n || ("time da " + (lead.marca || "marca"));
+  }
+  function preencherMensagemCrm(texto, lead, st) {
+    const v = {
+      contato: contatoDoLead(lead), marca: lead.marca || "[MARCA]", nicho: lead.nicho || "[NICHO]",
+      produto: st.produto || (st.perguntas && st.perguntas.produto) || "[PRODUTO]",
+      ideia: st.ideia || "[IDEIA DE VÍDEO]", referencia: st.referencia || "[LINK DA REFERÊNCIA]"
+    };
+    let t = (texto || "").replace(/\{\{(contato|marca|nicho|produto|ideia|referencia)\}\}/g, (m, k) => v[k]);
+    t = t.replace(/\{\{nome\}\}/g, v.contato);
+    return substituirMeusDados(t);
+  }
+  function separarAssunto(texto) {
+    const m = /^Assunto:\s*(.+)\n+/i.exec(texto || "");
+    return m ? { assunto: m[1].trim(), corpo: texto.slice(m[0].length) } : { assunto: "", corpo: texto || "" };
+  }
+
+  // ---- Ações do motor ----
+  function rotuloProximoCrm(lead) {
+    if (!lead.proximo_contato) return "";
+    const hoje = hojeISO();
+    if (lead.proximo_contato < hoje) return "atrasado";
+    if (lead.proximo_contato === hoje) return "hoje";
+    return "";
+  }
+  function proximaDataCrm(seq, st, iProximo) {
+    const base = st.inicio || hojeISO();
+    let data = somarDiasUteisISO(base, seq.passos[iProximo].d);
+    const amanha = somarDiasUteisISO(hojeISO(), 1);
+    if (data < amanha) data = amanha;   // nunca agenda pra hoje o passo que vem depois do que acabei de mandar
+    return data;
+  }
+  async function registrarAtividadeCrm(leadId, tipo, descricao) {
+    await salvarSeguro("atividades", sb.from("atividades").insert({ marca_id: leadId, tipo: tipo, descricao: descricao || null }));
+  }
+  async function atualizarLeadCrm(lead, campos) {
+    Object.assign(lead, campos);
+    await salvarSeguro("marcas", sb.from("marcas").update(campos).eq("id", lead.id));
+  }
+  function aposMudancaCrm() {
+    if (listaMarcas.length) { renderCartoesLeadsResumo(); renderFunilLeads(); renderFollowupsLeads(); renderLeadsAtual(); }
+    if (leadDetalheAtualId && !modalLeadDetalhe.hidden) {
+      const l = listaMarcas.find(m => m.id === leadDetalheAtualId); if (l) renderMotorDoLead(l);
+    }
+    if (document.getElementById("aba-dashboard").classList.contains("ativa")) carregarDashboard();
+  }
+
+  // "Já enviei": marca o passo atual e agenda o próximo.
+  async function jaEnveiCrm(lead, canalUsado, silencioso) {
+    const pa = passoAtualCrm(lead);
+    if (!pa) return;
+    const st = Object.assign({}, pa.st); delete st.derivado;
+    const hoje = hojeISO();
+    if (!st.inicio) st.inicio = hoje;
+    st.enviados = (st.enviados || []).concat([{ seq: pa.seqId, passo: pa.i, data: hoje }]);
+    const campos = { ultimo_contato: hoje };
+    const etapa = etapaDoLead(lead.situacao);
+    if (pa.seq.estagio && (etapa === "Lista" || lead.situacao === "lead" || (etapa === "Abordado" && pa.seq.estagio !== "Abordado"))) campos.situacao = pa.seq.estagio;
+    if (pa.i + 1 < pa.total) {
+      st.passo = pa.i + 1;
+      campos.proximo_contato = proximaDataCrm(pa.seq, st, st.passo);
+    } else {
+      // Último passo enviado sem resposta: fecha a sequência.
+      st.seq = null; st.passo = 0; st.inicio = null;
+      campos.proximo_contato = null;
+      if (pa.seq.fimVai) campos.situacao = pa.seq.fimVai;
+    }
+    const tipo = canalUsado === "whatsapp" ? "whatsapp" : canalUsado === "email" ? "e-mail" : canalUsado === "instagram" ? "instagram" : "follow-up";
+    await Promise.all([
+      salvarEstadoCrm(lead.id, st),
+      atualizarLeadCrm(lead, campos),
+      registrarAtividadeCrm(lead.id, tipo, pa.seq.nome + " · " + pa.passo.t + (st.seq ? "" : " (sequência encerrada)"))
+    ]);
+    if (silencioso) return;
+    mostrarToastFav(st.seq ? "Feito! Próximo passo em " + formatarData(campos.proximo_contato) : "Sequência encerrada" + (campos.situacao ? " · foi pra " + campos.situacao : ""));
+    aposMudancaCrm();
+  }
+
+  // Começa (ou troca) a sequência do lead.
+  async function iniciarSequenciaCrm(lead, seqId, opcoes) {
+    opcoes = opcoes || {};
+    const atual = estadoDoLead(lead);
+    const st = { seq: seqId, passo: 0, inicio: opcoes.inicio || null, enviados: atual.enviados || [], produto: atual.produto, ideia: atual.ideia, referencia: atual.referencia, perguntas: atual.perguntas || {} };
+    const campos = {};
+    const seq = seqId ? SEQUENCIAS_CRM[seqId] : null;
+    if (!seq) { st.seq = null; campos.proximo_contato = null; }
+    else if (seq.contaDoEnvioDaProposta) { st.inicio = opcoes.inicio || hojeISO(); campos.proximo_contato = somarDiasUteisISO(st.inicio, seq.passos[0].d); }
+    else if (opcoes.dataPrimeiro) { st.inicio = opcoes.dataPrimeiro; campos.proximo_contato = opcoes.dataPrimeiro; }
+    else if (opcoes.agendarHoje) { campos.proximo_contato = hojeISO(); }
+    else { campos.proximo_contato = lead.proximo_contato && lead.proximo_contato >= hojeISO() ? lead.proximo_contato : null; }
+    if (opcoes.situacao) campos.situacao = opcoes.situacao;
+    await Promise.all([salvarEstadoCrm(lead.id, st), atualizarLeadCrm(lead, campos)]);
+  }
+
+  // A proposta saiu: entra em "Proposta enviada" e na sequência de acompanhamento.
+  async function enviouPropostaCrm(lead) {
+    await iniciarSequenciaCrm(lead, "proposta", { situacao: "Proposta enviada" });
+    await registrarAtividadeCrm(lead.id, "proposta enviada", null);
+    mostrarToastFav("Proposta registrada · primeiro lembrete em " + formatarData(lead.proximo_contato));
+    aposMudancaCrm();
+  }
+
+  // Quando a etapa muda por fora (arrastar no quadro, tabela, editar lead).
+  async function aoMudarEtapaLeadCrm(lead, novaEtapa) {
+    const st = estadoDoLead(lead);
+    if (novaEtapa === "Proposta enviada" && st.seq !== "proposta") { await enviouPropostaCrm(lead); return; }
+    if (novaEtapa === "Qualificação" && st.seq !== "entender") { await iniciarSequenciaCrm(lead, "entender", { agendarHoje: true }); }
+    else if (novaEtapa === "Fechado" || novaEtapa === "Perdido" || novaEtapa === "Negociação") {
+      if (st.seq) await iniciarSequenciaCrm(lead, null);
+      if (novaEtapa === "Fechado") await abrirCampanhaDoFechamento(lead);
+    }
+    aposMudancaCrm();
+  }
+
+  // Fechou: abre "Nova campanha" já com a marca, o valor e o escopo das
+  // perguntas do projeto (salvar a campanha cria a produção como sempre).
+  async function abrirCampanhaDoFechamento(lead) {
+    const ja = await consultarSeguro("campanhas", sb.from("campanhas").select("id").eq("marca_id", lead.id).limit(1));
+    if (ja && ja.length) { mostrarToastFav("Fechado! (essa marca já tem campanha ligada)"); return; }
+    const st = estadoDoLead(lead);
+    modalLeadDetalhe.hidden = true;
+    document.getElementById("modal-crm-mensagem").hidden = true;
+    document.getElementById("modal-crm-resposta").hidden = true;
+    abrirModalCampanha(null, lead);
+    const p = st.perguntas || {};
+    const valor = Number(String(p.valor || lead.valor_potencial || "").replace(/[^\d,]/g, "").replace(",", "."));
+    if (valor > 0) document.getElementById("camp-valor").value = valor;
+    const nomeCamp = p.produto || st.produto;
+    if (nomeCamp) document.getElementById("camp-campanha").value = nomeCamp;
+    mostrarToastFav("Fechou! 🎉 Confere os dados e salva a campanha");
+  }
+
+  // ---- Modal "Ver mensagem" ----
+  let crmMsgLeadId = null;
+  function camposUsadosNoTexto(texto) {
+    return ["produto", "ideia", "referencia"].filter(k => texto.indexOf("{{" + k + "}}") > -1);
+  }
+  async function abrirMensagemCrm(lead) {
+    if (!lead) return;
+    await carregarEstadoCrm();
+    let pa = passoAtualCrm(lead);
+    if (!pa) {
+      // Sem sequência: oferece começar uma.
+      crmMsgLeadId = lead.id;
+      abrirDetalheLead(lead);
+      return;
+    }
+    crmMsgLeadId = lead.id;
+    renderModalMensagemCrm();
+    document.getElementById("modal-crm-mensagem").hidden = false;
+  }
+  function renderModalMensagemCrm() {
+    const lead = listaMarcas.find(m => m.id === crmMsgLeadId);
+    if (!lead) return;
+    const pa = passoAtualCrm(lead);
+    if (!pa) { document.getElementById("modal-crm-mensagem").hidden = true; return; }
+    const st = pa.st;
+    const bruto = textoModeloCrm(pa.seqId, pa.i);
+    document.getElementById("crm-msg-marca").textContent = (lead.marca || "") + " · " + etapaDoLead(lead.situacao);
+    document.getElementById("crm-msg-titulo").textContent = "Próximo passo: " + pa.passo.t.charAt(0).toLowerCase() + pa.passo.t.slice(1);
+    const quando = lead.proximo_contato ? (lead.proximo_contato < hojeISO() ? "atrasado desde " + formatarData(lead.proximo_contato) : lead.proximo_contato === hojeISO() ? "pra hoje" : "pra " + formatarData(lead.proximo_contato)) : "sem data";
+    document.getElementById("crm-msg-sub").textContent = pa.seq.nome + " · passo " + (pa.i + 1) + " de " + pa.total + " · " + quando;
+    document.getElementById("crm-msg-seq").innerHTML = ORDEM_SEQUENCIAS_CRM.map(id => '<option value="' + id + '"' + (id === pa.seqId ? " selected" : "") + ">" + escH(SEQUENCIAS_CRM[id].nome) + "</option>").join("");
+    document.getElementById("crm-msg-passos").innerHTML = pa.seq.passos.map((p, i) =>
+      '<button type="button" class="crm-passo-chip' + (i === pa.i ? " atual" : "") + (i < pa.i ? " feito" : "") + '" data-crm-ir-passo="' + i + '">' + (i < pa.i ? "✓ " : (i + 1) + ". ") + escH(p.t) + "</button>").join("");
+    const usados = camposUsadosNoTexto(bruto);
+    const rotulos = { produto: "Produto", ideia: "Ideia de vídeo", referencia: "Link da referência" };
+    document.getElementById("crm-msg-campos").innerHTML =
+      '<div class="campo-form"><label>Nome do contato</label><input type="text" data-crm-campo="contato_nome" value="' + escH(lead.contato_nome || "") + '" placeholder="Vazio = “time da ' + escH(lead.marca || "") + '”"></div>' +
+      usados.map(k => '<div class="campo-form"><label>' + rotulos[k] + '</label><input type="text" data-crm-campo="' + k + '" value="' + escH(k === "produto" ? (st.produto || (st.perguntas || {}).produto || "") : (st[k] || "")) + '"></div>').join("");
+    const pronto = preencherMensagemCrm(bruto, lead, st);
+    const partes = separarAssunto(pronto);
+    document.getElementById("crm-msg-assunto-linha").hidden = !partes.assunto;
+    document.getElementById("crm-msg-assunto").value = partes.assunto;
+    document.getElementById("crm-msg-texto").value = partes.corpo;
+    const temFone = !!(lead.telefone || "").replace(/\D/g, "");
+    document.getElementById("crm-msg-whats").hidden = !temFone;
+    document.getElementById("crm-msg-email").hidden = !temEmailLead(lead);
+    document.getElementById("crm-msg-insta").hidden = !(lead.instagram || "").trim();
+    document.getElementById("crm-msg-falta").hidden = !/\[[^\]]+\]/.test(partes.corpo);
+  }
+  // Campos editáveis do modal: salvam no lead (contato) ou no estado (produto, ideia, referência).
+  let timerCampoCrm = null;
+  document.getElementById("crm-msg-campos").addEventListener("input", (evento) => {
+    const campo = evento.target.dataset.crmCampo; if (!campo) return;
+    const lead = listaMarcas.find(m => m.id === crmMsgLeadId); if (!lead) return;
+    const valor = evento.target.value;
+    if (campo === "contato_nome") lead.contato_nome = valor || null;
+    else { const st = estadoDoLead(lead); delete st.derivado; st[campo] = valor; estadoCrm[lead.id] = st; }
+    // Atualiza só o texto (sem redesenhar os campos, pra não perder o cursor).
+    const pa = passoAtualCrm(lead);
+    const partes = separarAssunto(preencherMensagemCrm(textoModeloCrm(pa.seqId, pa.i), lead, pa.st));
+    document.getElementById("crm-msg-assunto").value = partes.assunto;
+    document.getElementById("crm-msg-texto").value = partes.corpo;
+    document.getElementById("crm-msg-falta").hidden = !/\[[^\]]+\]/.test(partes.corpo);
+    clearTimeout(timerCampoCrm);
+    timerCampoCrm = setTimeout(() => {
+      if (campo === "contato_nome") salvarSeguro("marcas", sb.from("marcas").update({ contato_nome: lead.contato_nome }).eq("id", lead.id));
+      else salvarEstadoCrm(lead.id, estadoCrm[lead.id]);
+    }, 600);
+  });
+  document.getElementById("crm-msg-passos").addEventListener("click", async (evento) => {
+    const b = evento.target.closest("[data-crm-ir-passo]"); if (!b) return;
+    const lead = listaMarcas.find(m => m.id === crmMsgLeadId); if (!lead) return;
+    const st = estadoDoLead(lead); delete st.derivado; st.passo = Number(b.dataset.crmIrPasso);
+    await salvarEstadoCrm(lead.id, st);
+    renderModalMensagemCrm();
+  });
+  document.getElementById("crm-msg-seq").addEventListener("change", async (evento) => {
+    const lead = listaMarcas.find(m => m.id === crmMsgLeadId); if (!lead) return;
+    await iniciarSequenciaCrm(lead, evento.target.value, { agendarHoje: !lead.proximo_contato });
+    renderModalMensagemCrm();
+    aposMudancaCrm();
+  });
+  function textoFinalModalCrm() { return document.getElementById("crm-msg-texto").value; }
+  async function copiarComAviso(botao, texto) {
+    try { await navigator.clipboard.writeText(texto); const o = botao.textContent; botao.textContent = "Copiado!"; setTimeout(() => botao.textContent = o, 1400); }
+    catch (e) { alert("Não consegui copiar. Selecione o texto e copie à mão."); }
+  }
+  let canalUsadoCrm = null;
+  document.getElementById("crm-msg-copiar").addEventListener("click", (e) => { copiarComAviso(e.currentTarget, textoFinalModalCrm()); });
+  document.getElementById("crm-msg-whats").addEventListener("click", () => {
+    const lead = listaMarcas.find(m => m.id === crmMsgLeadId); if (!lead) return;
+    let fone = (lead.telefone || "").replace(/\D/g, "");
+    if (fone.length <= 11) fone = "55" + fone;
+    canalUsadoCrm = "whatsapp";
+    window.open("https://wa.me/" + fone + "?text=" + encodeURIComponent(textoFinalModalCrm()), "_blank");
+  });
+  document.getElementById("crm-msg-insta").addEventListener("click", async (e) => {
+    const lead = listaMarcas.find(m => m.id === crmMsgLeadId); if (!lead) return;
+    const handle = (lead.instagram || "").replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[@/?].*$/, "").replace(/^@/, "") || (lead.instagram || "").replace(/^@/, "");
+    canalUsadoCrm = "instagram";
+    await copiarComAviso(e.currentTarget, textoFinalModalCrm());
+    window.open("https://ig.me/m/" + encodeURIComponent(handle.replace(/^@/, "")), "_blank");
+  });
+  document.getElementById("crm-msg-email").addEventListener("click", () => {
+    const lead = listaMarcas.find(m => m.id === crmMsgLeadId); if (!lead) return;
+    canalUsadoCrm = "email";
+    window.open(gmailUrl(lead.email.trim(), document.getElementById("crm-msg-assunto").value, textoFinalModalCrm()), "_blank");
+  });
+  document.getElementById("crm-msg-enviei").addEventListener("click", async () => {
+    const lead = listaMarcas.find(m => m.id === crmMsgLeadId); if (!lead) return;
+    document.getElementById("modal-crm-mensagem").hidden = true;
+    await jaEnveiCrm(lead, canalUsadoCrm);
+    canalUsadoCrm = null;
+  });
+  document.getElementById("crm-msg-respondeu").addEventListener("click", () => {
+    document.getElementById("modal-crm-mensagem").hidden = true;
+    abrirRespostaCrm(listaMarcas.find(m => m.id === crmMsgLeadId));
+  });
+  document.getElementById("crm-msg-editar-modelo").addEventListener("click", () => {
+    const lead = listaMarcas.find(m => m.id === crmMsgLeadId); if (!lead) return;
+    const pa = passoAtualCrm(lead); if (!pa) return;
+    const linha = modelosCrm.find(m => m.categoria === categoriaSeqCrm(pa.seqId) && Number(m.ordem) === pa.i);
+    document.getElementById("modal-crm-mensagem").hidden = true;
+    abrirModalMensagem(linha || { id: "", categoria: categoriaSeqCrm(pa.seqId), titulo: pa.passo.t, corpo: textoModeloCrm(pa.seqId, pa.i), ordem: pa.i, _novaSeq: true });
+  });
+
+  // ---- Modal "O que a marca respondeu?" ----
+  let crmRespLeadId = null, crmRespOpcao = null;
+  function abrirRespostaCrm(lead) {
+    if (!lead) return;
+    crmRespLeadId = lead.id; crmRespOpcao = null;
+    document.getElementById("crm-resp-marca").textContent = lead.marca || "";
+    document.getElementById("crm-resp-opcoes").innerHTML = Object.keys(RESPOSTAS_CRM).map(k =>
+      '<button type="button" class="crm-resp-opcao" data-crm-resp="' + k + '"><strong>' + RESPOSTAS_CRM[k].t + "</strong><span>" + RESPOSTAS_CRM[k].s + "</span></button>").join("");
+    document.getElementById("crm-resp-data-linha").hidden = true;
+    document.getElementById("crm-resp-nota").value = "";
+    document.getElementById("crm-resp-confirmar").disabled = true;
+    document.getElementById("modal-crm-resposta").hidden = false;
+  }
+  document.getElementById("crm-resp-opcoes").addEventListener("click", (evento) => {
+    const b = evento.target.closest("[data-crm-resp]"); if (!b) return;
+    crmRespOpcao = b.dataset.crmResp;
+    document.querySelectorAll(".crm-resp-opcao").forEach(x => x.classList.toggle("ativa", x === b));
+    const comData = crmRespOpcao === "depois" || crmRespOpcao === "standby";
+    document.getElementById("crm-resp-data-linha").hidden = !comData;
+    if (comData) {
+      document.getElementById("crm-resp-data").value = proximoDiaUtilISO(somarDiasCorridosISO(hojeISO(), crmRespOpcao === "depois" ? 30 : 90));
+      document.getElementById("crm-resp-data-rot").textContent = crmRespOpcao === "depois" ? "Quando chamar de novo (o motor já calculou, pode mudar)" : "Quando dar um oi de novo (o motor já calculou, pode mudar)";
+    }
+    document.getElementById("crm-resp-confirmar").disabled = false;
+  });
+  document.getElementById("crm-resp-confirmar").addEventListener("click", async () => {
+    const lead = listaMarcas.find(m => m.id === crmRespLeadId); if (!lead || !crmRespOpcao) return;
+    const nota = document.getElementById("crm-resp-nota").value.trim();
+    const etapa = etapaDoLead(lead.situacao);
+    const hoje = hojeISO();
+    document.getElementById("modal-crm-resposta").hidden = true;
+    await atualizarLeadCrm(lead, { ultimo_contato: hoje });
+    await registrarAtividadeCrm(lead.id, "observação", "A marca respondeu: " + RESPOSTAS_CRM[crmRespOpcao].t.replace(" 🎉", "") + (nota ? " · " + nota : ""));
+    if (crmRespOpcao === "interesse") {
+      if (etapa === "Proposta enviada" || etapa === "Negociação") {
+        await iniciarSequenciaCrm(lead, null, { situacao: "Negociação" });
+        mostrarToastFav("Foi pra Negociação");
+      } else {
+        await iniciarSequenciaCrm(lead, "entender", { situacao: "Qualificação", agendarHoje: true });
+        mostrarToastFav("Foi pra Qualificação · mande as perguntas hoje");
+      }
+    } else if (crmRespOpcao === "depois" || crmRespOpcao === "standby") {
+      const data = document.getElementById("crm-resp-data").value || somarDiasCorridosISO(hoje, 30);
+      await iniciarSequenciaCrm(lead, "retomar", { dataPrimeiro: data });
+      mostrarToastFav("Combinado: o motor te lembra em " + formatarData(data));
+    } else if (crmRespOpcao === "nao") {
+      await iniciarSequenciaCrm(lead, null, { situacao: "Perdido" });
+      mostrarToastFav("Foi pra Perdido");
+    } else if (crmRespOpcao === "fechou") {
+      await iniciarSequenciaCrm(lead, null, { situacao: "Fechado" });
+      await abrirCampanhaDoFechamento(lead);
+    }
+    aposMudancaCrm();
+  });
+
+  // ---- Bloco do motor dentro do detalhe do lead ----
+  function renderMotorDoLead(lead) {
+    const alvo = document.getElementById("lead-detalhe-motor");
+    if (!alvo) return;
+    const st = estadoDoLead(lead);
+    const pa = passoAtualCrm(lead);
+    const opcoesSeq = '<option value="">Sem sequência</option>' + ORDEM_SEQUENCIAS_CRM.map(id => '<option value="' + id + '"' + (st.seq === id ? " selected" : "") + ">" + escH(SEQUENCIAS_CRM[id].nome) + "</option>").join("");
+    let passosHtml = "";
+    if (pa) {
+      passosHtml = '<ol class="crm-lista-passos">' + pa.seq.passos.map((p, i) => {
+        const enviado = (st.enviados || []).slice().reverse().find(e => e.seq === pa.seqId && e.passo === i);
+        const classe = i < pa.i ? "feito" : i === pa.i ? "atual" : "";
+        const dataTxt = i < pa.i ? (enviado ? "enviado " + formatarData(enviado.data) : "feito") :
+          i === pa.i ? (lead.proximo_contato ? formatarData(lead.proximo_contato) : "quando você quiser") :
+          (p.d ? p.d + " dia" + (p.d > 1 ? "s" : "") + " úte" + (p.d > 1 ? "is" : "il") + (pa.seq.contaDoEnvioDaProposta ? " depois da proposta" : " depois da 1ª mensagem") : "");
+        return '<li class="' + classe + '"><span class="crm-passo-nome">' + escH(p.t) + '</span><span class="crm-passo-data">' + dataTxt + "</span></li>";
+      }).join("") + "</ol>";
+    } else {
+      passosHtml = '<p class="texto-vazio" style="padding:4px 0;">Sem sequência agora. Escolha uma acima pra o motor te lembrar dos próximos passos.</p>';
+    }
+    const etapa = etapaDoLead(lead.situacao);
+    const mostraPerguntas = etapa === "Qualificação" || etapa === "Proposta enviada" || etapa === "Negociação" || st.seq === "entender";
+    const perg = st.perguntas || {};
+    alvo.innerHTML =
+      '<div class="crm-motor-topo"><div><div class="crm-rot">Sequência</div><select class="campo-busca" id="crm-det-seq">' + opcoesSeq + "</select></div>" +
+      (pa ? '<div class="crm-motor-proximo"><div class="crm-rot">Próximo passo</div><strong>' + escH(pa.passo.t) + "</strong></div>" : "") + "</div>" +
+      passosHtml +
+      '<div class="crm-motor-acoes">' +
+        (pa ? '<button type="button" class="botao botao-principal" id="crm-det-ver">Ver mensagem</button><button type="button" class="botao botao-secundario" id="crm-det-enviei">Já enviei ✓</button>' : "") +
+        '<button type="button" class="botao botao-secundario" id="crm-det-respondeu">A marca respondeu</button>' +
+        (etapa !== "Proposta enviada" && etapa !== "Fechado" ? '<button type="button" class="botao botao-secundario" id="crm-det-proposta">Enviei a proposta</button>' : "") +
+      "</div>" +
+      (mostraPerguntas ? '<div class="crm-rot" style="margin-top:14px;">Perguntas do projeto · ' + perguntasRespondidas(st) + " de 4</div>" +
+        '<div class="crm-perguntas">' + PERGUNTAS_PROJETO_CRM.map(p => '<div class="campo-form"><label>' + p.rot + '</label><input type="text" data-crm-pergunta="' + p.k + '" value="' + escH(perg[p.k] || "") + '" placeholder="' + escH(p.ph) + '"></div>').join("") + "</div>" : "");
+    const sel = document.getElementById("crm-det-seq");
+    sel.addEventListener("change", async () => {
+      await iniciarSequenciaCrm(lead, sel.value || null, { agendarHoje: !!sel.value && !lead.proximo_contato });
+      aposMudancaCrm();
+    });
+    const bVer = document.getElementById("crm-det-ver"); if (bVer) bVer.addEventListener("click", () => { modalLeadDetalhe.hidden = true; abrirMensagemCrm(lead); });
+    const bEnv = document.getElementById("crm-det-enviei"); if (bEnv) bEnv.addEventListener("click", () => jaEnveiCrm(lead, null));
+    document.getElementById("crm-det-respondeu").addEventListener("click", () => { modalLeadDetalhe.hidden = true; abrirRespostaCrm(lead); });
+    const bProp = document.getElementById("crm-det-proposta"); if (bProp) bProp.addEventListener("click", () => enviouPropostaCrm(lead));
+    let timerPerg = null;
+    alvo.querySelectorAll("[data-crm-pergunta]").forEach(inp => inp.addEventListener("input", () => {
+      const s = estadoDoLead(lead); delete s.derivado;
+      s.perguntas = Object.assign({}, s.perguntas || {}, { [inp.dataset.crmPergunta]: inp.value.trim() });
+      estadoCrm[lead.id] = s;
+      clearTimeout(timerPerg);
+      timerPerg = setTimeout(() => { salvarEstadoCrm(lead.id, s); renderLeadsAtual(); }, 600);
+    }));
+  }
+
+  // ---- Card do quadro no formato "próximo passo" ----
+  function blocoProximoPassoHtml(m) {
+    const etapa = etapaDoLead(m.situacao);
+    if (etapa === "Fechado" || etapa === "Perdido") return "";
+    const pa = passoAtualCrm(m);
+    if (!pa) return etapa === "Negociação" ? '<div class="crm-card-acoes"><button type="button" class="crm-link" data-crm-acao="respondeu" data-id="' + m.id + '">Atualizar →</button></div>' : "";
+    const st = pa.st;
+    const rot = rotuloProximoCrm(m);
+    const data = m.proximo_contato ? '<span class="crm-card-data ' + rot + '">' + (rot === "hoje" ? "Hoje" : formatarDataCurtaCrm(m.proximo_contato)) + "</span>" : "";
+    const barras = pa.seq.passos.map((p, i) => '<span class="' + (i < pa.i ? "feito" : i === pa.i ? "atual" : "") + '"></span>').join("");
+    const perg = etapa === "Qualificação" ? '<div class="crm-card-perg"><span>Perguntas respondidas</span><span>' + perguntasRespondidas(st) + " de 4</span></div>" : "";
+    return '<div class="crm-card-passo"><div class="crm-card-passo-topo"><span>Próximo passo</span>' + data + "</div>" +
+      '<div class="crm-card-passo-txt">' + escH(pa.passo.t) + "</div>" +
+      '<div class="crm-card-barras">' + barras + "<em>" + (pa.i + 1) + " de " + pa.total + "</em></div></div>" + perg +
+      '<button type="button" class="crm-card-ver" data-crm-acao="ver" data-id="' + m.id + '">Ver mensagem</button>' +
+      '<div class="crm-card-acoes"><button type="button" class="crm-link" data-crm-acao="enviei" data-id="' + m.id + '">Já enviei ✓</button>' +
+      (etapa === "Qualificação" ? '<button type="button" class="crm-link" data-crm-acao="proposta" data-id="' + m.id + '">Enviei a proposta →</button>' : "") +
+      '<button type="button" class="crm-link" data-crm-acao="respondeu" data-id="' + m.id + '">Respondeu →</button></div>';
+  }
+  function formatarDataCurtaCrm(iso) {
+    const d = new Date(iso + "T12:00:00");
+    const sem = d.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
+    return sem.charAt(0).toUpperCase() + sem.slice(1) + ", " + String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
+  }
+  // Os botões dentro dos cards (quadro e follow-ups) usam um ouvinte só.
+  document.addEventListener("click", async (evento) => {
+    const b = evento.target.closest("[data-crm-acao]"); if (!b) return;
+    evento.stopPropagation();
+    const lead = listaMarcas.find(m => m.id === b.dataset.id); if (!lead) return;
+    const acao = b.dataset.crmAcao;
+    if (acao === "ver") abrirMensagemCrm(lead);
+    else if (acao === "enviei") { b.disabled = true; await jaEnveiCrm(lead, null); }
+    else if (acao === "respondeu") abrirRespostaCrm(lead);
+    else if (acao === "proposta") enviouPropostaCrm(lead);
+  });
+
+  // Rótulo do follow-up pra listas (Leads, Início, push).
+  function tituloFollowupCrm(lead) {
+    const pa = passoAtualCrm(lead);
+    return pa ? pa.passo.t : "Follow-up";
+  }
+
+  // ---- E-mail em massa conversa com o motor ----
+  // Depois de um envio da Prospecção: quem recebeu anda na sequência.
+  // ref = { seq, passo } quando o e-mail veio de um modelo de sequência.
+  async function registrarEnvioEmailNoMotor(leads, ref) {
+    await carregarEstadoCrm();
+    const hoje = hojeISO();
+    for (const lead of leads) {
+      if (!lead || !lead.id) continue;
+      const st = estadoDoLead(lead);
+      const seqId = ref && ref.seq ? ref.seq : "email";
+      const passo = ref && ref.seq ? ref.passo : 0;
+      // E-mail solto (sem modelo de sequência) só começa o motor de quem ainda não estava em nenhuma.
+      if (!(ref && ref.seq) && !st.derivado && st.seq) { await atualizarLeadCrm(lead, { ultimo_contato: hoje }); continue; }
+      const novo = Object.assign({}, st, { seq: seqId, passo: passo }); delete novo.derivado;
+      if (st.seq !== seqId || !novo.inicio) novo.inicio = passo === 0 ? null : (st.inicio || hoje);
+      estadoCrm[lead.id] = novo;
+      await jaEnveiCrm(lead, "email", true);
+    }
+    aposMudancaCrm();
+  }
+
+  // Uma vez só (flag funil_crm_v2): leva os leads das etapas antigas pras novas.
+  async function migrarFunilCrm() {
+    const { data: flag, error } = await sb.from("configuracoes").select("valor").eq("chave", "funil_crm_v2").maybeSingle();
+    if (error || flag) return;
+    const mapa = { "Novo lead": "Lista", "Contato realizado": "Abordado", "Interessado": "Qualificação", "Em negociação": "Negociação", "Sem resposta": "Perdido" };
+    for (const antigo of Object.keys(mapa)) {
+      const { error: e } = await sb.from("marcas").update({ situacao: mapa[antigo] }).eq("situacao", antigo);
+      if (e) return;   // tenta de novo na próxima vez que a aba abrir
+    }
+    await sb.from("configuracoes").upsert({ chave: "funil_crm_v2", valor: new Date().toISOString(), updated_at: new Date().toISOString() });
+  }
+
 
   function baixarCsv(nomeArquivo, colunas, linhas) {
     const escapar = (valor) => '"' + String(valor == null ? "" : valor).replace(/"/g, '""') + '"';
@@ -5425,7 +6261,7 @@
         if (Object.keys(campos).length) atualizacoes.push({ id: existente.id, campos });
       } else {
         // Só os novos ganham os valores padrão de status/origem.
-        novos.push(Object.assign({ situacao: "Novo lead", origem: "Prospecção ativa" }, r));
+        novos.push(Object.assign({ situacao: "Lista", origem: "Prospecção ativa" }, r));
       }
     });
 
@@ -7647,11 +8483,15 @@
   function primeiroNome(nomeMarca) {
     return (nomeMarca || "").trim().split(/\s+/)[0] || "";
   }
+  function contatoProsp(marca) {
+    const n = (marca.contato_nome || "").trim().split(/\s+/)[0];
+    return n || ("time da " + (marca.marca || "marca"));
+  }
   function aplicarVariaveisTexto(txt, marca) {
-    return (txt || "").replace(/\{\{nome\}\}/g, primeiroNome(marca.marca || "")).replace(/\{\{marca\}\}/g, marca.marca || "");
+    return (txt || "").replace(/\{\{nome\}\}/g, primeiroNome(marca.marca || "")).replace(/\{\{marca\}\}/g, marca.marca || "").replace(/\{\{contato\}\}/g, contatoProsp(marca));
   }
   function aplicarVariaveis(html, marca) {
-    return (html || "").replace(/\{\{nome\}\}/g, escaparHtmlEmail(primeiroNome(marca.marca || ""))).replace(/\{\{marca\}\}/g, escaparHtmlEmail(marca.marca || ""));
+    return (html || "").replace(/\{\{nome\}\}/g, escaparHtmlEmail(primeiroNome(marca.marca || ""))).replace(/\{\{marca\}\}/g, escaparHtmlEmail(marca.marca || "")).replace(/\{\{contato\}\}/g, escaparHtmlEmail(contatoProsp(marca)));
   }
   // Foto redonda de assinatura (quando há um link de foto).
   function assinaturaFotoHtml(fotoLink) {
@@ -7704,9 +8544,15 @@
   }
 
   // Lista de destinatários conforme a opção escolhida (já sem e-mail repetido).
+  // Contato recente = falou com a marca (ou mandou e-mail) nos últimos 30 dias.
+  function contatoRecenteProsp(m) {
+    const limite = somarDiasCorridosISO(hojeISO(), -30);
+    return (m.ultimo_contato && m.ultimo_contato >= limite) || (m.enviado_em && String(m.enviado_em).slice(0, 10) >= limite);
+  }
   function destinatariosProsp() {
     const modo = document.getElementById("prosp-destino").value;
     if (modo === "eu") return [{ marca: "Você (teste)", email: MEU_EMAIL }];
+    const incluirRecentes = document.getElementById("prosp-follow-up").checked;
     let base = [];
     if (modo === "selecionadas") base = listaMarcas.filter(m => m.selecionada);
     else if (modo === "favoritas") base = listaMarcas.filter(m => m.favorita);
@@ -7715,6 +8561,7 @@
     const vistos = new Set(), out = [];
     base.forEach(m => {
       if (!temEmailLead(m)) return;
+      if (!incluirRecentes && contatoRecenteProsp(m)) return;
       const e = m.email.trim().toLowerCase();
       if (vistos.has(e)) return;
       vistos.add(e); out.push(m);
@@ -7750,10 +8597,13 @@
     else if (modo.indexOf("situacao:") === 0) base = listaMarcas.filter(m => m.situacao === modo.slice(9));
     const comEmail = destinatariosProsp().length;
     const semEmail = base.length - base.filter(temEmailLead).length;
-    alvo.textContent = comEmail + " marca(s) vão receber" + (semEmail > 0 ? " · " + semEmail + " sem e-mail ficaram de fora" : "");
+    const recentes = document.getElementById("prosp-follow-up").checked ? 0 : base.filter(m => temEmailLead(m) && contatoRecenteProsp(m)).length;
+    alvo.textContent = comEmail + " marca(s) vão receber" + (semEmail > 0 ? " · " + semEmail + " sem e-mail ficaram de fora" : "") +
+      (recentes > 0 ? " · " + recentes + " com contato nos últimos 30 dias ficaram de fora" : "");
+    document.getElementById("prosp-sel-vazio").hidden = !(modo === "selecionadas" && !listaMarcas.some(m => m.selecionada));
   }
   function updatePreview() {
-    const exemplo = { marca: "Marca Exemplo" };
+    const exemplo = { marca: "Marca Exemplo", contato_nome: "Marina" };
     const assunto = document.getElementById("prosp-assunto").value.trim();
     document.getElementById("prosp-previa-assunto").textContent = aplicarVariaveisTexto(assunto, exemplo) || "(assunto do e-mail)";
     document.getElementById("prosp-previa-corpo").innerHTML = aplicarVariaveis(getHtmlBase(), exemplo);
@@ -7818,10 +8668,52 @@
     }
 
     popularDestinos();
+    await popularModelosProsp();
     updateContagemDestino();
     updatePreview();
     renderHistoricoProsp();
   }
+
+  // "Começar de um modelo": passos de e-mail das sequências + modelos da aba Mensagens.
+  let prospModeloRef = null;
+  let prospModelosSoltos = [];
+  async function popularModelosProsp() {
+    await carregarEstadoCrm();
+    prospModelosSoltos = await consultarSeguro("mensagens_modelos", sb.from("mensagens_modelos").select("*").in("categoria", ["Primeiro contato", "Follow up"]).order("ordem", { ascending: true }));
+    const sel = document.getElementById("prosp-modelo");
+    const anterior = sel.value;
+    let html = '<option value="">Escrever do zero</option><optgroup label="' + escH(SEQUENCIAS_CRM.email.nome) + ' (o motor acompanha)">';
+    SEQUENCIAS_CRM.email.passos.forEach((p, i) => { html += '<option value="seq:email:' + i + '">EM-' + (i + 1) + " · " + escH(p.t) + "</option>"; });
+    html += "</optgroup>";
+    if (prospModelosSoltos.length) {
+      html += '<optgroup label="Aba Mensagens">' + prospModelosSoltos.map(m => '<option value="msg:' + m.id + '">' + escH(m.categoria + " · " + m.titulo) + "</option>").join("") + "</optgroup>";
+    }
+    sel.innerHTML = html;
+    sel.value = anterior;
+  }
+  document.getElementById("prosp-modelo").addEventListener("change", (evento) => {
+    const v = evento.target.value;
+    prospModeloRef = null;
+    if (!v) return;
+    let texto = "";
+    if (v.indexOf("seq:") === 0) {
+      const partes = v.split(":"); prospModeloRef = { seq: partes[1], passo: Number(partes[2]) };
+      texto = textoModeloCrm(partes[1], Number(partes[2]));
+    } else {
+      const m = prospModelosSoltos.find(x => "msg:" + x.id === v); texto = m ? m.corpo : "";
+    }
+    // No e-mail em massa, o que é de cada marca vira genérico ou colchete pra você preencher.
+    texto = substituirMeusDados(texto.replace(/\{\{produto\}\}/g, "os produtos de vocês").replace(/\{\{ideia\}\}/g, "[IDEIA DE VÍDEO]").replace(/\{\{referencia\}\}/g, "[LINK DA REFERÊNCIA]").replace(/\[MARCA\]/g, "{{marca}}").replace(/\[NOME\]/g, "{{contato}}"));
+    const p = separarAssunto(texto);
+    const temTexto = document.getElementById("prosp-corpo-texto").value.trim();
+    if (temTexto && !confirm("Trocar o texto que está escrito pelo modelo?")) { evento.target.value = ""; prospModeloRef = null; return; }
+    if (p.assunto) document.getElementById("prosp-assunto").value = p.assunto;
+    document.getElementById("prosp-corpo-texto").value = p.corpo.trim();
+    if (modoEscrita !== "texto") document.querySelector('[data-prosp-modo="texto"]').click();
+    updatePreview();
+  });
+  document.getElementById("prosp-follow-up").addEventListener("change", updateContagemDestino);
+  document.getElementById("prosp-ir-selecionar").addEventListener("click", () => { abrirAba("marcas"); setLeadView("tabela"); });
 
   // Chama a Edge Function do Supabase que manda pelo Resend.
   async function chamarEnviarEmails(destinatarios, assunto, html) {
@@ -7866,7 +8758,7 @@
     cont.querySelectorAll("[data-fila-feita]").forEach(b => b.addEventListener("click", async () => {
       const m = destinatarios[+b.dataset.filaFeita];
       await salvarSeguro("email_envios", sb.from("email_envios").insert({ email: m.email, assunto: assunto, status: "ok" }));
-      if (m.id) { await salvarSeguro("marcas", sb.from("marcas").update({ enviado_em: hojeISO() }).eq("id", m.id)); m.enviado_em = hojeISO(); }
+      if (m.id) { await salvarSeguro("marcas", sb.from("marcas").update({ enviado_em: hojeISO() }).eq("id", m.id)); m.enviado_em = hojeISO(); await registrarEnvioEmailNoMotor([m], prospModeloRef); }
       const item = b.closest(".prosp-fila-item");
       item.classList.add("feita");
       item.querySelector(".prosp-fila-acoes").innerHTML = '<span style="color:var(--sucesso);font-weight:600;">Enviada ✓</span>';
@@ -7911,7 +8803,9 @@
       const jaReceberam = new Set(listaEnvios.filter(e => e.status === "ok" && (e.assunto || "") === assunto).map(e => (e.email || "").toLowerCase()));
       destinatarios = destinatarios.filter(m => !jaReceberam.has((m.email || "").toLowerCase()));
     }
-    if (destinatarios.length === 0) { alert("Não sobrou ninguém pra enviar (todos já receberam este assunto ou estão no descadastro)."); return; }
+    if (destinatarios.length === 0) { alert("Não sobrou ninguém pra enviar (todos já receberam este assunto, estão no descadastro ou tiveram contato nos últimos 30 dias)."); return; }
+    const textoAtual = document.getElementById(modoEscrita === "html" ? "prosp-corpo-html" : "prosp-corpo-texto").value + " " + assunto;
+    if (/\[[A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{3,}\]/.test(textoAtual) && !confirm("O e-mail ainda tem um [COLCHETE] pra preencher (ex.: [IDEIA DE VÍDEO]). Quer disparar mesmo assim?")) return;
 
     if (metodoEnvio === "rascunho") { abrirFilaRascunho(destinatarios, assunto); return; }
 
@@ -7929,7 +8823,7 @@
     const lotes = [];
     for (let i = 0; i < destinatarios.length; i += 100) lotes.push(destinatarios.slice(i, i + 100));
     for (let li = 0; li < lotes.length; li++) {
-      const payload = lotes[li].map(m => ({ email: m.email, nome: primeiroNome(m.marca), marca: m.marca || "" }));
+      const payload = lotes[li].map(m => ({ email: m.email, nome: primeiroNome(m.marca), marca: m.marca || "", contato: contatoProsp(m) }));
       let r;
       try { r = await chamarEnviarEmails(payload, assunto, html); }
       catch (e) { erroFatal = e.message; break; }
@@ -7945,6 +8839,7 @@
     if (idsEnviados.length) {
       await salvarSeguro("marcas", sb.from("marcas").update({ enviado_em: hojeISO() }).in("id", idsEnviados));
       destinatarios.forEach(m => { if (m.id) m.enviado_em = hojeISO(); });
+      if (enviados > 0 && !erroFatal && !cotaAcabou) await registrarEnvioEmailNoMotor(destinatarios.filter(m => m.id), prospModeloRef);
     }
 
     resultado.hidden = false;
@@ -8022,6 +8917,7 @@
   let filtroCategoriaMsg = "todas";
 
   async function carregarMensagens() {
+    await carregarEstadoCrm(true);   // garante os textos das sequências semeados
     const [mensagens, configs] = await Promise.all([
       consultarSeguro("mensagens_modelos", sb.from("mensagens_modelos").select("*").order("categoria", { ascending: true }).order("ordem", { ascending: true })),
       consultarSeguro("configuracoes", sb.from("configuracoes").select("chave,valor").in("chave", Object.values(CHAVES_MEUS_DADOS)))
@@ -8096,9 +8992,38 @@
     return textoEscapado.replace(/\[([^\]<>]+)\]/g, '<span class="colchete-destaque">[$1]</span>');
   }
 
+  // Sequências do CRM: cada passo com o prazo e o texto que o motor usa.
+  function renderSequenciasMensagens() {
+    const alvo = document.getElementById("crm-sequencias-mensagens");
+    if (!alvo) return;
+    alvo.innerHTML = '<h3 class="crm-seqs-msg-titulo">Sequências do CRM</h3><p class="crm-seqs-msg-dica">O motor puxa estes textos no “Ver mensagem” de cada marca. Use {{contato}}, {{marca}}, {{produto}}, {{ideia}} e {{referencia}} (e os seus dados) que ele preenche sozinho. Linha “Assunto: …” no começo vira o assunto do e-mail.</p>' +
+      ORDEM_SEQUENCIAS_CRM.map(id => {
+        const seq = SEQUENCIAS_CRM[id];
+        const cat = categoriaSeqCrm(id);
+        return '<div class="crm-seq-bloco"><div class="crm-seq-bloco-cab"><strong>' + escH(seq.nome) + "</strong><span>" + escH(seq.resumo) + '</span></div><div class="crm-seq-passos">' +
+          seq.passos.map((p, i) => {
+            const linha = listaMensagens.find(m => m.categoria === cat && Number(m.ordem) === i);
+            const corpo = linha ? linha.corpo : TEXTOS_PADRAO_CRM[id][i];
+            const prazo = i === 0 && !seq.contaDoEnvioDaProposta ? (id === "entender" ? "Assim que a marca chega" : "Primeira mensagem") :
+              p.d + " dia" + (p.d > 1 ? "s" : "") + " úte" + (p.d > 1 ? "is" : "il") + (seq.contaDoEnvioDaProposta ? " depois de enviar a proposta" : " depois da primeira mensagem");
+            return '<div class="crm-seq-passo"><div class="crm-seq-passo-cab"><span class="crm-seq-num">' + (i + 1) + '</span><div><strong>' + escH(linha ? linha.titulo : p.t) + "</strong><small>" + prazo + ' · ' + (seq.canal === "email" ? "e-mail" : "Direct ou e-mail") + "</small></div></div>" +
+              '<div class="crm-seq-passo-txt">' + escH(substituirMeusDados(corpo)) + "</div>" +
+              '<div class="crm-seq-passo-acoes"><button type="button" class="link-acao" data-editar-passo-seq="' + id + ":" + i + '">Editar texto</button></div></div>';
+          }).join("") + "</div></div>";
+      }).join("");
+    alvo.querySelectorAll("[data-editar-passo-seq]").forEach(b => b.addEventListener("click", () => {
+      const [id, i] = b.dataset.editarPassoSeq.split(":");
+      const cat = categoriaSeqCrm(id);
+      const linha = listaMensagens.find(m => m.categoria === cat && Number(m.ordem) === Number(i));
+      abrirModalMensagem(linha || { id: "", categoria: cat, titulo: SEQUENCIAS_CRM[id].passos[i].t, corpo: TEXTOS_PADRAO_CRM[id][i], ordem: Number(i), _novaSeq: true });
+    }));
+  }
+
   function renderMensagens() {
+    renderSequenciasMensagens();
     const alvo = document.getElementById("grade-mensagens");
-    const filtradas = filtroCategoriaMsg === "todas" ? listaMensagens : listaMensagens.filter(m => m.categoria === filtroCategoriaMsg);
+    const soltas = listaMensagens.filter(m => !seqIdDaCategoria(m.categoria));
+    const filtradas = filtroCategoriaMsg === "todas" ? soltas : soltas.filter(m => m.categoria === filtroCategoriaMsg);
     if (filtradas.length === 0) {
       alvo.innerHTML = '<p class="texto-vazio">Nenhum modelo ' + (filtroCategoriaMsg === "todas" ? "ainda" : "nessa categoria ainda") + '. Clique em "+ Novo modelo" pra criar o primeiro.</p>';
       return;
@@ -8146,10 +9071,16 @@
   });
 
   const modalMensagem = document.getElementById("modal-mensagem");
+  let ordemNovaMsgSeq = null;
   function abrirModalMensagem(mensagem) {
     document.getElementById("form-mensagem").reset();
     document.getElementById("modal-mensagem-titulo").textContent = mensagem ? "Editar modelo" : "Novo modelo";
-    document.getElementById("msg-id").value = mensagem ? mensagem.id : "";
+    document.getElementById("msg-id").value = mensagem ? (mensagem.id || "") : "";
+    ordemNovaMsgSeq = mensagem && mensagem._novaSeq ? mensagem.ordem : null;
+    const selCat = document.getElementById("msg-categoria");
+    if (mensagem && mensagem.categoria && !Array.from(selCat.options).some(o => o.value === mensagem.categoria)) {
+      const o = document.createElement("option"); o.textContent = mensagem.categoria; o.value = mensagem.categoria; selCat.appendChild(o);
+    }
     document.getElementById("msg-titulo").value = mensagem ? mensagem.titulo : "";
     document.getElementById("msg-categoria").value = mensagem ? mensagem.categoria : (filtroCategoriaMsg !== "todas" ? filtroCategoriaMsg : "Primeiro contato");
     document.getElementById("msg-corpo").value = mensagem ? mensagem.corpo : "";
@@ -8175,10 +9106,11 @@
     if (id) {
       await salvarSeguro("mensagens_modelos", sb.from("mensagens_modelos").update(registro).eq("id", id));
     } else {
-      registro.ordem = listaMensagens.filter(m => m.categoria === registro.categoria).length;
+      registro.ordem = ordemNovaMsgSeq != null ? ordemNovaMsgSeq : listaMensagens.filter(m => m.categoria === registro.categoria).length;
       await salvarSeguro("mensagens_modelos", sb.from("mensagens_modelos").insert(registro));
     }
     modalMensagem.hidden = true;
+    crmCarregado = false;
     carregarMensagens();
   });
 
