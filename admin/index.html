@@ -1750,10 +1750,62 @@
   .central-kroteiro { display: block; font-size: 12.5px; line-height: 1.45; color: var(--texto); background: var(--fundo-sutil); border-radius: 8px; padding: 9px 10px; margin-bottom: 8px; }
   .central-kroteiro small { display: block; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); margin-bottom: 4px; }
   .central-kfalta { display: block; font-size: 12px; color: var(--pill-atrasado); margin-top: 6px; line-height: 1.4; }
-  .central-ap { display: flex; gap: 6px; margin-top: 10px; }
-  .central-ap span { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 4px 10px; background: var(--fundo-sutil); color: var(--texto-suave); cursor: pointer; }
-  .central-ap span.on { background: var(--fundo-pill-hoje); color: var(--pill-hoje); }
-  .central-ap span.nao.on { background: var(--fundo-pill-atrasado); color: var(--pill-atrasado); }
+  .central-ap { display: flex; gap: 6px; margin: 10px 0; }
+  .central-apbtn { font: inherit; font-size: 12.5px; font-weight: 600; border: 1px solid var(--borda); border-radius: 999px; padding: 5px 12px; background: var(--branco); color: var(--texto-suave); cursor: pointer; }
+  .central-apbtn.ok.on { background: var(--fundo-pill-hoje); color: var(--pill-hoje); border-color: var(--pill-hoje); }
+  .central-apbtn.nao.on { background: var(--fundo-pill-atrasado); color: var(--pill-atrasado); border-color: var(--pill-atrasado); }
+  .central-pq { cursor: pointer; }
+  .central-pq.fraco { opacity: .6; }
+  .central-pq.ap-ok { box-shadow: 0 0 0 2px var(--pill-hoje); }
+  .central-pq.ap-nao { box-shadow: 0 0 0 2px var(--pill-atrasado); }
+  .central-pqmeta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--texto-suave); margin-top: 4px; }
+  .central-kw { font-weight: 600; color: var(--acento-escuro); }
+  .central-kw.none { font-weight: 500; color: var(--texto-suave); }
+  .central-fraco { font-size: 11px; font-weight: 600; color: var(--pill-atrasado); }
+  .central-pqleg { display: block; font-size: 12px; color: var(--texto-suave); margin-top: 6px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .central-roteiro-card { display: flex; flex-direction: column; gap: 6px; background: var(--fundo-sutil); border-radius: 10px; padding: 10px 11px; margin-bottom: 8px; }
+  .central-roteiro-card small { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); }
+  .central-roteiro-card q { font-size: 12.5px; line-height: 1.45; color: var(--texto); quotes: "\201C" "\201D"; }
+  .central-roteiro-card span { font-size: 11.5px; color: var(--texto-suave); }
+  .central-roteiro-card.grande { aspect-ratio: 4 / 5; justify-content: space-between; padding: 22px; border-radius: 16px; margin: 0; background: var(--fundo-acento); }
+  .central-roteiro-card.grande q { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+  .central-midia { position: relative; margin-bottom: 8px; }
+  .central-midia img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; display: block; }
+  .central-badge { position: absolute; left: 6px; bottom: 6px; font-size: 10.5px; font-weight: 600; color: #fff; background: rgba(0,0,0,.55); border-radius: 999px; padding: 2px 8px; }
+  .central-badge.dir { left: auto; right: 6px; }
+  .central-passos { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--texto-suave); margin-bottom: 14px; }
+  .central-passos span, .central-dash-kcol-cab span { display: flex; align-items: center; gap: 6px; }
+  .central-passos i, .central-bolinha, .central-etapa i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .central-passos b { color: var(--texto); }
+  .central-apbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--fundo-acento); border-radius: 16px; padding: 14px 18px; margin-bottom: 14px; font-size: 14px; }
+  .central-apgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .central-peca-caixa { max-width: 1080px; width: calc(100vw - 48px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; max-height: calc(100vh - 48px); overflow: hidden; padding: 24px; }
+  .central-peca-visor { overflow: auto; display: flex; flex-direction: column; justify-content: center; }
+  .central-peca-info { overflow: auto; padding-right: 4px; }
+  .central-peca-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .central-etapa { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; color: var(--texto-suave); background: var(--fundo-sutil); border-radius: 999px; padding: 4px 12px; margin-bottom: 8px; }
+  .central-fechar { font: inherit; font-size: 22px; line-height: 1; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--borda); background: var(--branco); color: var(--texto); cursor: pointer; flex: 0 0 auto; }
+  .central-fatos-peca { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 8px; }
+  .central-fatos-peca span { font-size: 12.5px; color: var(--texto-suave); background: var(--fundo-sutil); border-radius: 10px; padding: 6px 10px; }
+  .central-fatos-peca b { color: var(--texto); }
+  .central-secao { margin-top: 14px; }
+  .central-secao-cab { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .central-mini { font-size: 12.5px; padding: 5px 12px; }
+  .central-onde { font-size: 12.5px; color: var(--texto-suave); margin: 12px 0 0; }
+  .central-palco { position: relative; }
+  .central-palco img, .central-palco video { width: 100%; border-radius: 14px; display: block; max-height: calc(100vh - 220px); object-fit: contain; background: var(--fundo-sutil); }
+  .central-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: #222; font-size: 22px; cursor: pointer; box-shadow: var(--sombra-1); }
+  .central-nav.prev { left: 10px; } .central-nav.next { right: 10px; }
+  .central-nav[disabled] { opacity: .35; cursor: default; }
+  .central-contagem { text-align: center; font-size: 12px; color: var(--texto-suave); margin: 8px 0; }
+  .central-tira { display: flex; gap: 6px; overflow-x: auto; }
+  .central-tira button { flex: 0 0 52px; padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; }
+  .central-tira button.on { border-color: var(--acento); }
+  .central-tira img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; display: block; }
+  .central-vidnota { font-size: 12px; color: var(--texto-suave); text-align: center; }
+  .central-pauta-ref { margin: 4px 0 0; font-size: 12px; color: var(--texto-suave); }
+  .central-perf { font-weight: 600; color: var(--pill-hoje); }
+  @media (max-width: 860px) { .central-peca-caixa { grid-template-columns: 1fr; overflow: auto; } .central-peca-info { overflow: visible; } .central-roteiro-card.grande { aspect-ratio: auto; } }
   .central-teste { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); background: var(--fundo-sutil); border-radius: 999px; padding: 1px 6px; vertical-align: 2px; }
   .central-ideia { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; color: var(--texto); background: var(--fundo-sutil); border: 1px solid transparent; border-radius: 12px; padding: 10px 12px; resize: vertical; margin-bottom: 10px; }
   .central-ideia:focus { outline: none; border-color: var(--acento); background: var(--branco); }
@@ -2771,14 +2823,9 @@
 </div>
 
 <div class="modal-fundo" id="modal-central-peca" hidden>
-  <div class="modal-caixa" style="max-width:680px;">
-    <div id="central-peca-corpo"></div>
-    <div class="modal-acoes">
-      <div class="modal-acoes-direita">
-        <button type="button" class="botao botao-secundario" id="central-peca-copiar">Copiar legenda</button>
-        <button type="button" class="botao botao-principal" data-fechar-central>Fechar</button>
-      </div>
-    </div>
+  <div class="modal-caixa central-peca-caixa">
+    <div class="central-peca-visor" id="central-peca-visor"></div>
+    <div class="central-peca-info" id="central-peca-corpo"></div>
   </div>
 </div>
 
@@ -9347,7 +9394,7 @@
   const CENTRAL_MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
   const CHAVE_DESCARTE = "central-pautas-descartadas", CHAVE_APROVA = "central-aprovacoes";
   let centralDados = null, centralSub = "visao", centralMes = null;
-  const centralEstado = { pubRede: "todas", pubOrdem: "normal", ativMetrica: "seguidores", quadroFiltro: "tudo", verDescartadas: false };
+  const centralEstado = { pubRede: "todas", pubOrdem: "normal", ativMetrica: "seguidores", quadroFiltro: "tudo", verDescartadas: false, esconde: false };
 
   function cEsc(t) {
     return String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -9468,7 +9515,7 @@
     const pd = pautas[0];
     const pautaDia = pd ? '<div class="dash-proxima central-pauta-dia"><p class="dash-proxima-rot">Pauta do dia · ' + cEsc((pd.p.origem || {}).fonte || "") + "</p>" +
       '<p class="dash-proxima-t">' + cEsc(pd.p.titulo) + '</p><p class="dash-proxima-s">' + cEsc(pd.p.porqueAgora || pd.p.angulo || "") + "</p>" +
-      '<div class="central-acoes"><button type="button" class="botao botao-principal" id="central-pd-copiar">Copiar pedido pro Claude</button>' +
+      '<div class="central-acoes"><button type="button" class="botao botao-principal" id="central-pd-copiar">Rodar o motor</button>' +
       '<button type="button" class="botao botao-secundario" data-central-ir="pautas">Ver todas</button></div></div>' : "";
 
     const redeCard = r => {
@@ -9505,7 +9552,7 @@
 
     const sec = document.getElementById("central-sub-visao");
     sec.querySelectorAll("[data-central-ir]").forEach(b => b.addEventListener("click", () => centralIr(b.dataset.centralIr)));
-    if (pd) document.getElementById("central-pd-copiar").onclick = () => cCopiar(pd.p.inputPronto || "", "Pedido copiado. É só colar no Claude.");
+    if (pd) document.getElementById("central-pd-copiar").onclick = () => cCopiar(pd.p.inputPronto || "", "Copiado, cola no chat do Claude");
     const seg = (id, chave, fn) => {
       const el = document.getElementById(id);
       el.querySelectorAll("button").forEach(b => {
@@ -9524,7 +9571,7 @@
     const ta = document.getElementById("central-ideia"), bt = document.getElementById("central-ideia-btn");
     ta.oninput = () => { bt.disabled = !ta.value.trim(); };
     bt.onclick = () => cCopiar("Roda o motor com esta ideia: " + ta.value.trim() + ". O que for público, busca sozinho. O que só eu sei, deixa de fora ou monta como exemplo genérico. Não me faz pergunta: decide o que tem padrão e me mostra cada decisão em uma linha.",
-      "Pedido copiado. É só colar no Claude.");
+      "Copiado, cola no chat do Claude");
   }
 
   function renderCentralMelhores(posts) {
@@ -9791,87 +9838,226 @@
     alvo.innerHTML = hero + stats + '<div class="painel-branco dash-card central-card">' + tabela + "</div>";
   }
 
-  // =================== PRODUÇÃO ===================
-  function centralColuna(it) { return it.etapa === "roteiro" ? "roteiro" : it.etapa === "edicao" ? "edicao" : it.pendencia ? "detalhe" : "pronto"; }
-  function centralTipo(it) { const f = (it.formato || "").toLowerCase(); return f === "reel" ? "reel" : f === "carrossel" ? "carrossel" : "outro"; }
-  function renderCentralQuadro() {
-    const itens = centralDados.VIRADA_PRODUCAO || [];
-    const AP = cLerLS(CHAVE_APROVA, {});
-    const sec = document.getElementById("central-sub-producao");
-    if (!itens.length) { sec.innerHTML = '<p class="texto-vazio">Nenhuma peça em andamento. Quando o motor escrever um roteiro, ele aparece aqui.</p>'; return; }
-    const colunas = [["roteiro", "Roteiro pronto", "Texto aprovado. Falta gravar ou montar a arte."], ["edicao", "Em edição", "Gravado. Falta editar."],
-      ["detalhe", "Falta um detalhe", "Pronto, mas tem algo pra decidir antes de agendar."], ["pronto", "Pronto pra postar", "Nada pendente. Só falta agendar."]];
-    const aprovaveis = itens.filter(it => ["detalhe", "pronto"].includes(centralColuna(it)));
-    const filtros = [["tudo", "Tudo", itens.length], ["aprovar", "Para aprovar", aprovaveis.length], ["reel", "Reels", itens.filter(i => centralTipo(i) === "reel").length],
-      ["carrossel", "Carrosséis", itens.filter(i => centralTipo(i) === "carrossel").length], ["outro", "Outros", itens.filter(i => centralTipo(i) === "outro").length]];
-    const f = centralEstado.quadroFiltro;
-    const visiveis = itens.filter(it => f === "tudo" || (f === "aprovar" ? aprovaveis.includes(it) : centralTipo(it) === f));
-    const maisAntiga = itens.filter(i => i.desde).sort((a, b) => a.desde < b.desde ? -1 : 1)[0];
-    const decididos = Object.keys(AP).filter(k => AP[k] && (AP[k].s || AP[k].nota)).length;
-    sec.innerHTML = '<p class="central-p">' + itens.length + " " + cPlural(itens.length, "peça ainda não foi postada", "peças ainda não foram postadas") + " nem agendadas." +
-      (maisAntiga ? " A mais antiga está parada há " + cDiasDesde(maisAntiga.desde) + " " + cPlural(cDiasDesde(maisAntiga.desde), "dia") + "." : "") + " Clique numa peça pra ver as imagens, a legenda e o roteiro.</p>" +
-      '<div class="central-filtros"><div class="dash-seg" id="central-quadro-filtro">' + filtros.map(x => '<button type="button" data-v="' + x[0] + '"' + (x[0] === f ? ' class="ativo"' : "") + ">" + x[1] + " " + x[2] + "</button>").join("") + "</div>" +
-      '<button type="button" class="botao botao-secundario" id="central-revisao"' + (decididos ? "" : " disabled") + ">Copiar revisão pro Claude" + (decididos ? " (" + decididos + ")" : "") + "</button></div>" +
-      '<div class="dash-kanban">' + colunas.map(([k, nome, sub]) => {
-        const lista = visiveis.filter(it => centralColuna(it) === k);
-        return '<div class="dash-kcol"><div class="dash-kcol-cab"><span>' + nome + "</span><span>" + lista.length + '</span></div><p class="central-kcol-sub">' + sub + "</p>" +
-          (lista.map(it => centralCartao(it, itens.indexOf(it), AP)).join("") || '<span class="dash-kmais">nada aqui agora</span>') + "</div>";
-      }).join("") + "</div>";
-    sec.querySelectorAll("#central-quadro-filtro button").forEach(b => b.onclick = () => { centralEstado.quadroFiltro = b.dataset.v; renderCentralQuadro(); });
-    sec.querySelectorAll("[data-peca]").forEach(b => b.addEventListener("click", e => { if (!e.target.closest("[data-ap]")) abrirPecaCentral(itens[+b.dataset.peca]); }));
-    sec.querySelectorAll("[data-ap]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); centralMarcar(b.dataset.slug, b.dataset.ap); renderCentralQuadro(); }));
-    const rev = document.getElementById("central-revisao");
-    if (rev) rev.onclick = () => cCopiar(centralTextoRevisao(itens), "Revisão copiada. É só colar no Claude.");
+  // =================== PRODUÇÃO (igual ao Quadro da Central do Mac) ===================
+  const CENTRAL_COLS = [
+    { k: "roteiro", t: "Roteiro pronto", s: "Texto aprovado. Falta gravar ou montar a arte.", c: "#9AA5A2" },
+    { k: "edicao", t: "Em edição", s: "Gravado. Falta editar o vídeo.", c: "#C49A3C" },
+    { k: "editado", t: "Editado, falta um detalhe", s: "Arte ou vídeo pronto, mas tem algo para decidir antes de agendar.", c: "#B06E4A" },
+    { k: "pronto", t: "Pronto para postar", s: "Nada pendente. Só falta agendar.", c: "#4E8A63" },
+  ];
+  const CENTRAL_FILTROS = [["aprovar", "Para aprovar"], ["tudo", "Tudo"], ["reel", "Reels"], ["frase", "Reels de frase"], ["carrossel", "Carrosséis"], ["outro", "Outros"]];
+  let centralPecaAtual = null, centralSlide = 0;
+  function centralColuna(p) { const e = p.etapa || "pronto"; if (e === "roteiro" || e === "edicao") return e; return p.pendencia ? "editado" : "pronto"; }
+  function centralTipo(p) {
+    const f = String(p.formato || "").toLowerCase();
+    if (f.indexOf("frase") >= 0) return "frase";
+    if (/reel|v[ií]deo|tiktok|short/.test(f)) return "reel";
+    return f.indexOf("carross") >= 0 ? "carrossel" : "outro";
   }
-  function centralCartao(it, idx, AP) {
-    const col = centralColuna(it), ap = (AP[it.slug] || {}).s || "";
-    const midia = it.capa ? '<img class="central-kcapa" src="' + cEsc(it.capa) + '" alt="">'
-      : '<span class="central-kroteiro"><small>' + (col === "roteiro" ? "Roteiro para gravar" : "Sem imagem ainda") + "</small>" + cEsc(String(it.roteiro || it.legenda || "").replace(/^[^:]{0,12}:\s*/, "").slice(0, 120)) + "</span>";
-    const teste = /TESTE/.test(it.nota || "") ? ' <span class="central-teste">teste</span>' : "";
-    const aprova = ["detalhe", "pronto"].includes(col) ? '<span class="central-ap"><span role="button" tabindex="0" data-ap="ok" data-slug="' + cEsc(it.slug) + '" class="' + (ap === "ok" ? "on" : "") + '">Aprovar</span>' +
-      '<span role="button" tabindex="0" data-ap="nao" data-slug="' + cEsc(it.slug) + '" class="nao' + (ap === "nao" ? " on" : "") + '">Reprovar</span></span>' : "";
-    return '<button type="button" class="dash-kcard" data-peca="' + idx + '">' + midia + '<span class="dash-kcard-t">' + cEsc(it.titulo) + teste + "</span>" +
-      '<span class="dash-kcard-s">' + cEsc([it.formato, it.palavra ? "Comenta " + it.palavra : "", it.desde ? "há " + cDiasDesde(it.desde) + " " + cPlural(cDiasDesde(it.desde), "dia") : ""].filter(Boolean).join(" · ")) + "</span>" +
-      (it.pendencia ? '<span class="central-kfalta">Falta: ' + cEsc(it.pendencia) + "</span>" : "") + aprova + "</button>";
+  function centralQuando(p) { return p.desde || p.arteEm || ""; }
+  function centralIdade(iso) { if (!iso) return ""; const n = cDiasDesde(iso); return n === 0 ? "hoje" : n === 1 ? "há 1 dia" : "há " + n + " dias"; }
+  function centralDBR(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? m[3] + "/" + m[2] : ""; }
+  function centralLimpa(s) { return String(s || "").replace(/\*\*\[[^\]]*\]\*\*/g, " ").replace(/\*\*/g, "").replace(/\s+/g, " ").trim(); }
+  function centralGancho(p, max) {
+    const t = centralLimpa(p.roteiro || p.textoTela || p.legenda || p.titulo);
+    const m = t.match(/^.*?[.!?](\s|$)/);
+    const g = (m && m[0].length > 40 ? m[0] : t).trim();
+    return g.length > max ? g.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : g;
   }
-  function centralMarcar(slug, s) {
-    const AP = cLerLS(CHAVE_APROVA, {}); const a = AP[slug] || {};
-    a.s = a.s === s ? "" : s; AP[slug] = a; cGravarLS(CHAVE_APROVA, AP);
+  function centralPrevia(leg) { const p = String(leg || "").split(/\n\s*\n/).filter(x => x.trim() && x.trim().charAt(0) !== "#"); return p.length ? p[0].trim() : ""; }
+  function centralOrdem(a, b) { const fa = a.forca === "fraco" ? 1 : 0, fb = b.forca === "fraco" ? 1 : 0; return fa !== fb ? fa - fb : centralQuando(b).localeCompare(centralQuando(a)); }
+  function centralRico(s) { return cEsc(s).replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>"); }
+  function centralPedido(p) {
+    const c = centralColuna(p), tp = centralTipo(p), nome = (p.formato || "Reel") + ' "' + (p.titulo || p.slug) + '"', onde = p.onde ? " (" + p.onde + ")" : "";
+    if (c === "roteiro") {
+      if (tp === "carrossel") return "Monta a arte do " + nome + " e atualiza o quadro de produção.";
+      if (tp === "outro") return "Finaliza o " + nome + " e atualiza o quadro de produção.";
+      return 'Gravei o Reel "' + p.titulo + '". O vídeo está na minha pasta 1 - VÍDEOS CRUS. Edita no meu padrão e atualiza o quadro de produção.';
+    }
+    if (c === "edicao") return 'Edita o vídeo "' + p.titulo + '" no meu padrão' + onde + "." + (p.palavra ? " Palavra " + p.palavra + "." : "") + " Depois atualiza o quadro de produção.";
+    if (c === "editado") return "Resolve o que falta no " + nome + onde + ": " + p.pendencia + ". Depois atualiza o quadro de produção.";
+    return "Distribui o " + nome + onde + ". Me mostra legenda, palavra e horário antes de agendar.";
   }
+  function centralAP() { return cLerLS(CHAVE_APROVA, {}); }
+  function centralApDe(p) { return (centralAP()[p.slug] || {}).s || ""; }
+  function centralAprovaveis(itens) { return itens.filter(p => ["editado", "pronto"].includes(centralColuna(p))).sort(centralOrdem); }
+  function centralMarcar(slug, s) { const AP = centralAP(); const a = AP[slug] || {}; a.s = a.s === s ? "" : s; AP[slug] = a; cGravarLS(CHAVE_APROVA, AP); }
   function centralTextoRevisao(itens) {
-    const AP = cLerLS(CHAVE_APROVA, {}), ok = [], nao = [], so = [];
+    const AP = centralAP(), ok = [], nao = [], so = [];
     Object.keys(AP).forEach(slug => {
-      const a = AP[slug] || {}, p = itens.find(x => x.slug === slug), nome = p ? p.titulo : slug, n = (a.nota || "").trim() ? " (" + a.nota.trim() + ")" : "";
-      if (a.s === "ok") ok.push(nome + n); else if (a.s === "nao") nao.push(nome + n); else if (n) so.push(nome + n);
+      const a = AP[slug] || {}, p = itens.find(x => x.slug === slug), nome = p ? (p.codigo || p.titulo || slug) : slug, nota = String(a.nota || "").trim(), n = nota ? " (" + nota + ")" : "";
+      if (a.s === "ok") ok.push(nome + n); else if (a.s === "nao") nao.push(nome + n); else if (nota) so.push(nome + n);
     });
     return "Revisei o Quadro de produção.\nAprovados: " + (ok.join("; ") || "nenhum") + "\nReprovados: " + (nao.join("; ") || "nenhum") + (so.length ? "\nComentários sem Aprovar ou Reprovar: " + so.join("; ") : "");
   }
+  function centralBotoesAp(p) {
+    const s = centralApDe(p);
+    return '<button type="button" class="central-apbtn ok' + (s === "ok" ? " on" : "") + '" data-ap="ok" data-slug="' + cEsc(p.slug) + '">Aprovar</button>' +
+      '<button type="button" class="central-apbtn nao' + (s === "nao" ? " on" : "") + '" data-ap="nao" data-slug="' + cEsc(p.slug) + '">Reprovar</button>';
+  }
+  function centralMidia(p, grande) {
+    const tp = centralTipo(p), col = centralColuna(p);
+    if (!p.capa) return '<div class="central-roteiro-card' + (grande ? " grande" : "") + '"><small>' + (col === "roteiro" ? "Roteiro para gravar" : "Sem imagem ainda") + "</small>" +
+      "<q>" + cEsc(centralGancho(p, grande ? 420 : 170)) + "</q><span>" + (p.palavra ? "Comenta " + cEsc(p.palavra) : "") + "</span></div>";
+    const nImg = p.slides || (p.imagens && p.imagens.length) || 0;
+    const rot = tp === "carrossel" ? "Carrossel" + (nImg ? " · " + nImg : "") : tp === "frase" ? "Reel de frase" : tp === "outro" ? (p.formato || "Texto") : "Reel";
+    return '<div class="central-midia"><img loading="lazy" src="' + cEsc(p.capa) + '" alt=""><span class="central-badge">' + cEsc(rot) + "</span>" +
+      (col === "edicao" ? '<span class="central-badge dir">vídeo cru</span>' : "") + "</div>";
+  }
+  function centralCartao(p, comAp) {
+    const ap = comAp ? centralApDe(p) : "";
+    const kw = p.palavra ? '<span class="central-kw">Comenta ' + cEsc(p.palavra) + "</span>" : '<span class="central-kw none">sem palavra</span>';
+    const ida = centralIdade(centralQuando(p));
+    const prev = p.capa ? centralPrevia(p.legenda) : "";
+    const teste = /TESTE/.test(p.nota || "") ? ' <span class="central-teste">teste</span>' : "";
+    return '<div class="dash-kcard central-pq' + (p.forca === "fraco" ? " fraco" : "") + (ap === "ok" ? " ap-ok" : ap === "nao" ? " ap-nao" : "") + '" role="button" tabindex="0" data-pq="' + cEsc(p.slug) + '">' +
+      centralMidia(p, false) + '<span class="dash-kcard-t">' + cEsc(p.titulo || p.slug) + teste + "</span>" +
+      '<span class="central-pqmeta">' + kw + (ida ? "<span>" + ida + "</span>" : "") + (p.forca === "fraco" ? '<span class="central-fraco">perdeu força</span>' : "") + "</span>" +
+      (p.pendencia ? '<span class="central-kfalta"><b>Falta:</b> ' + cEsc(p.pendencia) + "</span>" : "") +
+      (prev ? '<span class="central-pqleg">' + cEsc(prev) + "</span>" : "") +
+      (comAp ? '<span class="central-ap">' + centralBotoesAp(p) + "</span>" : "") + "</div>";
+  }
+  function renderCentralQuadro() {
+    const TODOS = centralDados.VIRADA_PRODUCAO || [];
+    const sec = document.getElementById("central-sub-producao");
+    const est = centralEstado;
+    if (!TODOS.length) { sec.innerHTML = '<p class="texto-vazio">Nada parado por aqui. Tudo que o Claude escrever, editar ou montar com você aparece neste quadro até ser agendado. Comece pedindo: <b>roda o motor</b>.</p>'; return; }
+    const apTodas = centralAprovaveis(TODOS);
+    let apOk = 0, apNao = 0;
+    apTodas.forEach(p => { const s = centralApDe(p); if (s === "ok") apOk++; if (s === "nao") apNao++; });
+    const apFaltam = apTodas.length - apOk - apNao;
+    const porTipo = { aprovar: apFaltam, tudo: 0, reel: 0, frase: 0, carrossel: 0, outro: 0 };
+    const fracos = TODOS.filter(p => p.forca === "fraco").length;
+    TODOS.forEach(p => { if (est.esconde && p.forca === "fraco") return; porTipo.tudo++; porTipo[centralTipo(p)]++; });
+    if (!porTipo[est.quadroFiltro] && !["tudo", "aprovar"].includes(est.quadroFiltro)) est.quadroFiltro = "tudo";
+    const lista = TODOS.filter(p => !(est.esconde && p.forca === "fraco") && (est.quadroFiltro === "tudo" || est.quadroFiltro === "aprovar" || centralTipo(p) === est.quadroFiltro));
+    const velho = TODOS.slice().sort((a, b) => centralQuando(a).localeCompare(centralQuando(b)))[0];
+    const nVelho = velho && centralQuando(velho) ? cDiasDesde(centralQuando(velho)) : null;
+    const lead = '<p class="central-p"><b>' + TODOS.length + " " + cPlural(TODOS.length, "peça") + "</b> ainda não " + cPlural(TODOS.length, "foi postada nem agendada", "foram postadas nem agendadas") +
+      (fracos ? ", " + fracos + " " + cPlural(fracos, "delas já perdeu força", "delas já perderam força") : "") + "." + (nVelho ? " A mais antiga está parada há " + nVelho + " dias." : "") +
+      " Clique numa peça para ver as imagens, a legenda e o roteiro.</p>";
+    const chips = '<div class="dash-seg central-seg-redes" id="central-quadro-filtro">' + CENTRAL_FILTROS.filter(f => f[0] === "tudo" || f[0] === "aprovar" || porTipo[f[0]])
+      .map(f => '<button type="button" data-v="' + f[0] + '"' + (est.quadroFiltro === f[0] ? ' class="ativo"' : "") + ">" + f[1] + " " + porTipo[f[0]] + "</button>").join("") + "</div>";
+    const tog = fracos ? '<button type="button" class="dash-link" id="central-esconde">' + (est.esconde ? "Mostrar os que perderam força (" : "Esconder os que perderam força (") + fracos + ")</button>" : "";
+    let corpo;
+    if (est.quadroFiltro === "aprovar") {
+      corpo = '<div class="central-apbar"><span><b>' + apOk + "</b> aprovados · <b>" + apNao + "</b> reprovados · <b>" + apFaltam + "</b> faltam. Clique na peça para ver o vídeo e a legenda.</span>" +
+        '<button type="button" class="botao botao-principal" id="central-revisao">Copiar resultado para o Claude</button></div>' +
+        (apTodas.length ? '<div class="central-apgrid">' + apTodas.map(p => centralCartao(p, true)).join("") + "</div>" : '<p class="texto-vazio">Nenhuma peça pronta pra aprovar agora.</p>');
+    } else {
+      const grupos = {}; CENTRAL_COLS.forEach(c => { grupos[c.k] = []; });
+      lista.forEach(p => grupos[centralColuna(p)].push(p));
+      corpo = '<div class="central-passos">' + CENTRAL_COLS.map(c => '<span><i style="background:' + c.c + '"></i><b>' + grupos[c.k].length + "</b> " + c.t + "</span>").join("") + "</div>" +
+        '<div class="dash-kanban">' + CENTRAL_COLS.map(c => {
+          const it = grupos[c.k].sort(centralOrdem);
+          return '<div class="dash-kcol"><div class="dash-kcol-cab"><span><i class="central-bolinha" style="background:' + c.c + '"></i>' + c.t + "</span><span>" + it.length + "</span></div>" +
+            '<p class="central-kcol-sub">' + c.s + "</p>" + (it.map(p => centralCartao(p, false)).join("") || '<span class="dash-kmais">Nada aqui agora.</span>') + "</div>";
+        }).join("") + "</div>";
+    }
+    sec.innerHTML = lead + '<div class="central-filtros">' + chips + tog + "</div>" + corpo;
+    sec.querySelectorAll("#central-quadro-filtro button").forEach(b => b.onclick = () => { est.quadroFiltro = b.dataset.v; renderCentralQuadro(); });
+    const es = document.getElementById("central-esconde"); if (es) es.onclick = () => { est.esconde = !est.esconde; renderCentralQuadro(); };
+    const rev = document.getElementById("central-revisao"); if (rev) rev.onclick = () => cCopiar(centralTextoRevisao(TODOS), "Resultado copiado, cola no chat do Claude");
+    sec.querySelectorAll("[data-pq]").forEach(card => {
+      card.addEventListener("click", e => {
+        const b = e.target.closest("[data-ap]");
+        if (b) { centralMarcar(b.dataset.slug, b.dataset.ap); renderCentralQuadro(); return; }
+        abrirPecaCentral(card.dataset.pq);
+      });
+      card.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === card) { e.preventDefault(); abrirPecaCentral(card.dataset.pq); } });
+    });
+  }
 
-  function abrirPecaCentral(it) {
-    const modal = document.getElementById("modal-central-peca");
-    const bloco = (rot, txt) => txt ? '<p class="central-rot">' + rot + '</p><div class="central-texto">' + cEsc(txt) + "</div>" : "";
-    const imgs = (it.imagens && it.imagens.length ? it.imagens : (it.capa ? [it.capa] : [])).map(src => '<img src="' + cEsc(src) + '" alt="">').join("");
-    const col = centralColuna(it);
-    const etapa = { roteiro: "Roteiro pronto", edicao: "Em edição", detalhe: "Falta um detalhe", pronto: "Pronto pra postar" }[col];
-    const AP = cLerLS(CHAVE_APROVA, {}), a = AP[it.slug] || {};
+  function centralVisor(p) {
+    const imgs = p.imagens && p.imagens.length ? p.imagens : [];
+    if (imgs.length > 1) {
+      return '<div class="central-palco"><img src="' + cEsc(imgs[centralSlide]) + '" alt="Slide ' + (centralSlide + 1) + '">' +
+        '<button type="button" class="central-nav prev" data-pqs="-1" aria-label="Slide anterior"' + (centralSlide === 0 ? " disabled" : "") + ">‹</button>" +
+        '<button type="button" class="central-nav next" data-pqs="1" aria-label="Próximo slide"' + (centralSlide === imgs.length - 1 ? " disabled" : "") + ">›</button></div>" +
+        '<div class="central-contagem">' + (centralSlide + 1) + " de " + imgs.length + "</div>" +
+        '<div class="central-tira">' + imgs.map((src, i) => '<button type="button" data-pqi="' + i + '" class="' + (i === centralSlide ? "on" : "") + '" aria-label="Slide ' + (i + 1) + '"><img loading="lazy" src="' + cEsc(src) + '" alt=""></button>').join("") + "</div>";
+    }
+    if (p.video) return '<div class="central-palco"><video controls playsinline preload="metadata"' + (p.capa ? ' poster="' + cEsc(p.capa) + '"' : "") + ' src="' + cEsc(p.video) + '"></video></div>';
+    if (p.capa) return '<div class="central-palco"><img src="' + cEsc(p.capa) + '" alt=""></div>' + (centralColuna(p) === "edicao" ? '<p class="central-vidnota">Quadro do vídeo cru, ainda sem edição.</p>' : "");
+    return centralMidia(p, true);
+  }
+  function centralSecao(titulo, txt, copia) {
+    if (!txt) return "";
+    return '<div class="central-secao"><div class="central-secao-cab"><span>' + cEsc(titulo) + "</span>" + (copia ? '<button type="button" class="botao botao-secundario central-mini" data-pqc="' + copia + '">Copiar</button>' : "") +
+      '</div><div class="central-texto">' + centralRico(txt) + "</div></div>";
+  }
+  function abrirPecaCentral(slug) {
+    const TODOS = centralDados.VIRADA_PRODUCAO || [];
+    const p = TODOS.find(x => x.slug === slug);
+    if (!p) return;
+    if (centralPecaAtual !== p) centralSlide = 0;
+    centralPecaAtual = p;
+    const c = CENTRAL_COLS.find(x => x.k === centralColuna(p)), AP = centralAP();
+    const fatos = ['<span><b>' + cEsc(p.formato || "Carrossel") + "</b>" + (p.slides ? " · " + p.slides + " slides" : "") + "</span>",
+      "<span>" + (p.palavra ? "Comenta <b>" + cEsc(p.palavra) + "</b>" : "Sem palavra") + "</span>"];
+    if (centralQuando(p)) fatos.push("<span>Nesta etapa desde <b>" + centralDBR(centralQuando(p)) + "</b> · " + centralIdade(centralQuando(p)) + "</span>");
+    if (p.forca === "fraco") fatos.push('<span class="central-fraco">perdeu força</span>');
+    const onde = [];
+    if (p.onde) onde.push("Onde está: <code>" + cEsc(p.onde) + "</code>");
+    if (/^https?:\/\//.test(p.link || "")) onde.push('<a href="' + cEsc(p.link) + '" target="_blank" rel="noopener">Abrir no Drive</a>');
+    const aprova = ["editado", "pronto"].includes(c.k) ? '<div class="central-ap">' + centralBotoesAp(p) + "</div>" +
+      '<textarea class="central-ideia" id="central-peca-nota" rows="2" placeholder="O que mudar nesta peça (opcional)">' + cEsc((AP[p.slug] || {}).nota || "") + "</textarea>" +
+      '<button type="button" class="botao botao-secundario central-mini" data-pqprox>Próxima peça</button>' : "";
+    const acoes = '<button type="button" class="botao botao-principal" data-pqc="pedido">Copiar pedido para o Claude</button>' +
+      (p.legenda ? '<button type="button" class="botao botao-secundario" data-pqc="legenda">Copiar legenda</button>' : "") +
+      (p.roteiro && c.k === "roteiro" ? '<button type="button" class="botao botao-secundario" data-pqc="roteiro">Copiar roteiro</button>' : "");
+    document.getElementById("central-peca-visor").innerHTML = centralVisor(p);
     document.getElementById("central-peca-corpo").innerHTML =
-      '<p class="central-rot">' + cEsc([it.formato, etapa, it.desde ? "desde " + cData(it.desde) : ""].filter(Boolean).join(" · ")) + "</p>" +
-      '<h3 class="modal-titulo">' + cEsc(it.titulo) + "</h3>" +
-      (it.pendencia ? '<p class="central-pendencia">Falta: ' + cEsc(it.pendencia) + "</p>" : "") +
-      (it.nota ? '<p class="central-nota">' + cEsc(it.nota) + "</p>" : "") +
-      (imgs ? '<div class="central-imgs">' + imgs + "</div>" : "") +
-      bloco("Legenda", it.legenda) + bloco("Roteiro", it.roteiro) +
-      '<p class="central-rot">Comentário pra revisão (vai junto quando você copiar a revisão)</p><textarea class="central-ideia" id="central-peca-nota" rows="2">' + cEsc(a.nota || "") + "</textarea>";
-    document.getElementById("central-peca-nota").oninput = e => { const A = cLerLS(CHAVE_APROVA, {}); A[it.slug] = Object.assign(A[it.slug] || {}, { nota: e.target.value }); cGravarLS(CHAVE_APROVA, A); };
-    const btn = document.getElementById("central-peca-copiar");
-    btn.hidden = !it.legenda;
-    btn.onclick = () => cCopiar(it.legenda || "", "Legenda copiada.");
-    modal.hidden = false;
+      '<div class="central-peca-topo"><div><span class="central-etapa"><i style="background:' + c.c + '"></i>' + c.t + "</span>" +
+      '<h3 class="modal-titulo">' + cEsc(p.titulo || p.slug) + '</h3></div><button type="button" class="central-fechar" data-fechar-central aria-label="Fechar">×</button></div>' +
+      '<div class="central-fatos-peca">' + fatos.join("") + "</div>" + aprova +
+      (p.pendencia ? '<p class="central-pendencia"><b>Falta:</b> ' + cEsc(p.pendencia) + "</p>" : "") +
+      (p.nota ? '<p class="central-nota">' + cEsc(p.nota) + "</p>" : "") +
+      centralSecao("Texto na tela", p.textoTela, "") +
+      (p.legenda ? centralSecao("Legenda", p.legenda, "legenda") : '<div class="central-secao"><div class="central-secao-cab"><span>Legenda</span></div><p class="central-nota">Legenda ainda não escrita.</p></div>') +
+      centralSecao(c.k === "roteiro" ? "Roteiro (o que falar)" : "Fala do vídeo", p.roteiro, "roteiro") +
+      (onde.length ? '<p class="central-onde">' + onde.join("<br>") + "</p>" : "") +
+      '<div class="central-acoes">' + acoes + "</div>";
+    const nota = document.getElementById("central-peca-nota");
+    if (nota) nota.oninput = () => { const A = centralAP(); A[p.slug] = Object.assign(A[p.slug] || {}, { nota: nota.value }); cGravarLS(CHAVE_APROVA, A); };
+    document.getElementById("modal-central-peca").hidden = false;
+  }
+  function fecharPecaCentral() {
+    const m = document.getElementById("modal-central-peca"); if (m.hidden) return;
+    const v = m.querySelector("video"); if (v) { try { v.pause(); } catch (e) {} }
+    m.hidden = true;
+    if (centralSub === "producao") renderCentralQuadro();
   }
   document.getElementById("modal-central-peca").addEventListener("click", e => {
-    if (e.target.id === "modal-central-peca" || e.target.closest("[data-fechar-central]")) {
-      document.getElementById("modal-central-peca").hidden = true;
-      if (centralSub === "producao") renderCentralQuadro();
+    if (e.target.id === "modal-central-peca" || e.target.closest("[data-fechar-central]")) { fecharPecaCentral(); return; }
+    const p = centralPecaAtual; if (!p) return;
+    const t = e.target.closest("[data-ap],[data-pqprox],[data-pqs],[data-pqi],[data-pqc]"); if (!t) return;
+    if (t.dataset.ap) { centralMarcar(t.dataset.slug, t.dataset.ap); document.querySelectorAll("#modal-central-peca [data-ap]").forEach(b => b.classList.toggle("on", b.dataset.ap === centralApDe(p))); return; }
+    if (t.hasAttribute("data-pqprox")) {
+      const ordem = centralAprovaveis(centralDados.VIRADA_PRODUCAO || []), i = ordem.indexOf(p);
+      const prox = ordem.slice(i + 1).concat(ordem.slice(0, i)).find(x => !centralApDe(x));
+      if (prox) abrirPecaCentral(prox.slug); else { fecharPecaCentral(); mostrarToastFav("Você revisou tudo. Copie o resultado para o Claude."); }
+      return;
+    }
+    if (t.dataset.pqs || t.dataset.pqi) {
+      const n = (p.imagens || []).length;
+      centralSlide = Math.max(0, Math.min(n - 1, t.dataset.pqi != null ? +t.dataset.pqi : centralSlide + +t.dataset.pqs));
+      document.getElementById("central-peca-visor").innerHTML = centralVisor(p);
+      return;
+    }
+    const q = t.dataset.pqc;
+    if (q === "pedido") cCopiar(centralPedido(p), "Pedido copiado, cola no chat do Claude");
+    else if (q === "legenda") cCopiar(p.legenda, "Legenda copiada");
+    else if (q === "roteiro") cCopiar(String(p.roteiro || "").replace(/\*\*/g, ""), "Roteiro copiado");
+  });
+  document.addEventListener("keydown", e => {
+    const m = document.getElementById("modal-central-peca"); if (m.hidden) return;
+    if (e.key === "Escape") { fecharPecaCentral(); return; }
+    const p = centralPecaAtual; if (!p || !p.imagens || p.imagens.length < 2 || /^(VIDEO|TEXTAREA|INPUT)$/.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      centralSlide = Math.max(0, Math.min(p.imagens.length - 1, centralSlide + (e.key === "ArrowRight" ? 1 : -1)));
+      document.getElementById("central-peca-visor").innerHTML = centralVisor(p);
     }
   });
 
@@ -9881,6 +10067,21 @@
     return [].concat((P.radarExterno || []).map(p => ({ p, tipo: "radar" })), (P.continuidade || []).map(p => ({ p, tipo: "cont" })))
       .filter(x => !fora.includes(x.p.id + "|" + x.p.titulo));
   }
+  function centralProntosHTML() {
+    const lista = (centralDados.VIRADA_PRODUCAO || []).filter(p => ["editado", "pronto"].includes(centralColuna(p))).sort(centralOrdem);
+    const linhas = lista.map(p => {
+      const reel = /reel/i.test(p.formato || ""), onde = p.onde ? " (" + p.onde + ")" : "";
+      const pedido = (reel ? "Distribui o " + (p.formato || "Reel") : centralTipo(p) === "carrossel" || !p.formato ? "Distribui o carrossel" : "Distribui o " + p.formato) + ' "' + (p.titulo || "") + '"' + onde + ". Me mostra legenda, palavra e horário antes de agendar.";
+      const q = centralQuando(p);
+      return "<tr><td><b>" + centralDBR(q) + '</b><small class="central-sub">' + centralIdade(q) + "</small></td><td>" + cEsc(p.formato || "Carrossel") + "</td><td>" + cEsc(p.titulo || p.slug) +
+        (p.forca === "fraco" ? ' <span class="central-fraco">perdeu força</span>' : "") + (p.nota ? '<small class="central-sub">' + cEsc(p.nota) + "</small>" : "") +
+        (p.pendencia ? '<small class="central-sub central-kfalta">Falta: ' + cEsc(p.pendencia) + "</small>" : "") + "</td><td>" + (p.palavra ? cEsc(p.palavra) : '<span class="central-sub">sem captura</span>') +
+        "</td><td>" + (p.slides ? p.slides + " slides" : "") + '</td><td><button type="button" class="botao botao-secundario central-mini" data-agendar="' + cEsc(pedido) + '">Agendar</button></td></tr>';
+    }).join("");
+    return '<section class="dash-producao"><div class="dash-sec-cab"><h3 class="dash-h2">Pronto pra postar</h3><span class="dash-rot-s">arte ou vídeo pronto, ainda sem agendar</span></div>' +
+      (lista.length ? '<div class="painel-branco dash-card central-card"><table class="tabela central-tabela"><thead><tr><th>Arte</th><th>Formato</th><th>Título</th><th>Palavra</th><th>Slides</th><th></th></tr></thead><tbody>' + linhas + "</tbody></table></div>"
+        : '<p class="texto-vazio">Nada parado em edição. Toda arte pronta que ainda não foi agendada aparece aqui.</p>') + "</section>";
+  }
   function renderCentralPautas() {
     const P = centralDados.VIRADA_PAUTAS || {}, fora = cLerLS(CHAVE_DESCARTE, []);
     const todas = [].concat((P.radarExterno || []).map(p => ({ p, tipo: "radar" })), (P.continuidade || []).map(p => ({ p, tipo: "cont" })));
@@ -9888,14 +10089,14 @@
     const descartadas = todas.filter(x => fora.includes(chave(x)));
     const cartao = (x, i, desc) => {
       const o = x.p.origem || {};
-      const etiqueta = x.tipo === "radar" ? '<span class="dash-pill central-pill-radar">Novidade</span>'
-        : '<span class="dash-pill dash-pill-hoje">Já funcionou' + (o.performance ? " · " + cEsc(o.performance.split(" ")[0]) : "") + "</span>";
+      const etiqueta = x.tipo === "radar" ? '<span class="dash-pill central-pill-radar">Radar externo</span>'
+        : '<span class="dash-pill dash-pill-hoje">Continuidade</span>';
       const fonte = o.referencia && /^https?:/.test(o.referencia) ? '<a href="' + cEsc(o.referencia) + '" target="_blank" rel="noopener">' + cEsc(o.fonte) + "</a>" : cEsc(o.fonte || "");
       return '<article class="painel-branco central-pauta' + (desc ? " descartada" : "") + '"><div class="central-pauta-topo">' + etiqueta + '<span class="central-pauta-fonte">' + fonte + "</span></div>" +
-        '<h4 class="central-pauta-t">' + cEsc(x.p.titulo) + '</h4><p class="central-pauta-a">' + cEsc(x.p.angulo) + "</p>" +
-        (o.referencia && !/^https?:/.test(o.referencia) ? '<p class="central-pauta-p">Base: ' + cEsc(o.referencia) + "</p>" : "") +
-        '<p class="central-pauta-p">' + cEsc(x.p.porqueAgora) + "</p>" +
-        '<div class="central-acoes"><button type="button" class="botao botao-principal central-copiar" data-copiar="' + i + '">Copiar pedido pro Claude</button>' +
+        (o.referencia && !/^https?:/.test(o.referencia) ? '<p class="central-pauta-ref">' + cEsc(o.referencia) + (o.performance ? ' <span class="central-perf">' + cEsc(o.performance) + "</span>" : "") + "</p>" : "") +
+        '<h4 class="central-pauta-t">' + cEsc(x.p.titulo) + '</h4><p class="central-pauta-p">' + cEsc(x.p.porqueAgora) + "</p>" +
+        '<p class="central-pauta-a"><b>' + (x.tipo === "cont" ? "Ângulo novo:" : "Adaptado pra você:") + "</b> " + cEsc(x.p.angulo) + "</p>" +
+        '<div class="central-acoes"><button type="button" class="botao botao-principal central-copiar" data-copiar="' + i + '">Rodar o motor</button>' +
         '<button type="button" class="botao botao-secundario central-copiar" data-' + (desc ? "volta" : "descarta") + '="' + i + '">' + (desc ? "Trazer de volta" : "Descartar") + "</button></div></article>";
     };
     const ativas = todas.filter(x => !fora.includes(chave(x)));
@@ -9911,10 +10112,12 @@
       (quando ? " Atualizado em " + quando + " por " + cEsc(meta.geradoPor || "radar diário") + "." : "") + "</p>" +
       grupo("radar", "Novidades do nicho", "das fontes e criadoras que você acompanha") +
       grupo("cont", "Continuidade", "desdobramentos do que já funcionou no seu perfil") +
+      centralProntosHTML() +
       (descartadas.length ? '<button type="button" class="dash-link" id="central-ver-desc">' + (centralEstado.verDescartadas ? "Esconder" : "Ver") + " descartadas (" + descartadas.length + ")</button>" +
         (centralEstado.verDescartadas ? '<div class="central-pautas central-pautas-desc">' + descartadas.map(x => cartao(x, todas.indexOf(x), true)).join("") + "</div>" : "") : "");
-    sec.querySelectorAll("[data-copiar]").forEach(b => b.onclick = () => cCopiar(todas[+b.dataset.copiar].p.inputPronto || "", "Pedido copiado. É só colar no Claude."));
-    sec.querySelectorAll("[data-descarta]").forEach(b => b.onclick = () => { const l = cLerLS(CHAVE_DESCARTE, []); l.push(chave(todas[+b.dataset.descarta])); cGravarLS(CHAVE_DESCARTE, l); renderCentralPautas(); });
+    sec.querySelectorAll("[data-copiar]").forEach(b => b.onclick = () => cCopiar(todas[+b.dataset.copiar].p.inputPronto || "", "Copiado, cola no chat do Claude"));
+    sec.querySelectorAll("[data-descarta]").forEach(b => b.onclick = () => { const l = cLerLS(CHAVE_DESCARTE, []); l.push(chave(todas[+b.dataset.descarta])); cGravarLS(CHAVE_DESCARTE, l); mostrarToastFav("Pauta descartada"); renderCentralPautas(); });
+    sec.querySelectorAll("[data-agendar]").forEach(b => b.onclick = () => cCopiar(b.dataset.agendar, "Copiado, cola no chat do Claude"));
     sec.querySelectorAll("[data-volta]").forEach(b => b.onclick = () => { cGravarLS(CHAVE_DESCARTE, cLerLS(CHAVE_DESCARTE, []).filter(k => k !== chave(todas[+b.dataset.volta]))); renderCentralPautas(); });
     const vd = document.getElementById("central-ver-desc");
     if (vd) vd.onclick = () => { centralEstado.verDescartadas = !centralEstado.verDescartadas; renderCentralPautas(); };
