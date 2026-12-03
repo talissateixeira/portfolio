@@ -7032,7 +7032,7 @@
     document.getElementById("orc-msg-sub").textContent = lead ? lead.marca + " · " + formatarMoeda(calcularOrc(orcAtual).total) : "Sem oportunidade: só pra copiar";
     document.getElementById("orc-msg-assunto").value = p.assunto || "";
     document.getElementById("orc-msg-texto").value = p.corpo.trim();
-    document.getElementById("orc-msg-whats").hidden = !(lead && lead.telefone);
+    document.getElementById("orc-msg-whats").hidden = false;
     document.getElementById("orc-msg-insta").hidden = !(lead && lead.instagram);
     document.getElementById("orc-msg-email").hidden = !(lead && lead.email);
     document.getElementById("orc-msg-enviei").hidden = !lead;
@@ -7171,7 +7171,8 @@
     document.getElementById("orc-img-sub").textContent = (rotulo ? rotulo + " · " : "") + formatarMoeda(calcularOrc(orcAtual).total);
     const arq = new File([arteOrcBlob], arteOrcNome, { type: "image/png" });
     document.getElementById("orc-img-compartilhar").hidden = !(navigator.canShare && navigator.canShare({ files: [arq] }));
-    document.getElementById("orc-img-whats").hidden = !(lead && lead.telefone);
+    document.getElementById("orc-img-whats").hidden = false;
+    document.getElementById("orc-img-whats").textContent = lead && lead.telefone ? "Abrir WhatsApp da marca" : "Abrir WhatsApp";
   }
   document.getElementById("orc-msg-imagem").addEventListener("click", async (e) => {
     const b = e.currentTarget, rot = b.textContent;
@@ -7204,14 +7205,15 @@
     catch (err) { /* cancelou */ }
   });
   document.getElementById("orc-img-whats").addEventListener("click", () => {
-    const lead = leadDoOrc(); if (!lead || !lead.telefone) return;
-    let fone = String(lead.telefone).replace(/\D/g, ""); if (fone.length <= 11) fone = "55" + fone;
-    window.open("https://wa.me/" + fone, "_blank");
+    const lead = leadDoOrc();
+    let fone = String((lead && lead.telefone) || "").replace(/\D/g, ""); if (fone && fone.length <= 11) fone = "55" + fone;
+    window.open(fone ? "https://wa.me/" + fone : "https://web.whatsapp.com/", "_blank");
   });
   document.getElementById("orc-msg-copiar").addEventListener("click", (e) => copiarComAviso(e.currentTarget, document.getElementById("orc-msg-texto").value));
   document.getElementById("orc-msg-whats").addEventListener("click", () => {
-    const lead = leadDoOrc(); if (!lead) return;
-    let fone = (lead.telefone || "").replace(/\D/g, ""); if (fone.length <= 11) fone = "55" + fone;
+    // Sem telefone (ou sem oportunidade): abre o WhatsApp pra escolher a conversa.
+    const lead = leadDoOrc();
+    let fone = String((lead && lead.telefone) || "").replace(/\D/g, ""); if (fone && fone.length <= 11) fone = "55" + fone;
     window.open("https://wa.me/" + fone + "?text=" + encodeURIComponent(document.getElementById("orc-msg-texto").value), "_blank");
   });
   document.getElementById("orc-msg-insta").addEventListener("click", async (e) => {
