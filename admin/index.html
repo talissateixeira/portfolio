@@ -1893,6 +1893,39 @@
   .crm-det-salvar { background: var(--preto) !important; color: var(--creme, #fff) !important; border-color: var(--preto) !important; }
   .crm-fu-massa { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--fundo-acento, rgba(92,117,100,0.08)); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.86rem; }
   .leads-btn-importar { display: inline-flex; align-items: center; gap: 7px; }
+
+  /* === Prospecção no formato do painel da Letícia === */
+  #aba-prospeccao .prosp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  #aba-prospeccao .prosp-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; }
+  #aba-prospeccao .prosp-form { padding: 0; display: flex; flex-direction: column; gap: 18px; background: none; }
+  .prosp-bloco { background: var(--branco); border: 1px solid var(--borda); border-radius: 22px; padding: 22px 24px; }
+  .prosp-bloco-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .prosp-bloco-cab h3 { margin: 0; font-size: 1.12rem; font-weight: 700; color: var(--preto); }
+  .prosp-bloco-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(124, 99, 186, 0.12); color: #6A55A8; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  #aba-prospeccao .prosp-origem-nota { background: none; padding: 0; color: var(--texto-suave); font-size: 0.86rem; margin: 0 0 12px; }
+  #aba-prospeccao .prosp-origem-nota strong { font-weight: 500; }
+  .prosp-campo { width: 100%; border-radius: 12px !important; }
+  #aba-prospeccao textarea.prosp-campo { border: 1px solid var(--borda); padding: 12px 14px; font: inherit; font-size: 0.9rem; line-height: 1.55; resize: vertical; background: var(--branco); color: var(--preto); }
+  .prosp-rot { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-suave); margin: 16px 0 7px; }
+  .prosp-rot span { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 6px; }
+  .prosp-bloco-cab + .prosp-rot { margin-top: 6px; }
+  #aba-prospeccao .prosp-contagem { margin: 10px 0 8px; }
+  .prosp-toggles { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  #aba-prospeccao .prosp-modo-btn.ativo, #aba-prospeccao .prosp-metodo-btn.ativo { background: var(--preto); color: var(--creme, #fff); }
+  .prosp-extras { margin-top: 14px; border-top: 1px solid var(--borda); padding-top: 10px; }
+  .prosp-extras summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; color: var(--texto); padding: 2px 0 8px; }
+  .prosp-extras summary span { font-weight: 400; color: var(--texto-suave); font-size: 0.78rem; margin-left: 6px; }
+  #prosp-estilo-bloco[hidden] { display: none !important; }
+  .prosp-btn-disparar { background: var(--preto) !important; color: var(--creme, #fff) !important; border-color: var(--preto) !important; }
+  .prosp-previa-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .prosp-previa-topo select { flex: 1; min-width: 0; }
+  #aba-prospeccao .prosp-fullscreen-btn { position: static; flex-shrink: 0; background: var(--branco); padding: 8px 14px; }
+  #aba-prospeccao .prosp-palco { background: rgba(38, 34, 32, 0.08); border-radius: 26px; padding: 26px 22px; }
+  #aba-prospeccao .prosp-email-janela { border-radius: 18px; box-shadow: 0 10px 30px rgba(38,34,32,0.10); }
+  #aba-prospeccao .prosp-email-header { padding: 18px 22px; }
+  #aba-prospeccao .prosp-email-avatar { background: var(--preto); color: var(--creme, #fff); }
+  #aba-prospeccao .prosp-email-corpo { padding: 22px 26px; }
+  #aba-prospeccao .prosp-email-de strong { font-weight: 500; }
   /* === MOTOR DO CRM (2026-12) === cards de próximo passo, modais e sequências */
   #modal-crm-mensagem [hidden], #modal-crm-resposta [hidden], .crm-motor [hidden], #prosp-sel-vazio[hidden] { display: none !important; }
   #cartoes-resumo-leads { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
@@ -2348,117 +2381,96 @@
 
     <!-- ===================== ABA PROSPECÇÃO ===================== -->
     <section class="aba" id="aba-prospeccao">
-      <!-- 1) CAPA -->
-      <div class="prosp-capa">
-        <div class="prosp-capa-esq">
-          <span class="prosp-capa-icone"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
-          <div>
-            <h2 class="prosp-capa-titulo">Prospecção</h2>
-            <p class="prosp-capa-sub">Mande seu e-mail de apresentação pra várias marcas de uma vez, chamando cada uma pelo nome.</p>
-          </div>
-        </div>
-        <div class="prosp-capa-dir">
-          <div class="prosp-capa-numero" id="prosp-total-enviados">—</div>
-          <div class="prosp-capa-numero-legenda">enviados até agora</div>
-        </div>
-      </div>
-      <div class="prosp-capa-tags">
-        <span class="prosp-tag">Teste antes, sempre</span>
-        <span class="prosp-tag">A chave vive no Supabase</span>
-        <span class="prosp-tag">Quem responde SAIR sai da lista</span>
-      </div>
+      <span id="prosp-total-enviados" hidden>—</span>
 
-      <!-- 2) CARTÕES -->
       <div class="prosp-cards" id="prosp-cards"></div>
       <div class="prosp-aviso" id="prosp-aviso-tabelas" hidden></div>
 
-      <!-- 3) FORM + PRÉVIA -->
       <div class="prosp-main">
-        <div class="prosp-form painel-branco">
-          <p class="prosp-origem-nota">Os e-mails vêm da sua aba <strong>Marcas</strong>.</p>
-
-          <div class="campo-form">
-            <label>Mandar para</label>
-            <select id="prosp-destino" class="campo-busca"></select>
-          </div>
-          <p class="prosp-contagem" id="prosp-contagem">—</p>
-          <p class="prosp-sel-vazio" id="prosp-sel-vazio" hidden>Nenhuma marca selecionada ainda. <button type="button" class="link-acao" id="prosp-ir-selecionar">Selecionar na aba Leads</button></p>
-
-          <label class="prosp-check-linha"><input type="checkbox" id="prosp-pular-recebidos" checked> Pular quem já recebeu este mesmo assunto</label>
-          <label class="prosp-check-linha"><input type="checkbox" id="prosp-follow-up"> É follow-up: incluir quem teve contato nos últimos 30 dias</label>
-
-          <div class="prosp-subtitulo">Como enviar</div>
-          <div class="prosp-metodo-toggle">
-            <button type="button" class="prosp-metodo-btn ativo" data-prosp-metodo="resend">Automático (Resend)</button>
-            <button type="button" class="prosp-metodo-btn" data-prosp-metodo="rascunho">Rascunho (Gmail)</button>
-          </div>
-          <p class="prosp-metodo-nota" id="prosp-metodo-nota"></p>
-
-          <div class="prosp-subtitulo">Escrever o e-mail</div>
-          <div class="prosp-modo-toggle">
-            <button type="button" class="prosp-modo-btn ativo" data-prosp-modo="texto">Texto fácil</button>
-            <button type="button" class="prosp-modo-btn" data-prosp-modo="html">HTML</button>
+        <div class="prosp-form">
+          <div class="prosp-bloco">
+            <div class="prosp-bloco-cab"><span class="prosp-bloco-num">1</span><h3>Pra quem vai</h3></div>
+            <p class="prosp-origem-nota">Os e-mails vêm da sua aba <strong>Leads</strong>.</p>
+            <select id="prosp-destino" class="campo-busca prosp-campo" aria-label="Mandar para"></select>
+            <p class="prosp-contagem" id="prosp-contagem">—</p>
+            <p class="prosp-sel-vazio" id="prosp-sel-vazio" hidden>Nenhuma marca selecionada ainda. <button type="button" class="link-acao" id="prosp-ir-selecionar">Selecionar na aba Leads</button></p>
+            <label class="prosp-check-linha"><input type="checkbox" id="prosp-pular-recebidos" checked> Pular quem já recebeu este mesmo assunto</label>
+            <label class="prosp-check-linha"><input type="checkbox" id="prosp-follow-up"> É follow-up: incluir quem teve contato nos últimos 30 dias</label>
           </div>
 
-          <div id="prosp-estilo-bloco" style="margin:4px 0 2px;">
-            <label style="display:block;margin-bottom:4px;">Estilo do e-mail</label>
-            <div class="prosp-modo-toggle">
-              <button type="button" class="prosp-modo-btn ativo" data-prosp-estilo="pessoal">Pessoal (parece Gmail)</button>
-              <button type="button" class="prosp-modo-btn" data-prosp-estilo="visual">Com botão/visual</button>
+          <div class="prosp-bloco">
+            <div class="prosp-bloco-cab"><span class="prosp-bloco-num">2</span><h3>O e-mail</h3></div>
+            <div class="prosp-rot">Começar de um modelo</div>
+            <select id="prosp-modelo" class="campo-busca prosp-campo"><option value="">Escrever do zero</option></select>
+
+            <div class="prosp-toggles">
+              <div class="prosp-modo-toggle">
+                <button type="button" class="prosp-modo-btn ativo" data-prosp-modo="texto">Texto fácil</button>
+                <button type="button" class="prosp-modo-btn" data-prosp-modo="html">HTML</button>
+              </div>
+              <div id="prosp-estilo-bloco" class="prosp-modo-toggle">
+                <button type="button" class="prosp-modo-btn ativo" data-prosp-estilo="pessoal">Pessoal (parece Gmail)</button>
+                <button type="button" class="prosp-modo-btn" data-prosp-estilo="visual">Com botão/visual</button>
+              </div>
             </div>
-          </div>
 
-          <div class="campo-form">
-            <label>Começar de um modelo</label>
-            <select id="prosp-modelo" class="campo-busca"><option value="">Escrever do zero</option></select>
-          </div>
-          <div class="campo-form">
-            <label>Assunto</label>
-            <input type="text" id="prosp-assunto" class="campo-busca" placeholder="Ex: Parceria de conteúdo com a {{marca}}">
-          </div>
+            <div class="prosp-rot">Assunto</div>
+            <input type="text" id="prosp-assunto" class="campo-busca prosp-campo" placeholder="Ex: Ideia de vídeo pra {{marca}}">
 
-          <div id="prosp-modo-texto">
-            <div class="campo-form">
-              <label>Seu e-mail (use {{nome}} e {{marca}} onde quiser o nome da marca)</label>
-              <textarea id="prosp-corpo-texto" rows="9" placeholder="Oi {{nome}}, tudo bem?&#10;&#10;Eu sou a Talissa, criadora de conteúdo UGC..."></textarea>
+            <div id="prosp-modo-texto">
+              <div class="prosp-rot">Texto <span>use {{contato}} e {{marca}} onde quiser o nome</span></div>
+              <textarea id="prosp-corpo-texto" class="prosp-campo" rows="10" placeholder="Oi, {{contato}}! Sou a Talissa, criadora de conteúdo UGC..."></textarea>
             </div>
-          </div>
 
-          <div id="prosp-modo-html" hidden>
-            <div class="campo-form">
-              <label>HTML do e-mail ({{nome}} e {{marca}} funcionam aqui também)</label>
-              <textarea id="prosp-corpo-html" rows="12" class="prosp-codigo" placeholder="&lt;div&gt;...&lt;/div&gt;"></textarea>
+            <div id="prosp-modo-html" hidden>
+              <div class="prosp-rot">HTML do e-mail <span>{{contato}} e {{marca}} funcionam aqui também</span></div>
+              <textarea id="prosp-corpo-html" rows="12" class="prosp-codigo prosp-campo" placeholder="&lt;div&gt;...&lt;/div&gt;"></textarea>
+              <button type="button" class="botao botao-secundario" id="prosp-modelo-pronto">Começar do modelo pronto</button>
+              <p class="prosp-aviso-sair" id="prosp-aviso-sair-html" hidden>Atenção: seu HTML não tem o rodapé do SAIR. É recomendado manter.</p>
             </div>
-            <button type="button" class="botao botao-secundario" id="prosp-modelo-pronto">Começar do modelo pronto</button>
-            <p class="prosp-aviso-sair" id="prosp-aviso-sair-html" hidden>Atenção: seu HTML não tem o rodapé do SAIR. É recomendado manter.</p>
+
+            <details class="prosp-extras">
+              <summary>Botão e foto da assinatura <span>opcional</span></summary>
+              <div class="linha-form-2">
+                <div class="campo-form"><label>Texto do botão</label><input type="text" id="prosp-botao-texto" class="campo-busca" value="Ver meu portfólio" placeholder="Ex: Ver meu portfólio"></div>
+                <div class="campo-form"><label>Link do botão</label><input type="text" id="prosp-botao-link" class="campo-busca" value="https://talissamuller.com" placeholder="https://talissamuller.com"></div>
+              </div>
+              <div class="campo-form"><label>Foto na assinatura (link)</label><input type="text" id="prosp-foto-link" class="campo-busca" placeholder="https://talissamuller.com/foto-email.jpg"></div>
+            </details>
           </div>
 
-          <div class="linha-form-2">
-            <div class="campo-form"><label>Botão/link (opcional): texto</label><input type="text" id="prosp-botao-texto" class="campo-busca" value="Ver meu portfólio" placeholder="Ex: Ver meu portfólio"></div>
-            <div class="campo-form"><label>Botão/link: endereço</label><input type="text" id="prosp-botao-link" class="campo-busca" value="https://talissamuller.com" placeholder="https://talissamuller.com"></div>
+          <div class="prosp-bloco">
+            <div class="prosp-bloco-cab"><span class="prosp-bloco-num">3</span><h3>Enviar</h3></div>
+            <div class="prosp-metodo-toggle">
+              <button type="button" class="prosp-metodo-btn ativo" data-prosp-metodo="resend">Automático (Resend)</button>
+              <button type="button" class="prosp-metodo-btn" data-prosp-metodo="rascunho">Rascunho (Gmail)</button>
+            </div>
+            <p class="prosp-metodo-nota" id="prosp-metodo-nota"></p>
+            <div class="prosp-acoes">
+              <button type="button" class="botao botao-secundario" id="prosp-enviar-teste">Enviar teste pra mim</button>
+              <button type="button" class="botao prosp-btn-disparar" id="prosp-disparar">Disparar</button>
+            </div>
+            <div class="prosp-progresso" id="prosp-progresso" hidden>
+              <div class="prosp-progresso-barra"><div class="prosp-progresso-fill" id="prosp-progresso-fill"></div></div>
+              <p class="prosp-progresso-texto" id="prosp-progresso-texto"></p>
+            </div>
+            <div class="prosp-resultado" id="prosp-resultado" hidden></div>
           </div>
-          <div class="campo-form"><label>Foto na assinatura (link, opcional)</label><input type="text" id="prosp-foto-link" class="campo-busca" placeholder="https://talissamuller.com/foto-email.jpg"></div>
-
-          <div class="prosp-acoes">
-            <button type="button" class="botao botao-secundario" id="prosp-enviar-teste">Enviar teste pra mim</button>
-            <button type="button" class="botao botao-principal" id="prosp-disparar">Disparar</button>
-          </div>
-          <div class="prosp-progresso" id="prosp-progresso" hidden>
-            <div class="prosp-progresso-barra"><div class="prosp-progresso-fill" id="prosp-progresso-fill"></div></div>
-            <p class="prosp-progresso-texto" id="prosp-progresso-texto"></p>
-          </div>
-          <div class="prosp-resultado" id="prosp-resultado" hidden></div>
         </div>
 
         <div class="prosp-previa-col">
-          <div class="prosp-palco">
+          <div class="prosp-previa-topo">
+            <span class="prosp-rot" style="margin:0;">Como vai chegar</span>
+            <select id="prosp-previa-marca" class="campo-busca prosp-campo" aria-label="Ver como chega pra qual marca"></select>
             <button type="button" class="prosp-fullscreen-btn" id="prosp-ver-fullscreen">Ver em tela cheia</button>
+          </div>
+          <div class="prosp-palco">
             <div class="prosp-email-janela">
               <div class="prosp-email-header">
                 <div class="prosp-email-avatar" id="prosp-previa-avatar">T</div>
                 <div class="prosp-email-meta">
                   <div class="prosp-email-assunto" id="prosp-previa-assunto">(assunto do e-mail)</div>
-                  <div class="prosp-email-de"><strong id="prosp-previa-nome">Talissa Müller</strong> <span id="prosp-previa-email">mullertalissa@gmail.com</span> <span class="prosp-para">para você</span></div>
+                  <div class="prosp-email-de"><strong id="prosp-previa-nome">Talissa Müller</strong> <span id="prosp-previa-email">mullertalissa@gmail.com</span> <span class="prosp-para">· para você</span></div>
                 </div>
               </div>
               <div class="prosp-email-corpo" id="prosp-previa-corpo"></div>
@@ -8920,9 +8932,26 @@
     alvo.textContent = comEmail + " marca(s) vão receber" + (semEmail > 0 ? " · " + semEmail + " sem e-mail ficaram de fora" : "") +
       (recentes > 0 ? " · " + recentes + " com contato nos últimos 30 dias ficaram de fora" : "");
     document.getElementById("prosp-sel-vazio").hidden = !(modo === "selecionadas" && !listaMarcas.some(m => m.selecionada));
+    popularPreviaMarcaProsp();
+    updatePreview();
+  }
+  // Marca usada na prévia: a escolhida em "Como vai chegar" (entre quem vai receber).
+  function marcaDaPreviaProsp() {
+    const sel = document.getElementById("prosp-previa-marca");
+    const lista = destinatariosProsp().filter(m => m.id);
+    const achada = sel && sel.value ? lista.find(m => m.id === sel.value) : null;
+    return achada || lista[0] || { marca: "Marca Exemplo", contato_nome: "Marina" };
+  }
+  function popularPreviaMarcaProsp() {
+    const sel = document.getElementById("prosp-previa-marca");
+    if (!sel) return;
+    const lista = destinatariosProsp().filter(m => m.id).slice(0, 200);
+    const anterior = sel.value;
+    sel.innerHTML = lista.length ? lista.map(m => '<option value="' + m.id + '">' + escH(m.marca || m.email) + "</option>").join("") : '<option value="">Marca Exemplo</option>';
+    if (anterior && lista.some(m => m.id === anterior)) sel.value = anterior;
   }
   function updatePreview() {
-    const exemplo = { marca: "Marca Exemplo", contato_nome: "Marina" };
+    const exemplo = marcaDaPreviaProsp();
     const assunto = document.getElementById("prosp-assunto").value.trim();
     document.getElementById("prosp-previa-assunto").textContent = aplicarVariaveisTexto(assunto, exemplo) || "(assunto do e-mail)";
     document.getElementById("prosp-previa-corpo").innerHTML = aplicarVariaveis(getHtmlBase(), exemplo);
@@ -8967,12 +8996,13 @@
     const aEnviar = comEmail.filter(m => !m.enviado_em).length;
     const falhas = enviosExiste ? listaEnvios.filter(e => e.status === "erro").length : "—";
     const descad = optoutExiste ? listaOptout.length : "—";
+    const stat = (cls, rot, num, sub) => '<div class="crm-stat crm-stat-' + cls + '"><div class="crm-stat-rot">' + rot + '</div><div class="crm-stat-num">' + num + '</div><div class="crm-stat-sub">' + sub + "</div></div>";
     document.getElementById("prosp-cards").innerHTML =
-      cardProsp(comEmail.length, "Marcas com e-mail", "#74907B") +
-      cardProsp(aEnviar, "A enviar", "#B08900", "ainda não receberam") +
-      cardProsp(jaReceberam, "Já receberam", "#3F8557") +
-      cardProsp(falhas, "Falhas", "#C4453C") +
-      cardProsp(descad, "Descadastrados", "#5B7C99");
+      stat("lilas", "Marcas com e-mail", comEmail.length, "de " + listaMarcas.length + " na sua base") +
+      stat("verde", "A enviar", aEnviar, "ainda não receberam") +
+      stat("amarelo", "Já receberam", jaReceberam, (enviosExiste ? enviosOk : 0) + " e-mails enviados até agora") +
+      stat("rosa", "Falhas", falhas, falhas ? "não chegaram" : "nenhum erro até agora") +
+      stat("azul", "Descadastrados", descad, "não recebem mais");
 
     const avisoEl = document.getElementById("prosp-aviso-tabelas");
     if (comEmail.length === 0) {
@@ -9227,7 +9257,7 @@
     updatePreview();
   });
   document.getElementById("prosp-ver-fullscreen").addEventListener("click", () => {
-    const exemplo = { marca: "Marca Exemplo" };
+    const exemplo = marcaDaPreviaProsp();
     document.getElementById("prosp-fs-assunto").textContent = aplicarVariaveisTexto(document.getElementById("prosp-assunto").value.trim(), exemplo) || "(assunto)";
     document.getElementById("prosp-fs-nome").textContent = "Talissa Müller";
     document.getElementById("prosp-fs-email").textContent = MEU_EMAIL;
@@ -9235,6 +9265,7 @@
     document.getElementById("modal-prosp-fullscreen").hidden = false;
   });
   document.getElementById("prosp-busca-historico").addEventListener("input", renderHistoricoProsp);
+  document.getElementById("prosp-previa-marca").addEventListener("change", updatePreview);
   document.getElementById("prosp-enviar-teste").addEventListener("click", enviarTesteProsp);
   document.getElementById("prosp-disparar").addEventListener("click", dispararProsp);
   document.getElementById("prosp-metodo-nota").textContent = "Envio automático pelo Resend (precisa estar configurado).";
