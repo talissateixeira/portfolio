@@ -1791,6 +1791,54 @@
   .crm-coluna-nome { flex: 1; min-width: 0; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .crm-coluna-nome em { font-style: normal; color: var(--texto-suave); margin-left: 4px; }
   .crm-coluna-vazia { text-align: center; color: var(--texto-suave); font-size: 0.92rem; padding: 18px 0 10px; margin: 0; }
+
+  /* === Detalhe do lead no formato da Letícia: sequência à esquerda, campos à direita === */
+  .crm-det-caixa { max-width: 1060px !important; width: 96vw; padding: 26px 30px 20px !important; }
+  .crm-det-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+  .crm-det-cab .modal-titulo { margin: 2px 0 0; font-size: 1.45rem; }
+  .crm-det-grade { display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: start; }
+  @media (max-width: 860px) { .crm-det-grade { grid-template-columns: 1fr; } }
+  .crm-det-esq { background: var(--fundo-cinza, rgba(38,34,32,0.045)); border-radius: 18px; padding: 18px 18px 14px; position: sticky; top: 0; }
+  .crm-det-seq { display: flex; align-items: center; gap: 4px; }
+  .crm-det-seq .crm-rot { flex-shrink: 0; }
+  .crm-det-seq select { flex: 1; min-width: 0; text-overflow: ellipsis; }
+  .crm-det-seq select { border: 0; background: transparent; font: inherit; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-suave); padding: 2px 0; cursor: pointer; max-width: 100%; }
+  .crm-det-proximo { font-size: 1.08rem; font-weight: 700; color: var(--preto); line-height: 1.3; margin: 6px 0 16px; }
+  .crm-det-passos { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .crm-det-passos li { display: flex; gap: 11px; align-items: flex-start; }
+  .crm-det-passos strong { display: block; font-size: 0.86rem; font-weight: 500; color: var(--texto); line-height: 1.3; }
+  .crm-det-passos small { display: block; font-size: 0.74rem; color: var(--texto-suave); margin-top: 1px; }
+  .crm-det-passos li.atual strong { font-weight: 700; color: var(--preto); }
+  .crm-det-passos li.feito strong { color: var(--texto-suave); }
+  .crm-det-num { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; background: var(--branco); color: var(--texto-suave); border: 1px solid var(--borda); }
+  .crm-det-passos li.atual .crm-det-num { background: var(--preto); color: var(--creme, #fff); border-color: var(--preto); }
+  .crm-det-passos li.feito .crm-det-num { background: var(--acento, #5C7564); color: #fff; border-color: transparent; opacity: 0.8; }
+  .crm-det-vazio { font-size: 0.84rem; color: var(--texto-suave); margin: 0 0 14px; }
+  .crm-det-acoes { display: flex; flex-direction: column; gap: 2px; }
+  .crm-det-ver { width: 100%; border: 0; border-radius: 100px; padding: 11px 14px; background: var(--preto); color: var(--creme, #fff); font: inherit; font-weight: 600; font-size: 0.88rem; cursor: pointer; margin-bottom: 6px; }
+  .crm-det-ver:hover { opacity: 0.88; }
+  .crm-det-txt { width: 100%; border: 0; background: none; border-radius: 100px; padding: 9px 12px; font: inherit; font-size: 0.86rem; font-weight: 500; color: var(--texto); cursor: pointer; }
+  .crm-det-txt:hover { background: rgba(38, 34, 32, 0.06); color: var(--preto); }
+  .crm-det-dir { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .crm-det-linha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 22px; margin-bottom: 12px; }
+  .crm-det-linha4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .crm-det-linha, .crm-det-linha4 { grid-template-columns: 1fr 1fr; } }
+  .crm-det-campo { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .crm-det-campo label { font-size: 0.74rem; font-weight: 600; color: var(--texto-suave); }
+  .crm-det-campo input, .crm-det-campo select { border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; background: transparent; padding: 6px 0 7px; font: inherit; font-size: 0.9rem; color: var(--preto); width: 100%; min-width: 0; outline: none; }
+  .crm-det-campo input:focus, .crm-det-campo select:focus, .crm-det-obs:focus { border-color: var(--acento, #5C7564); }
+  .crm-det-campo input::placeholder, .crm-det-obs::placeholder { color: var(--texto-suave); opacity: 0.75; }
+  .crm-det-sec { margin: 6px 0 4px; }
+  .crm-det-obs { width: 100%; border: 1px solid var(--borda); border-radius: 14px; background: transparent; padding: 10px 12px; font: inherit; font-size: 0.88rem; color: var(--preto); resize: vertical; min-height: 84px; margin-bottom: 8px; outline: none; }
+  .crm-det-mais { border-top: 1px solid var(--borda); padding: 10px 0 2px; }
+  .crm-det-mais summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; color: var(--texto); padding: 2px 0 8px; list-style-position: inside; }
+  .crm-det-mais summary span { font-weight: 400; color: var(--texto-suave); font-size: 0.78rem; margin-left: 6px; }
+  .crm-det-entrou { font-size: 0.76rem; color: var(--texto-suave); margin: -4px 0 8px; }
+  .crm-det-rodape { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--borda); }
+  .crm-det-rodape-dir { display: flex; gap: 8px; }
+  .crm-det-excluir { border: 0; background: none; color: var(--erro); font: inherit; font-size: 0.84rem; cursor: pointer; padding: 6px 4px; }
+  .crm-det-excluir:hover { text-decoration: underline; }
+  .crm-det-salvar { background: var(--preto) !important; color: var(--creme, #fff) !important; border-color: var(--preto) !important; }
   /* === MOTOR DO CRM (2026-12) === cards de próximo passo, modais e sequências */
   #modal-crm-mensagem [hidden], #modal-crm-resposta [hidden], .crm-motor [hidden], #prosp-sel-vazio[hidden] { display: none !important; }
   #cartoes-resumo-leads { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
@@ -3256,43 +3304,87 @@
 </div>
 
 <div class="modal-fundo" id="modal-lead-detalhe" hidden>
-  <div class="modal-caixa" style="max-width:680px;">
-    <div class="painel-titulo-linha">
-      <h3 class="modal-titulo" id="lead-detalhe-titulo" style="margin-bottom:0;"></h3>
-      <button type="button" class="botao botao-principal" id="botao-editar-lead-detalhe"><span class="icone" style="width:14px;height:14px;"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span> Editar</button>
+  <div class="modal-caixa crm-det-caixa">
+    <div class="crm-det-cab">
+      <div>
+        <div class="crm-rot">Oportunidade · <span id="lead-detalhe-etapa-rot"></span></div>
+        <h3 class="modal-titulo" id="lead-detalhe-titulo"></h3>
+      </div>
+      <button type="button" class="botao-icone" data-fechar-modal title="Fechar"><span class="icone"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span></button>
     </div>
-    <div id="lead-detalhe-motor" class="crm-motor"></div>
-    <div id="lead-detalhe-info" class="lead-info-grid" style="margin-bottom:8px;"></div>
-    <p class="lead-info-dica">Pra preencher ou mudar qualquer campo, toque em <strong>Editar</strong> ali em cima. ✏️</p>
+    <div class="crm-det-grade">
+      <div id="lead-detalhe-motor" class="crm-det-esq"></div>
+      <form class="crm-det-dir" id="form-lead-detalhe" autocomplete="off">
+        <div class="crm-det-linha">
+          <div class="crm-det-campo"><label for="det-contato">Pessoa de contato</label><input type="text" id="det-contato" placeholder="Quem fala pela marca"></div>
+          <div class="crm-det-campo"><label for="det-canal">Canal da conversa</label><select id="det-canal"><option value="">+ Canal</option><option>Instagram</option><option>WhatsApp</option><option>E-mail</option></select></div>
+          <div class="crm-det-campo"><label for="det-etapa">Etapa</label><select id="det-etapa"></select></div>
+        </div>
+        <div class="crm-det-linha">
+          <div class="crm-det-campo"><label for="det-ultimo">Último contato</label><input type="date" id="det-ultimo"></div>
+          <div class="crm-det-campo"><label for="det-proximo">Próximo contato</label><input type="date" id="det-proximo"></div>
+          <div class="crm-det-campo"><label for="det-valor">Valor potencial (R$)</label><input type="number" id="det-valor" min="0" step="1" placeholder="0"></div>
+        </div>
+        <div class="crm-rot crm-det-sec">Perguntas do projeto · <span id="det-perg-cont">0/4</span></div>
+        <div class="crm-det-linha crm-det-linha4" id="det-perguntas"></div>
+        <div class="crm-rot crm-det-sec">Anotações</div>
+        <textarea id="det-obs" class="crm-det-obs" rows="3" placeholder="O que vocês conversaram, combinados, detalhes da marca..."></textarea>
 
-    <div class="painel-titulo-linha painel-titulo-linha-compacta" style="margin-top:6px;">
-      <div class="painel-titulo">Propostas ligadas</div>
-      <button type="button" class="botao botao-secundario" id="botao-nova-proposta-lead">+ Nova proposta</button>
-    </div>
-    <div id="lead-detalhe-propostas" style="margin-bottom:18px;"></div>
+        <details class="crm-det-mais">
+          <summary>Mais detalhes <span>contato, redes e de onde a marca chegou</span></summary>
+          <div class="crm-det-linha">
+            <div class="crm-det-campo"><label for="det-email">E-mail</label><input type="email" id="det-email"></div>
+            <div class="crm-det-campo"><label for="det-telefone">WhatsApp</label><input type="text" id="det-telefone"></div>
+            <div class="crm-det-campo"><label for="det-cargo">Cargo</label><input type="text" id="det-cargo"></div>
+          </div>
+          <div class="crm-det-linha">
+            <div class="crm-det-campo"><label for="det-instagram">Instagram</label><input type="text" id="det-instagram"></div>
+            <div class="crm-det-campo"><label for="det-site">Site</label><input type="text" id="det-site"></div>
+            <div class="crm-det-campo"><label for="det-seguidores">Seguidores</label><input type="text" id="det-seguidores"></div>
+          </div>
+          <div class="crm-det-linha">
+            <div class="crm-det-campo"><label for="det-nicho">Nicho</label><input type="text" id="det-nicho" list="det-nichos"><datalist id="det-nichos"></datalist></div>
+            <div class="crm-det-campo"><label for="det-origem">Origem</label><select id="det-origem"></select></div>
+            <div class="crm-det-campo"><label for="det-prioridade">Prioridade</label><select id="det-prioridade"><option value="alta">Alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select></div>
+          </div>
+          <div class="crm-det-linha">
+            <div class="crm-det-campo"><label for="det-nome">Nome da marca</label><input type="text" id="det-nome"></div>
+            <div class="crm-det-campo" style="grid-column: span 2;"><label for="det-tags">Tags (separe por vírgula)</label><input type="text" id="det-tags"></div>
+          </div>
+          <p class="crm-det-entrou" id="det-entrou"></p>
+        </details>
 
-    <div class="painel-titulo-linha painel-titulo-linha-compacta">
-      <div class="painel-titulo">Timeline</div>
-    </div>
-    <div style="display:flex;gap:8px;margin-bottom:12px;">
-      <select id="atividade-tipo" class="campo-busca" style="min-width:150px;">
-        <option value="observação">Observação</option>
-        <option value="ligação">Ligação</option>
-        <option value="whatsapp">WhatsApp</option>
-        <option value="e-mail">E-mail</option>
-        <option value="instagram">Instagram</option>
-        <option value="reunião">Reunião</option>
-        <option value="proposta enviada">Proposta enviada</option>
-        <option value="follow-up">Follow-up</option>
-      </select>
-      <input type="text" id="atividade-descricao" class="campo-busca" placeholder="O que aconteceu?" style="flex:1;">
-      <button type="button" class="botao botao-principal" id="botao-add-atividade">+ Adicionar</button>
-    </div>
-    <div id="lead-detalhe-timeline"></div>
+        <details class="crm-det-mais">
+          <summary>Propostas ligadas <span id="det-prop-cont"></span></summary>
+          <button type="button" class="crm-link" id="botao-nova-proposta-lead">+ Nova proposta</button>
+          <div id="lead-detalhe-propostas"></div>
+        </details>
 
-    <div class="modal-acoes">
-      <div class="modal-acoes-direita">
-        <button type="button" class="botao botao-secundario" data-fechar-modal>Fechar</button>
+        <details class="crm-det-mais">
+          <summary>Histórico <span id="det-hist-cont"></span></summary>
+          <div style="display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap;">
+            <select id="atividade-tipo" class="campo-busca" style="min-width:140px;">
+              <option value="observação">Observação</option>
+              <option value="ligação">Ligação</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="e-mail">E-mail</option>
+              <option value="instagram">Instagram</option>
+              <option value="reunião">Reunião</option>
+              <option value="proposta enviada">Proposta enviada</option>
+              <option value="follow-up">Follow-up</option>
+            </select>
+            <input type="text" id="atividade-descricao" class="campo-busca" placeholder="O que aconteceu?" style="flex:1;min-width:160px;">
+            <button type="button" class="botao botao-secundario" id="botao-add-atividade">+ Adicionar</button>
+          </div>
+          <div id="lead-detalhe-timeline"></div>
+        </details>
+      </form>
+    </div>
+    <div class="crm-det-rodape">
+      <button type="button" class="crm-det-excluir" id="det-excluir">Excluir</button>
+      <div class="crm-det-rodape-dir">
+        <button type="button" class="botao botao-secundario" data-fechar-modal>Cancelar</button>
+        <button type="button" class="botao crm-det-salvar" id="det-salvar">Salvar</button>
       </div>
     </div>
   </div>
@@ -5456,29 +5548,9 @@
     if (!lead) return;
     leadDetalheAtualId = lead.id;
     document.getElementById("lead-detalhe-titulo").textContent = lead.marca;
-    const cor = CORES_ESTAGIO_LEAD[etapaDoLead(lead.situacao)] || "cinza";
     await carregarEstadoCrm();
     renderMotorDoLead(lead);
-    const linhasInfo = [
-      ["Etapa", '<span class="pill" style="background:var(--fundo-' + cor + ');color:var(--' + cor + ')">' + escH(etapaDoLead(lead.situacao)) + "</span>"],
-      ["Contato", lead.contato_nome ? escaparAtributo(lead.contato_nome) + (lead.cargo ? " · " + escaparAtributo(lead.cargo) : "") : "—"],
-      ["E-mail", lead.email ? escaparAtributo(lead.email) : "—"],
-      ["WhatsApp", lead.telefone ? escaparAtributo(lead.telefone) : "—"],
-      ["Instagram", lead.instagram ? escaparAtributo(lead.instagram) : "—"],
-      ["Seguidores", lead.seguidores ? escaparAtributo(lead.seguidores) : "—"],
-      ["Site", lead.site ? siteLinkHtml(lead.site) : "—"],
-      ["Nicho", lead.nicho ? escaparAtributo(lead.nicho) : "—"],
-      ["Origem", lead.origem ? escaparAtributo(lead.origem) : "—"],
-      ["Prioridade", lead.prioridade === "alta" ? "Alta" : lead.prioridade === "baixa" ? "Baixa" : "Média"],
-      ["Valor potencial", lead.valor_potencial ? formatarMoeda(lead.valor_potencial) : "—"],
-      ["Próximo follow-up", lead.proximo_contato ? formatarData(lead.proximo_contato) : "—"]
-    ];
-    document.getElementById("lead-detalhe-info").innerHTML =
-      linhasInfo.map(([rotulo, valor]) =>
-        '<div class="lead-info-item"><span class="lead-info-rot">' + rotulo + '</span><span class="lead-info-val">' + valor + "</span></div>"
-      ).join("") +
-      (lead.obs ? '<div class="lead-info-item largo"><span class="lead-info-rot">Obs</span><span class="lead-info-val">' + escaparAtributo(lead.obs) + "</span></div>" : "");
-
+    preencherFormDetalheLead(lead);
     document.getElementById("atividade-descricao").value = "";
     const [atividades, campanhasDoLead] = await Promise.all([
       consultarSeguro("atividades", sb.from("atividades").select("*").eq("marca_id", lead.id).order("data", { ascending: false })),
@@ -5488,10 +5560,90 @@
     listaCampanhasDoLead = campanhasDoLead;
     renderTimelineLead();
     renderPropostasDoLead();
+    modalLeadDetalhe.querySelectorAll(".crm-det-mais").forEach(d => d.open = false);
     modalLeadDetalhe.hidden = false;
   }
-  document.getElementById("botao-editar-lead-detalhe").addEventListener("click", () => {
-    abrirModalMarca(listaMarcas.find(m => m.id === leadDetalheAtualId));
+
+  // Lado direito do detalhe: campos editáveis direto, salvos no botão Salvar.
+  let detalheLeadSujo = false;
+  const valorCampoDet = (id) => document.getElementById(id).value.trim();
+  function preencherFormDetalheLead(lead) {
+    const st = estadoDoLead(lead);
+    const etapa = etapaDoLead(lead.situacao);
+    document.getElementById("lead-detalhe-etapa-rot").textContent = etapa;
+    document.getElementById("det-etapa").innerHTML = ESTAGIOS_LEAD.map(e => "<option>" + e + "</option>").join("");
+    document.getElementById("det-origem").innerHTML = document.getElementById("marca-origem").innerHTML;
+    document.getElementById("det-nichos").innerHTML = todosNichosLead().map(n => '<option value="' + escH(n) + '">').join("");
+    const v = (id, valor) => { document.getElementById(id).value = valor == null ? "" : valor; };
+    v("det-contato", lead.contato_nome); v("det-canal", st.canal || ""); v("det-etapa", etapa);
+    v("det-ultimo", lead.ultimo_contato); v("det-proximo", lead.proximo_contato); v("det-valor", lead.valor_potencial);
+    v("det-obs", lead.obs); v("det-email", lead.email); v("det-telefone", lead.telefone); v("det-cargo", lead.cargo);
+    v("det-instagram", lead.instagram); v("det-site", lead.site); v("det-seguidores", lead.seguidores);
+    v("det-nome", lead.marca); v("det-tags", Array.isArray(lead.tags) ? lead.tags.join(", ") : "");
+    v("det-nicho", lead.nicho); v("det-origem", lead.origem || "Instagram"); v("det-prioridade", lead.prioridade || "media");
+    const perg = st.perguntas || {};
+    document.getElementById("det-perguntas").innerHTML = PERGUNTAS_PROJETO_CRM.map(p =>
+      '<div class="crm-det-campo"><label>' + escH(p.rot) + '</label><input type="text" data-det-pergunta="' + p.k + '" value="' + escH(perg[p.k] || "") + '" placeholder="' + escH(p.ph) + '"></div>').join("");
+    atualizarContPerguntasDet();
+    document.getElementById("det-entrou").textContent = lead.created_at ? "Entrou no painel em " + formatarData(String(lead.created_at).slice(0, 10)) + (lead.origem ? " · veio por " + lead.origem : "") : "";
+    detalheLeadSujo = false;
+  }
+  function atualizarContPerguntasDet() {
+    const n = [...document.querySelectorAll("[data-det-pergunta]")].filter(i => i.value.trim()).length;
+    document.getElementById("det-perg-cont").textContent = n + "/4";
+  }
+  document.getElementById("form-lead-detalhe").addEventListener("input", (evento) => {
+    detalheLeadSujo = true;
+    if (evento.target.matches("[data-det-pergunta]")) atualizarContPerguntasDet();
+  });
+  document.getElementById("form-lead-detalhe").addEventListener("submit", (evento) => evento.preventDefault());
+  document.getElementById("det-salvar").addEventListener("click", async () => {
+    const lead = listaMarcas.find(m => m.id === leadDetalheAtualId);
+    if (!lead) return;
+    const botao = document.getElementById("det-salvar");
+    botao.disabled = true;
+    const etapaAntes = etapaDoLead(lead.situacao);
+    const registro = {
+      marca: valorCampoDet("det-nome") || lead.marca,
+      tags: valorCampoDet("det-tags") ? valorCampoDet("det-tags").split(",").map(t => t.trim()).filter(Boolean) : [],
+      contato_nome: valorCampoDet("det-contato") || null,
+      situacao: document.getElementById("det-etapa").value,
+      ultimo_contato: valorCampoDet("det-ultimo") || null,
+      proximo_contato: valorCampoDet("det-proximo") || null,
+      valor_potencial: valorCampoDet("det-valor") ? Number(valorCampoDet("det-valor")) : null,
+      obs: valorCampoDet("det-obs") || null,
+      email: valorCampoDet("det-email") || null,
+      telefone: valorCampoDet("det-telefone") || null,
+      cargo: valorCampoDet("det-cargo") || null,
+      instagram: valorCampoDet("det-instagram") || null,
+      site: valorCampoDet("det-site") || null,
+      nicho: valorCampoDet("det-nicho") || null,
+      origem: document.getElementById("det-origem").value,
+      prioridade: document.getElementById("det-prioridade").value
+    };
+    const seguidores = valorCampoDet("det-seguidores") || null;
+    if (seguidores !== (lead.seguidores || null)) registro.seguidores = seguidores;
+    const { error } = await sb.from("marcas").update(registro).eq("id", lead.id);
+    botao.disabled = false;
+    if (error) { alert("Não consegui salvar: " + error.message); return; }
+    Object.assign(lead, registro);
+    const st = estadoDoLead(lead); delete st.derivado;
+    st.canal = document.getElementById("det-canal").value || null;
+    st.perguntas = {};
+    document.querySelectorAll("[data-det-pergunta]").forEach(i => { if (i.value.trim()) st.perguntas[i.dataset.detPergunta] = i.value.trim(); });
+    await salvarEstadoCrm(lead.id, st);
+    detalheLeadSujo = false;
+    modalLeadDetalhe.hidden = true;
+    if (etapaAntes !== registro.situacao) await aoMudarEtapaLeadCrm(lead, registro.situacao);
+    else aposMudancaCrm();
+    if (typeof mostrarToastFav === "function") mostrarToastFav("Salvo ✓");
+  });
+  document.getElementById("det-excluir").addEventListener("click", async () => {
+    const lead = listaMarcas.find(m => m.id === leadDetalheAtualId);
+    if (!lead || !confirm("Apagar " + lead.marca + " da sua base? As atividades e o vínculo com propostas também somem.")) return;
+    await salvarSeguro("marcas", sb.from("marcas").delete().eq("id", lead.id));
+    modalLeadDetalhe.hidden = true;
+    carregarMarcas();
   });
   document.getElementById("botao-nova-proposta-lead").addEventListener("click", () => {
     const lead = listaMarcas.find(m => m.id === leadDetalheAtualId);
@@ -5500,6 +5652,7 @@
   });
   function renderPropostasDoLead() {
     const alvo = document.getElementById("lead-detalhe-propostas");
+    document.getElementById("det-prop-cont").textContent = listaCampanhasDoLead.length ? "(" + listaCampanhasDoLead.length + ")" : "";
     if (listaCampanhasDoLead.length === 0) { alvo.innerHTML = '<p class="texto-vazio">Nenhuma proposta ligada ainda.</p>'; return; }
     alvo.innerHTML = listaCampanhasDoLead.map(c =>
       '<div class="comentario-producao"><strong>' + escaparAtributo(c.campanha) + "</strong> — " + formatarMoeda(c.valor) + " · " + escaparAtributo(c.status) +
@@ -5508,6 +5661,7 @@
   }
   function renderTimelineLead() {
     const alvo = document.getElementById("lead-detalhe-timeline");
+    document.getElementById("det-hist-cont").textContent = listaAtividadesLead.length ? "(" + listaAtividadesLead.length + ")" : "";
     if (listaAtividadesLead.length === 0) { alvo.innerHTML = '<p class="texto-vazio">Nenhuma atividade registrada ainda.</p>'; return; }
     alvo.innerHTML = listaAtividadesLead.map(a =>
       '<div class="comentario-producao"><strong>' + formatarDataHora(a.data) + "</strong> — " + (TIPOS_ATIVIDADE_LEGIVEL[a.tipo] || "") + " " + escaparAtributo(a.tipo) +
@@ -5757,7 +5911,8 @@
   function aposMudancaCrm() {
     if (listaMarcas.length) { renderCartoesLeadsResumo(); renderFunilLeads(); renderFollowupsLeads(); renderLeadsAtual(); }
     if (leadDetalheAtualId && !modalLeadDetalhe.hidden) {
-      const l = listaMarcas.find(m => m.id === leadDetalheAtualId); if (l) renderMotorDoLead(l);
+      const l = listaMarcas.find(m => m.id === leadDetalheAtualId);
+      if (l) { renderMotorDoLead(l); if (!detalheLeadSujo) preencherFormDetalheLead(l); }
     }
     if (document.getElementById("aba-dashboard").classList.contains("ativa")) carregarDashboard();
   }
@@ -5797,7 +5952,7 @@
   async function iniciarSequenciaCrm(lead, seqId, opcoes) {
     opcoes = opcoes || {};
     const atual = estadoDoLead(lead);
-    const st = { seq: seqId, passo: 0, inicio: opcoes.inicio || null, enviados: atual.enviados || [], produto: atual.produto, ideia: atual.ideia, referencia: atual.referencia, perguntas: atual.perguntas || {} };
+    const st = { seq: seqId, passo: 0, inicio: opcoes.inicio || null, enviados: atual.enviados || [], produto: atual.produto, ideia: atual.ideia, referencia: atual.referencia, perguntas: atual.perguntas || {}, canal: atual.canal || null };
     const campos = {};
     const seq = seqId ? SEQUENCIAS_CRM[seqId] : null;
     if (!seq) { st.seq = null; campos.proximo_contato = null; }
@@ -6035,33 +6190,29 @@
     const st = estadoDoLead(lead);
     const pa = passoAtualCrm(lead);
     const opcoesSeq = '<option value="">Sem sequência</option>' + ORDEM_SEQUENCIAS_CRM.map(id => '<option value="' + id + '"' + (st.seq === id ? " selected" : "") + ">" + escH(SEQUENCIAS_CRM[id].nome) + "</option>").join("");
+    const etapa = etapaDoLead(lead.situacao);
     let passosHtml = "";
     if (pa) {
-      passosHtml = '<ol class="crm-lista-passos">' + pa.seq.passos.map((p, i) => {
+      passosHtml = '<ol class="crm-det-passos">' + pa.seq.passos.map((p, i) => {
         const enviado = (st.enviados || []).slice().reverse().find(e => e.seq === pa.seqId && e.passo === i);
         const classe = i < pa.i ? "feito" : i === pa.i ? "atual" : "";
-        const dataTxt = i < pa.i ? (enviado ? "enviado " + formatarData(enviado.data) : "feito") :
-          i === pa.i ? (lead.proximo_contato ? formatarData(lead.proximo_contato) : "quando você quiser") :
-          (p.d ? p.d + " dia" + (p.d > 1 ? "s" : "") + " úte" + (p.d > 1 ? "is" : "il") + (pa.seq.contaDoEnvioDaProposta ? " depois da proposta" : " depois da 1ª mensagem") : "");
-        return '<li class="' + classe + '"><span class="crm-passo-nome">' + escH(p.t) + '</span><span class="crm-passo-data">' + dataTxt + "</span></li>";
+        const sub = i < pa.i ? (enviado ? "Enviado em " + formatarData(enviado.data) : "Feito") :
+          i === pa.i ? (lead.proximo_contato ? formatarDataCurtaCrm(lead.proximo_contato) : (i === 0 ? "Primeira mensagem" : "Quando você quiser")) :
+          (p.d ? p.d + " dia" + (p.d > 1 ? "s" : "") + " úte" + (p.d > 1 ? "is" : "il") + (pa.seq.contaDoEnvioDaProposta ? " depois da proposta" : " depois da primeira mensagem") : "");
+        return '<li class="' + classe + '"><span class="crm-det-num">' + (i < pa.i ? "✓" : i + 1) + '</span><div><strong>' + escH(p.t) + "</strong><small>" + sub + "</small></div></li>";
       }).join("") + "</ol>";
     } else {
-      passosHtml = '<p class="texto-vazio" style="padding:4px 0;">Sem sequência agora. Escolha uma acima pra o motor te lembrar dos próximos passos.</p>';
+      passosHtml = '<p class="crm-det-vazio">Sem sequência agora. Escolha uma acima pro motor te lembrar dos próximos passos.</p>';
     }
-    const etapa = etapaDoLead(lead.situacao);
-    const mostraPerguntas = etapa === "Qualificação" || etapa === "Proposta enviada" || etapa === "Negociação" || st.seq === "entender";
-    const perg = st.perguntas || {};
     alvo.innerHTML =
-      '<div class="crm-motor-topo"><div><div class="crm-rot">Sequência</div><select class="campo-busca" id="crm-det-seq">' + opcoesSeq + "</select></div>" +
-      (pa ? '<div class="crm-motor-proximo"><div class="crm-rot">Próximo passo</div><strong>' + escH(pa.passo.t) + "</strong></div>" : "") + "</div>" +
+      '<div class="crm-det-seq"><span class="crm-rot">Sequência ·</span><select id="crm-det-seq">' + opcoesSeq + "</select></div>" +
+      '<div class="crm-det-proximo">' + (pa ? "Próximo passo: " + escH(pa.passo.t.charAt(0).toLowerCase() + pa.passo.t.slice(1)) : etapa === "Fechado" ? "Fechou 🎉" : etapa === "Perdido" ? "Oportunidade perdida" : "Nenhum passo agendado") + "</div>" +
       passosHtml +
-      '<div class="crm-motor-acoes">' +
-        (pa ? '<button type="button" class="botao botao-principal" id="crm-det-ver">Ver mensagem</button><button type="button" class="botao botao-secundario" id="crm-det-enviei">Já enviei ✓</button>' : "") +
-        '<button type="button" class="botao botao-secundario" id="crm-det-respondeu">A marca respondeu</button>' +
-        (etapa !== "Proposta enviada" && etapa !== "Fechado" ? '<button type="button" class="botao botao-secundario" id="crm-det-proposta">Enviei a proposta</button>' : "") +
-      "</div>" +
-      (mostraPerguntas ? '<div class="crm-rot" style="margin-top:14px;">Perguntas do projeto · ' + perguntasRespondidas(st) + " de 4</div>" +
-        '<div class="crm-perguntas">' + PERGUNTAS_PROJETO_CRM.map(p => '<div class="campo-form"><label>' + p.rot + '</label><input type="text" data-crm-pergunta="' + p.k + '" value="' + escH(perg[p.k] || "") + '" placeholder="' + escH(p.ph) + '"></div>').join("") + "</div>" : "");
+      '<div class="crm-det-acoes">' +
+        (pa ? '<button type="button" class="crm-det-ver" id="crm-det-ver">Ver mensagem</button><button type="button" class="crm-det-txt" id="crm-det-enviei">Já enviei</button>' : "") +
+        '<button type="button" class="crm-det-txt" id="crm-det-respondeu">A marca respondeu</button>' +
+        (etapa !== "Proposta enviada" && etapa !== "Fechado" && etapa !== "Perdido" ? '<button type="button" class="crm-det-txt" id="crm-det-proposta">Enviei a proposta</button>' : "") +
+      "</div>";
     const sel = document.getElementById("crm-det-seq");
     sel.addEventListener("change", async () => {
       await iniciarSequenciaCrm(lead, sel.value || null, { agendarHoje: !!sel.value && !lead.proximo_contato });
@@ -6071,14 +6222,6 @@
     const bEnv = document.getElementById("crm-det-enviei"); if (bEnv) bEnv.addEventListener("click", () => jaEnveiCrm(lead, null));
     document.getElementById("crm-det-respondeu").addEventListener("click", () => { modalLeadDetalhe.hidden = true; abrirRespostaCrm(lead); });
     const bProp = document.getElementById("crm-det-proposta"); if (bProp) bProp.addEventListener("click", () => enviouPropostaCrm(lead));
-    let timerPerg = null;
-    alvo.querySelectorAll("[data-crm-pergunta]").forEach(inp => inp.addEventListener("input", () => {
-      const s = estadoDoLead(lead); delete s.derivado;
-      s.perguntas = Object.assign({}, s.perguntas || {}, { [inp.dataset.crmPergunta]: inp.value.trim() });
-      estadoCrm[lead.id] = s;
-      clearTimeout(timerPerg);
-      timerPerg = setTimeout(() => { salvarEstadoCrm(lead.id, s); renderLeadsAtual(); }, 600);
-    }));
   }
 
   // ---- Card do quadro no formato "próximo passo" ----
