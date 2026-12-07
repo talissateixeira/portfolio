@@ -2101,6 +2101,18 @@
   .crm-perguntas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
   @media (max-width: 640px) { .crm-perguntas { grid-template-columns: 1fr 1fr; } }
 
+  .prosp-faltam { font-size: 0.84rem; background: var(--fundo-laranja); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; line-height: 1.5; }
+  .prosp-faltam[hidden], #modal-prosp-ideias [hidden] { display: none !important; }
+  .prosp-faltam .link-acao { font-weight: 600; }
+  .prosp-ideia-item { border: 1px solid var(--borda); border-radius: var(--raio); padding: 12px 14px; margin-bottom: 10px; }
+  .prosp-ideia-item.ok { border-color: var(--sucesso); }
+  .prosp-ideia-topo { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 8px; }
+  .prosp-ideia-topo strong { font-size: 0.92rem; }
+  .prosp-ideia-topo span { font-size: 0.76rem; color: var(--texto-suave); }
+  .prosp-ideia-item .campo-form { margin-bottom: 8px; }
+  .prosp-ideia-item textarea { width: 100%; border: 1px solid var(--borda); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 0.86rem; resize: vertical; background: var(--branco); color: var(--preto); }
+  #prosp-ideias-conteudo { max-height: 58vh; overflow-y: auto; padding-right: 4px; }
+  .prosp-ideias-filtro { display: flex; gap: 8px; margin: -4px 0 14px; flex-wrap: wrap; }
   .prosp-sel-vazio { font-size: 0.84rem; color: var(--texto-suave); margin: -4px 0 8px; }
 
   .crm-seqs-msg-titulo { font-size: 1.05rem; margin: 18px 0 4px; }
@@ -2505,6 +2517,7 @@
             <p class="prosp-origem-nota">Os e-mails vêm da sua aba <strong>Leads</strong>.</p>
             <select id="prosp-destino" class="campo-busca prosp-campo" aria-label="Mandar para"></select>
             <p class="prosp-contagem" id="prosp-contagem">—</p>
+            <p class="prosp-faltam" id="prosp-faltam" hidden></p>
             <p class="prosp-sel-vazio" id="prosp-sel-vazio" hidden>Nenhuma marca selecionada ainda. <button type="button" class="link-acao" id="prosp-ir-selecionar">Selecionar na aba Leads</button></p>
             <label class="prosp-check-linha"><input type="checkbox" id="prosp-pular-recebidos" checked> Pular quem já recebeu este mesmo assunto</label>
             <label class="prosp-check-linha"><input type="checkbox" id="prosp-follow-up"> É follow-up: incluir quem teve contato nos últimos 30 dias</label>
@@ -2530,12 +2543,12 @@
             <input type="text" id="prosp-assunto" class="campo-busca prosp-campo" placeholder="Ex: Ideia de vídeo pra {{marca}}">
 
             <div id="prosp-modo-texto">
-              <div class="prosp-rot">Texto <span>use {{contato}} e {{marca}} onde quiser o nome</span></div>
+              <div class="prosp-rot">Texto <span>{{contato}} e {{marca}} = nome · {{produto}}, {{ideia}} e {{referencia}} = o que você preencheu em cada marca</span></div>
               <textarea id="prosp-corpo-texto" class="prosp-campo" rows="10" placeholder="Oi, {{contato}}! Sou a Talissa, criadora de conteúdo UGC..."></textarea>
             </div>
 
             <div id="prosp-modo-html" hidden>
-              <div class="prosp-rot">HTML do e-mail <span>{{contato}} e {{marca}} funcionam aqui também</span></div>
+              <div class="prosp-rot">HTML do e-mail <span>{{contato}}, {{marca}}, {{produto}}, {{ideia}} e {{referencia}} funcionam aqui também</span></div>
               <textarea id="prosp-corpo-html" rows="12" class="prosp-codigo prosp-campo" placeholder="&lt;div&gt;...&lt;/div&gt;"></textarea>
               <button type="button" class="botao botao-secundario" id="prosp-modelo-pronto">Começar do modelo pronto</button>
               <p class="prosp-aviso-sair" id="prosp-aviso-sair-html" hidden>Atenção: seu HTML não tem o rodapé do SAIR. É recomendado manter.</p>
@@ -3290,6 +3303,20 @@
     <p style="font-size:0.8rem;color:var(--texto-suave);margin:-8px 0 16px;">Copie o texto ou abra o Gmail já preenchido. Ao marcar como enviada, a marca sai da fila.</p>
     <div id="prosp-fila-conteudo"></div>
     <div class="modal-acoes"><div class="modal-acoes-direita"><button type="button" class="botao botao-secundario" data-fechar-modal>Fechar</button></div></div>
+  </div>
+</div>
+
+<!-- ===================== MODAL PREENCHER IDEIAS (Prospecção) ===================== -->
+<div class="modal-fundo" id="modal-prosp-ideias" hidden>
+  <div class="modal-caixa" style="max-width:680px;">
+    <h3 class="modal-titulo" id="prosp-ideias-titulo">Ideias de cada marca</h3>
+    <p style="font-size:0.8rem;color:var(--texto-suave);margin:-8px 0 12px;">O que você escrever aqui entra no lugar de {{produto}}, {{ideia}} e {{referencia}} no e-mail daquela marca. Salva sozinho. É o mesmo campo do “Ver mensagem” da aba Leads.</p>
+    <div class="prosp-ideias-filtro">
+      <button type="button" class="prosp-modo-btn ativo" data-prosp-ideias-filtro="faltam">Só as que faltam</button>
+      <button type="button" class="prosp-modo-btn" data-prosp-ideias-filtro="todas">Todas da lista</button>
+    </div>
+    <div id="prosp-ideias-conteudo"></div>
+    <div class="modal-acoes"><div class="modal-acoes-direita"><button type="button" class="botao botao-principal" id="prosp-ideias-fechar">Pronto</button></div></div>
   </div>
 </div>
 
@@ -10017,11 +10044,36 @@
     const n = (marca.contato_nome || "").trim().split(/\s+/)[0];
     return n || ("time da " + (marca.marca || "marca"));
   }
+  // ---- O que é de cada marca: produto, ideia de vídeo e referência ----
+  // Ficam salvos no estado do CRM de cada lead (os mesmos campos do "Ver mensagem").
+  const CAMPOS_MARCA_PROSP = ["produto", "ideia", "referencia"];
+  const ROTULOS_CAMPOS_PROSP = { produto: "Produto", ideia: "Ideia de vídeo", referencia: "Link da referência" };
+  const VAZIO_CAMPOS_PROSP = { produto: "os produtos de vocês", ideia: "[IDEIA DE VÍDEO]", referencia: "[LINK DA REFERÊNCIA]" };
+  function valorCampoProsp(m, k) {
+    if (!m || !m.id) return "";
+    const st = estadoDoLead(m);
+    return String(k === "produto" ? (st.produto || (st.perguntas || {}).produto || "") : (st[k] || "")).trim();
+  }
+  // Quais desses campos o e-mail escrito usa (assunto + corpo).
+  function camposDaMarcaNoTextoProsp() {
+    const t = (document.getElementById("prosp-assunto").value || "") + " " + (modoEscrita === "html" ? document.getElementById("prosp-corpo-html").value : document.getElementById("prosp-corpo-texto").value);
+    return CAMPOS_MARCA_PROSP.filter(k => t.indexOf("{{" + k + "}}") > -1);
+  }
+  // Produto vazio vira genérico; ideia e referência vazias tiram a marca do disparo.
+  function faltaCampoProsp(m) {
+    return camposDaMarcaNoTextoProsp().filter(k => k !== "produto" && !valorCampoProsp(m, k));
+  }
+  function valorOuVazioProsp(m, k) { return valorCampoProsp(m, k) || VAZIO_CAMPOS_PROSP[k]; }
   function aplicarVariaveisTexto(txt, marca) {
-    return (txt || "").replace(/\{\{nome\}\}/g, primeiroNome(marca.marca || "")).replace(/\{\{marca\}\}/g, marca.marca || "").replace(/\{\{contato\}\}/g, contatoProsp(marca));
+    return (txt || "").replace(/\{\{nome\}\}/g, primeiroNome(marca.marca || "")).replace(/\{\{marca\}\}/g, marca.marca || "").replace(/\{\{contato\}\}/g, contatoProsp(marca))
+      .replace(/\{\{(produto|ideia|referencia)\}\}/g, (x, k) => valorOuVazioProsp(marca, k));
   }
   function aplicarVariaveis(html, marca) {
-    return (html || "").replace(/\{\{nome\}\}/g, escaparHtmlEmail(primeiroNome(marca.marca || ""))).replace(/\{\{marca\}\}/g, escaparHtmlEmail(marca.marca || "")).replace(/\{\{contato\}\}/g, escaparHtmlEmail(contatoProsp(marca)));
+    return (html || "").replace(/\{\{nome\}\}/g, escaparHtmlEmail(primeiroNome(marca.marca || ""))).replace(/\{\{marca\}\}/g, escaparHtmlEmail(marca.marca || "")).replace(/\{\{contato\}\}/g, escaparHtmlEmail(contatoProsp(marca)))
+      .replace(/\{\{(produto|ideia|referencia)\}\}/g, (x, k) => {
+        const v = valorOuVazioProsp(marca, k);
+        return /^https?:\/\/\S+$/.test(v) ? '<a href="' + escaparHtmlEmail(v) + '" style="color:#5C7564;">' + escaparHtmlEmail(v) + "</a>" : escaparHtmlEmail(v).replace(/\n/g, "<br>");
+      });
   }
   // Foto redonda de assinatura (quando há um link de foto).
   function assinaturaFotoHtml(fotoLink) {
@@ -10147,7 +10199,8 @@
     const comEmail = destinatariosProsp().length;
     const semEmail = base.length - base.filter(temEmailLead).length;
     const recentes = document.getElementById("prosp-follow-up").checked || modo.indexOf("fu:") === 0 ? 0 : base.filter(m => temEmailLead(m) && contatoRecenteProsp(m)).length;
-    alvo.textContent = comEmail + " marca(s) vão receber" + (semEmail > 0 ? " · " + semEmail + " sem e-mail ficaram de fora" : "") +
+    const semIdeia = destinatariosProsp().filter(m => faltaCampoProsp(m).length).length;
+    alvo.textContent = (comEmail - semIdeia) + " marca(s) vão receber" + (semEmail > 0 ? " · " + semEmail + " sem e-mail ficaram de fora" : "") +
       (recentes > 0 ? " · " + recentes + " com contato nos últimos 30 dias ficaram de fora" : "");
     document.getElementById("prosp-sel-vazio").hidden = !(modo === "selecionadas" && !listaMarcas.some(m => m.selecionada));
     popularPreviaMarcaProsp();
@@ -10168,7 +10221,78 @@
     sel.innerHTML = lista.length ? lista.map(m => '<option value="' + m.id + '">' + escH(m.marca || m.email) + "</option>").join("") : '<option value="">Marca Exemplo</option>';
     if (anterior && lista.some(m => m.id === anterior)) sel.value = anterior;
   }
+  // Aviso "X marcas sem ideia" + botão pra preencher (só aparece se o texto usa {{ideia}}/{{produto}}/{{referencia}}).
+  function atualizarFaltamProsp() {
+    const el = document.getElementById("prosp-faltam");
+    if (!el) return;
+    const modo = document.getElementById("prosp-destino").value;
+    const campos = camposDaMarcaNoTextoProsp();
+    if (modo === "eu" || !campos.length) { el.hidden = true; return; }
+    const lista = destinatariosProsp();
+    const faltam = lista.filter(m => faltaCampoProsp(m).length).length;
+    const nomes = campos.map(k => ROTULOS_CAMPOS_PROSP[k].toLowerCase()).join(", ");
+    el.hidden = false;
+    el.innerHTML = faltam
+      ? "<strong>" + faltam + " de " + lista.length + " marca(s) ainda sem " + escH(campos.filter(k => k !== "produto").map(k => ROTULOS_CAMPOS_PROSP[k].toLowerCase()).join(" / ")) + ".</strong> Elas ficam de fora do disparo até você preencher. " +
+        '<button type="button" class="link-acao" id="prosp-abrir-ideias">✍️ Preencher agora</button>'
+      : "✓ Todas as " + lista.length + " marcas têm " + escH(nomes) + " preenchido. " + '<button type="button" class="link-acao" id="prosp-abrir-ideias">Revisar</button>';
+    document.getElementById("prosp-abrir-ideias").addEventListener("click", () => abrirIdeiasProsp(faltam ? "faltam" : "todas"));
+  }
+  let filtroIdeiasProsp = "faltam";
+  function abrirIdeiasProsp(filtro) {
+    filtroIdeiasProsp = filtro || "faltam";
+    document.querySelectorAll("[data-prosp-ideias-filtro]").forEach(x => x.classList.toggle("ativo", x.dataset.prospIdeiasFiltro === filtroIdeiasProsp));
+    renderIdeiasProsp();
+    document.getElementById("modal-prosp-ideias").hidden = false;
+  }
+  function renderIdeiasProsp() {
+    const usados = camposDaMarcaNoTextoProsp();
+    const campos = usados.length ? usados : CAMPOS_MARCA_PROSP;
+    let lista = destinatariosProsp().filter(m => m.id);
+    const faltamN = lista.filter(m => faltaCampoProsp(m).length).length;
+    if (filtroIdeiasProsp === "faltam") lista = lista.filter(m => faltaCampoProsp(m).length);
+    document.getElementById("prosp-ideias-titulo").textContent = "Ideias de cada marca · " + (faltamN ? faltamN + " faltando" : "tudo preenchido ✓");
+    const cont = document.getElementById("prosp-ideias-conteudo");
+    if (!lista.length) { cont.innerHTML = '<p class="texto-vazio">' + (filtroIdeiasProsp === "faltam" ? "Nenhuma marca faltando. Pode disparar 🎉" : "Nenhuma marca nessa lista.") + "</p>"; return; }
+    cont.innerHTML = lista.slice(0, 200).map(m => {
+      const sub = [m.instagram ? "@" + (handleInstagramLead(m.instagram) || m.instagram.trim().replace(/^@/, "")) : "", m.nicho || ""].filter(Boolean).join(" · ");
+      return '<div class="prosp-ideia-item' + (faltaCampoProsp(m).length ? "" : " ok") + '" data-ideia-lead="' + m.id + '">' +
+        '<div class="prosp-ideia-topo"><strong>' + escH(m.marca || m.email) + "</strong><span>" + escH(sub) + "</span></div>" +
+        campos.map(k => '<div class="campo-form"><label>' + ROTULOS_CAMPOS_PROSP[k] + (k === "produto" ? ' <span style="font-weight:400;color:var(--texto-suave)">(vazio = “os produtos de vocês”)</span>' : "") + "</label>" +
+          (k === "ideia"
+            ? '<textarea rows="2" data-ideia-campo="ideia" placeholder="Ex: um vídeo mostrando a rotina de manhã com o sérum, antes e depois em 15s">' + escH(valorCampoProsp(m, k)) + "</textarea>"
+            : '<input type="text" class="campo-busca" data-ideia-campo="' + k + '" value="' + escH(valorCampoProsp(m, k)) + '" placeholder="' + (k === "produto" ? "Ex: o sérum de vitamina C" : "https://...") + '">') +
+          "</div>").join("") +
+        "</div>";
+    }).join("") + (lista.length > 200 ? '<p class="texto-vazio">Mostrando as primeiras 200.</p>' : "");
+  }
+  const timersIdeiasProsp = {};
+  document.getElementById("prosp-ideias-conteudo").addEventListener("input", (evento) => {
+    const campo = evento.target.dataset.ideiaCampo; if (!campo) return;
+    const caixa = evento.target.closest("[data-ideia-lead]");
+    const lead = listaMarcas.find(m => m.id === caixa.dataset.ideiaLead); if (!lead) return;
+    const st = estadoDoLead(lead); delete st.derivado;
+    st[campo] = evento.target.value.trim();
+    estadoCrm[lead.id] = st;
+    caixa.classList.toggle("ok", !faltaCampoProsp(lead).length);
+    clearTimeout(timersIdeiasProsp[lead.id]);
+    timersIdeiasProsp[lead.id] = setTimeout(() => salvarEstadoCrm(lead.id, estadoCrm[lead.id]), 600);
+  });
+  document.querySelectorAll("[data-prosp-ideias-filtro]").forEach(b => b.addEventListener("click", () => abrirIdeiasProsp(b.dataset.prospIdeiasFiltro)));
+  async function fecharIdeiasProsp() {
+    // Salva o que ainda estava esperando o timer.
+    const pendentes = Object.keys(timersIdeiasProsp);
+    pendentes.forEach(id => clearTimeout(timersIdeiasProsp[id]));
+    await Promise.all(pendentes.map(id => { delete timersIdeiasProsp[id]; return estadoCrm[id] ? salvarEstadoCrm(id, estadoCrm[id]) : null; }));
+    document.getElementById("modal-prosp-ideias").hidden = true;
+    popularPreviaMarcaProsp();
+    updateContagemDestino();
+  }
+  document.getElementById("prosp-ideias-fechar").addEventListener("click", fecharIdeiasProsp);
+  document.getElementById("modal-prosp-ideias").addEventListener("click", (evento) => { if (evento.target.id === "modal-prosp-ideias") fecharIdeiasProsp(); });
+
   function updatePreview() {
+    atualizarFaltamProsp();
     const exemplo = marcaDaPreviaProsp();
     const assunto = document.getElementById("prosp-assunto").value.trim();
     document.getElementById("prosp-previa-assunto").textContent = aplicarVariaveisTexto(assunto, exemplo) || "(assunto do e-mail)";
@@ -10273,8 +10397,8 @@
     } else {
       const m = prospModelosSoltos.find(x => "msg:" + x.id === v); texto = m ? m.corpo : "";
     }
-    // No e-mail em massa, o que é de cada marca vira genérico ou colchete pra você preencher.
-    texto = substituirMeusDados(texto.replace(/\{\{produto\}\}/g, "os produtos de vocês").replace(/\{\{ideia\}\}/g, "[IDEIA DE VÍDEO]").replace(/\{\{referencia\}\}/g, "[LINK DA REFERÊNCIA]").replace(/\[MARCA\]/g, "{{marca}}").replace(/\[NOME\]/g, "{{contato}}"));
+    // {{produto}}, {{ideia}} e {{referencia}} ficam: cada marca recebe o que está salvo nela.
+    texto = substituirMeusDados(texto.replace(/\[MARCA\]/g, "{{marca}}").replace(/\[NOME\]/g, "{{contato}}"));
     const p = separarAssunto(texto);
     const temTexto = document.getElementById("prosp-corpo-texto").value.trim();
     if (temTexto && !confirm("Trocar o texto que está escrito pelo modelo?")) { evento.target.value = ""; prospModeloRef = null; return; }
@@ -10343,7 +10467,12 @@
     const html = getHtmlBase();
     if (metodoEnvio === "rascunho") { abrirFilaRascunho([{ marca: "Marca Exemplo", email: MEU_EMAIL }], assunto); return; }
     let r;
-    try { r = await chamarEnviarEmails([{ email: MEU_EMAIL, nome: "Talissa", marca: "Marca Exemplo" }], assunto, html); }
+    // Texto com ideia por marca: o teste chega exatamente como vai pra marca escolhida na prévia.
+    const ex = camposDaMarcaNoTextoProsp().length ? marcaDaPreviaProsp() : null;
+    try {
+      r = ex ? await chamarEnviarEmails([{ email: MEU_EMAIL, nome: "Talissa", marca: ex.marca || "", contato: contatoProsp(ex) }], "(teste " + (ex.marca || "") + ") " + aplicarVariaveisTexto(assunto, ex), aplicarVariaveis(html, ex))
+             : await chamarEnviarEmails([{ email: MEU_EMAIL, nome: "Talissa", marca: "Marca Exemplo" }], assunto, html);
+    }
     catch (e) { alert("Não consegui enviar o teste: " + e.message + "\n\nSe o Resend ainda não foi configurado, use o modo Rascunho (Gmail)."); return; }
     if (r.erro) { alert("Não consegui enviar o teste: " + r.erro); return; }
     alert("Teste enviado pra " + MEU_EMAIL + "! Abra seu e-mail (de preferência no celular) e confira se ficou do jeito que você quer.");
@@ -10371,8 +10500,25 @@
         const frescos = await sb.from("email_envios").select("email,assunto,status").eq("status", "ok");
         if (!frescos.error && Array.isArray(frescos.data)) listaEnvios = frescos.data;
       } catch (e) { /* se falhar, usa o que já tinha carregado */ }
-      const jaReceberam = new Set(listaEnvios.filter(e => e.status === "ok" && (e.assunto || "") === assunto).map(e => (e.email || "").toLowerCase()));
-      destinatarios = destinatarios.filter(m => !jaReceberam.has((m.email || "").toLowerCase()));
+      const recebeu = new Set(listaEnvios.filter(e => e.status === "ok").map(e => (e.email || "").toLowerCase() + "|" + (e.assunto || "")));
+      destinatarios = destinatarios.filter(m => {
+        const e = (m.email || "").toLowerCase();
+        return !recebeu.has(e + "|" + assunto) && !recebeu.has(e + "|" + aplicarVariaveisTexto(assunto, m));
+      });
+    }
+    // Ideia por marca: quem não tem ideia/referência preenchida fica de fora.
+    const porMarca = camposDaMarcaNoTextoProsp().length > 0;
+    if (porMarca) {
+      const semIdeia = destinatarios.filter(m => faltaCampoProsp(m).length);
+      if (semIdeia.length) {
+        const nomes = semIdeia.slice(0, 8).map(m => "• " + (m.marca || m.email)).join("\n") + (semIdeia.length > 8 ? "\n... e mais " + (semIdeia.length - 8) : "");
+        if (destinatarios.length === semIdeia.length) {
+          if (confirm("Nenhuma marca da lista tem a ideia preenchida ainda. Quer preencher agora?")) abrirIdeiasProsp("faltam");
+          return;
+        }
+        if (!confirm(semIdeia.length + " marca(s) estão sem a ideia preenchida e NÃO vão receber agora:\n\n" + nomes + "\n\nSeguir com as outras " + (destinatarios.length - semIdeia.length) + "? (Se preferir preencher antes, clique em Cancelar.)")) { abrirIdeiasProsp("faltam"); return; }
+        destinatarios = destinatarios.filter(m => !faltaCampoProsp(m).length);
+      }
     }
     if (destinatarios.length === 0) { alert("Não sobrou ninguém pra enviar (todos já receberam este assunto, estão no descadastro ou tiveram contato nos últimos 30 dias)."); return; }
     const textoAtual = document.getElementById(modoEscrita === "html" ? "prosp-corpo-html" : "prosp-corpo-texto").value + " " + assunto;
@@ -10391,8 +10537,25 @@
     document.getElementById("prosp-disparar").disabled = true;
 
     let enviados = 0, falhas = 0, pulados = 0, cotaAcabou = false, erroFatal = "";
+    const confirmados = [];   // por marca: só quem saiu de verdade
     const lotes = [];
     for (let i = 0; i < destinatarios.length; i += 100) lotes.push(destinatarios.slice(i, i + 100));
+    if (porMarca) {
+      // Cada marca tem o seu texto: monta aqui e manda um por um (a função do Supabase não precisa mudar).
+      for (let i = 0; i < destinatarios.length; i++) {
+        const m = destinatarios[i];
+        let r;
+        try { r = await chamarEnviarEmails([{ email: m.email, nome: primeiroNome(m.marca), marca: m.marca || "", contato: contatoProsp(m) }], aplicarVariaveisTexto(assunto, m), aplicarVariaveis(html, m)); }
+        catch (e) { erroFatal = e.message; break; }
+        if (r.erro) { erroFatal = r.erro; break; }
+        enviados += r.enviados || 0; falhas += r.falhas || 0; pulados += r.pulados || 0;
+        if (r.enviados) confirmados.push(m);
+        fill.style.width = Math.round((i + 1) / destinatarios.length * 100) + "%";
+        txt.textContent = (i + 1) + " de " + destinatarios.length + " · " + (m.marca || m.email);
+        if (r.cotaAcabou) { cotaAcabou = true; break; }
+      }
+      lotes.length = 0;
+    }
     for (let li = 0; li < lotes.length; li++) {
       const payload = lotes[li].map(m => ({ email: m.email, nome: primeiroNome(m.marca), marca: m.marca || "", contato: contatoProsp(m) }));
       let r;
@@ -10406,11 +10569,20 @@
       if (r.cotaAcabou) { cotaAcabou = true; break; }
     }
 
+    if (porMarca) {
+      const ok = confirmados.filter(m => m.id);
+      if (ok.length) {
+        await salvarSeguro("marcas", sb.from("marcas").update({ enviado_em: hojeISO() }).in("id", ok.map(m => m.id)));
+        ok.forEach(m => { m.enviado_em = hojeISO(); });
+        await registrarEnvioEmailNoMotor(ok, prospModeloRef);
+      }
+    } else {
     const idsEnviados = destinatarios.filter(m => m.id).map(m => m.id);
     if (idsEnviados.length) {
       await salvarSeguro("marcas", sb.from("marcas").update({ enviado_em: hojeISO() }).in("id", idsEnviados));
       destinatarios.forEach(m => { if (m.id) m.enviado_em = hojeISO(); });
       if (enviados > 0 && !erroFatal && !cotaAcabou) await registrarEnvioEmailNoMotor(destinatarios.filter(m => m.id), prospModeloRef);
+    }
     }
 
     resultado.hidden = false;
