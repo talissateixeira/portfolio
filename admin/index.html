@@ -6341,12 +6341,32 @@
     if (!n || CONTATOS_GENERICOS.test(n)) return "";
     return n;
   }
-  function contatoDoLead(lead) {
-    return nomeContatoValido(lead) || ((lead && lead.marca) ? "pessoal da " + lead.marca : "pessoal");
+  // Nome curto da marca: a coluna "Nome" da planilha quando ela também tem "Empresa"
+  // (ex.: Empresa "Nazca Cosméticos", Nome "Nazca"). Fica no estado do CRM (nome_curto).
+  // Pra quem foi importado antes disso, vale o contato_nome quando ele é o começo
+  // do nome da empresa ("Nazca" em "Nazca Cosméticos").
+  function normNomeCrm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  function nomeCurtoDaMarca(lead) {
+    if (!lead) return "";
+    const st = lead.id ? estadoCrm[lead.id] : null;
+    if (st && String(st.nome_curto || "").trim()) return String(st.nome_curto).trim();
+    const c = normNomeCrm(lead.contato_nome), m = normNomeCrm(lead.marca);
+    if (c && m && c !== m && m.indexOf(c + " ") === 0) return String(lead.contato_nome).trim();
+    return "";
+  }
+  // {{marca}} nos e-mails: o nome curto, se tiver; senão o nome da empresa.
+  function marcaParaEmail(lead) { return nomeCurtoDaMarca(lead) || (lead && lead.marca) || ""; }
+  function contatoDoLead(lead, usarNomeCurto) {
+    // O nome curto da marca não é nome de pessoa (nada de "Oi, Nazca!").
+    const curto = nomeCurtoDaMarca(lead);
+    const pessoa = curto && normNomeCrm(curto) === normNomeCrm(lead && lead.contato_nome) ? "" : nomeContatoValido(lead);
+    const nomeMarca = usarNomeCurto ? marcaParaEmail(lead) : (lead && lead.marca);
+    return pessoa || (nomeMarca ? "pessoal da " + nomeMarca : "pessoal");
   }
   function preencherMensagemCrm(texto, lead, st) {
+    const porEmail = !!(st && st.seq === "email");   // sequência de e-mail usa o nome curto da marca
     const v = {
-      contato: contatoDoLead(lead), marca: lead.marca || "[MARCA]", nicho: lead.nicho || "[NICHO]",
+      contato: contatoDoLead(lead, porEmail), marca: (porEmail ? marcaParaEmail(lead) : lead.marca) || "[MARCA]", nicho: lead.nicho || "[NICHO]",
       produto: st.produto || (st.perguntas && st.perguntas.produto) || "[PRODUTO]",
       ideia: st.ideia || "[IDEIA DE VÍDEO]", referencia: st.referencia || "[LINK DA REFERÊNCIA]",
       campanha: (st.pos && st.pos.campanha) || "[CAMPANHA]",
@@ -7889,8 +7909,10 @@
     }
     // Tem "Empresa"/"Marca" E "Nome"? Então o Nome é a pessoa de contato, não a marca.
     const cabecalhos = linhas[linhaCabecalho].map(normalizarCabecalhoCSV);
+    // E esse Nome (curto) também vira o {{marca}} dos e-mails ("Nazca" em vez de "Nazca Cosméticos").
+    let colNomeCurto = -1;
     if (cabecalhos.some((h, col) => indices[col] === "marca" && h !== "nome")) {
-      cabecalhos.forEach((h, col) => { if (h === "nome") indices[col] = "contato_nome"; });
+      cabecalhos.forEach((h, col) => { if (h === "nome") { indices[col] = "contato_nome"; if (colNomeCurto === -1) colNomeCurto = col; } });
     }
     const ehEmail = v => /^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[a-z]{2,}$/i.test(v);
     // Monta um registro por linha com SÓ os campos preenchidos da planilha.
@@ -7910,6 +7932,10 @@
         if (campo === "contato_nome" && valor && !nomeContatoValido({ contato_nome: valor, marca: campos.marca || "" })) return;
         if (valor) campos[campo] = valor;
       });
+      if (campos.marca && colNomeCurto > -1) {
+        const curto = (linhas[i][colNomeCurto] || "").trim();
+        if (curto && curto.toLowerCase() !== campos.marca.trim().toLowerCase()) campos._nomeCurto = curto;
+      }
       if (campos.marca) registros.push(campos);
     }
     if (registros.length === 0) { alert("Não achei nenhuma linha com o nome da marca preenchido."); return; }
@@ -7919,7 +7945,11 @@
     const nomeNorm = s => (s || "").trim().toLowerCase();
     // A "Abertura"/"Ideia de vídeo" não é coluna da tabela marcas: guarda à parte e vai pro motor do CRM.
     const ideiaPorNome = new Map();
-    registros.forEach(r => { if (r._ideia) ideiaPorNome.set(nomeNorm(r.marca), r._ideia); delete r._ideia; });
+    const nomeCurtoPorNome = new Map();
+    registros.forEach(r => {
+      if (r._ideia) ideiaPorNome.set(nomeNorm(r.marca), r._ideia); delete r._ideia;
+      if (r._nomeCurto) nomeCurtoPorNome.set(nomeNorm(r.marca), r._nomeCurto); delete r._nomeCurto;
+    });
     const jaExistem = new Map();
     (listaMarcas || []).forEach(m => jaExistem.set(nomeNorm(m.marca), m));
     const novos = [], atualizacoes = [];
@@ -7965,25 +7995,29 @@
     if (erroMsg) { alert("Deu um problema na importação: " + erroMsg); return; }
     // Grava a ideia de cada marca no estado do CRM (o mesmo campo do "Ver mensagem").
     let ideiasSalvas = 0, foramProEmail = 0;
-    if (ideiaPorNome.size) {
+    if (ideiaPorNome.size || nomeCurtoPorNome.size) {
       await carregarEstadoCrm();
       const porNome = new Map();
       (listaMarcas || []).concat(inseridos).forEach(m => porNome.set(nomeNorm(m.marca), m));
       const linhasEstado = [], proEmail = [];
-      ideiaPorNome.forEach((ideia, nome) => {
+      let comIdeia = 0;
+      new Set([...ideiaPorNome.keys(), ...nomeCurtoPorNome.keys()]).forEach(nome => {
         const lead = porNome.get(nome); if (!lead || !lead.id) return;
         const st = estadoDoLead(lead);
-        st.ideia = ideia;
+        if (nomeCurtoPorNome.has(nome)) st.nome_curto = nomeCurtoPorNome.get(nome);
+        if (ideiaPorNome.has(nome)) { st.ideia = ideiaPorNome.get(nome); comIdeia++; }
         // Com e-mail + Abertura e ainda não abordada: já entra em "Prospectar por e-mail", passo 1.
         if (prontaPraSeqEmail(lead, st)) { st.seq = "email"; st.passo = 0; st.inicio = null; proEmail.push(lead); }
         delete st.derivado;
         estadoCrm[lead.id] = st;
         linhasEstado.push({ chave: "crm_lead_" + lead.id, valor: JSON.stringify(st), updated_at: new Date().toISOString() });
       });
+      let salvouTudo = true;
       for (let i = 0; i < linhasEstado.length; i += 200) {
         const ok = await salvarSeguro("configuracoes", sb.from("configuracoes").upsert(linhasEstado.slice(i, i + 200)).select());
-        if (ok) ideiasSalvas += Math.min(200, linhasEstado.length - i);
+        if (!ok) salvouTudo = false;
       }
+      if (salvouTudo) ideiasSalvas = comIdeia;
       // Agenda o EM-1 pra hoje, pra aparecer direto na Prospecção.
       for (let i = 0; i < proEmail.length; i += 200) {
         const lote = proEmail.slice(i, i + 200);
@@ -10193,7 +10227,7 @@
   function primeiroNome(nomeMarca) {
     return (nomeMarca || "").trim().split(/\s+/)[0] || "";
   }
-  function contatoProsp(marca) { return contatoDoLead(marca); }
+  function contatoProsp(marca) { return contatoDoLead(marca, true); }
   // ---- O que é de cada marca: produto, ideia de vídeo e referência ----
   // Ficam salvos no estado do CRM de cada lead (os mesmos campos do "Ver mensagem").
   const CAMPOS_MARCA_PROSP = ["produto", "ideia", "referencia"];
@@ -10215,11 +10249,11 @@
   }
   function valorOuVazioProsp(m, k) { return valorCampoProsp(m, k) || VAZIO_CAMPOS_PROSP[k]; }
   function aplicarVariaveisTexto(txt, marca) {
-    return (txt || "").replace(/\{\{nome\}\}/g, primeiroNome(marca.marca || "")).replace(/\{\{marca\}\}/g, marca.marca || "").replace(/\{\{contato\}\}/g, contatoProsp(marca))
+    return (txt || "").replace(/\{\{nome\}\}/g, primeiroNome(marca.marca || "")).replace(/\{\{marca\}\}/g, marcaParaEmail(marca)).replace(/\{\{contato\}\}/g, contatoProsp(marca))
       .replace(/\{\{(produto|ideia|referencia)\}\}/g, (x, k) => valorOuVazioProsp(marca, k));
   }
   function aplicarVariaveis(html, marca) {
-    return (html || "").replace(/\{\{nome\}\}/g, escaparHtmlEmail(primeiroNome(marca.marca || ""))).replace(/\{\{marca\}\}/g, escaparHtmlEmail(marca.marca || "")).replace(/\{\{contato\}\}/g, escaparHtmlEmail(contatoProsp(marca)))
+    return (html || "").replace(/\{\{nome\}\}/g, escaparHtmlEmail(primeiroNome(marca.marca || ""))).replace(/\{\{marca\}\}/g, escaparHtmlEmail(marcaParaEmail(marca))).replace(/\{\{contato\}\}/g, escaparHtmlEmail(contatoProsp(marca)))
       .replace(/\{\{(produto|ideia|referencia)\}\}/g, (x, k) => {
         const v = valorOuVazioProsp(marca, k);
         return /^https?:\/\/\S+$/.test(v) ? '<a href="' + escaparHtmlEmail(v) + '" style="color:#5C7564;">' + escaparHtmlEmail(v) + "</a>" : escaparHtmlEmail(v).replace(/\n/g, "<br>");
