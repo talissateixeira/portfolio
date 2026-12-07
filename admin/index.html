@@ -2557,7 +2557,7 @@
             <details class="prosp-extras">
               <summary>Botão e foto da assinatura <span>opcional</span></summary>
               <div class="linha-form-2">
-                <div class="campo-form"><label>Texto do botão</label><input type="text" id="prosp-botao-texto" class="campo-busca" value="Ver meu portfólio" placeholder="Ex: Ver meu portfólio"></div>
+                <div class="campo-form"><label>Texto do botão</label><input type="text" id="prosp-botao-texto" class="campo-busca" value="" placeholder="Vazio = sem botão (ex.: Ver meu portfólio)"></div>
                 <div class="campo-form"><label>Link do botão</label><input type="text" id="prosp-botao-link" class="campo-busca" value="https://talissamuller.com" placeholder="https://talissamuller.com"></div>
               </div>
               <div class="campo-form"><label>Foto na assinatura (link)</label><input type="text" id="prosp-foto-link" class="campo-busca" placeholder="https://talissamuller.com/foto-email.jpg"></div>
@@ -10548,6 +10548,7 @@
     }
 
     popularDestinos();
+    await carregarAssinaturaProsp();
     await popularModelosProsp();
     const destinoSel = document.getElementById("prosp-destino");
     if (destinoSel.value.indexOf("fu:email:") === 0 && !document.getElementById("prosp-modelo").value && !document.getElementById("prosp-corpo-texto").value.trim()) {
@@ -10810,6 +10811,26 @@
   ["prosp-assunto", "prosp-corpo-texto", "prosp-corpo-html", "prosp-botao-texto", "prosp-botao-link", "prosp-foto-link"].forEach(id => {
     const el = document.getElementById(id); if (el) el.addEventListener("input", updatePreview);
   });
+  // ---- Botão e foto da assinatura: o painel lembra o que ela deixou da última vez ----
+  // Salvo no banco (configuracoes, chave prosp_assinatura) pra valer no Mac e no iPhone.
+  // Texto do botão vazio = e-mail sem botão.
+  const CAMPOS_ASSINATURA_PROSP = { texto: "prosp-botao-texto", link: "prosp-botao-link", foto: "prosp-foto-link" };
+  let assinaturaProspMexida = false, timerAssinaturaProsp = null;
+  async function carregarAssinaturaProsp() {
+    const { data, error } = await sb.from("configuracoes").select("valor").eq("chave", "prosp_assinatura").maybeSingle();
+    if (error || !data || assinaturaProspMexida) return;   // nunca salvo (ou ela já começou a digitar): fica como está
+    let v = {}; try { v = JSON.parse(data.valor) || {}; } catch (e) { return; }
+    Object.keys(CAMPOS_ASSINATURA_PROSP).forEach(k => { if (typeof v[k] === "string") document.getElementById(CAMPOS_ASSINATURA_PROSP[k]).value = v[k]; });
+    updatePreview();
+  }
+  function salvarAssinaturaProsp() {
+    const v = {}; Object.keys(CAMPOS_ASSINATURA_PROSP).forEach(k => { v[k] = document.getElementById(CAMPOS_ASSINATURA_PROSP[k]).value.trim(); });
+    sb.from("configuracoes").upsert({ chave: "prosp_assinatura", valor: JSON.stringify(v), updated_at: new Date().toISOString() }).then(() => {});
+  }
+  Object.values(CAMPOS_ASSINATURA_PROSP).forEach(id => document.getElementById(id).addEventListener("input", () => {
+    assinaturaProspMexida = true;
+    clearTimeout(timerAssinaturaProsp); timerAssinaturaProsp = setTimeout(salvarAssinaturaProsp, 600);
+  }));
   document.querySelectorAll("[data-prosp-modo]").forEach(b => b.addEventListener("click", () => {
     modoEscrita = b.dataset.prospModo;
     document.querySelectorAll("[data-prosp-modo]").forEach(x => x.classList.toggle("ativo", x === b));
