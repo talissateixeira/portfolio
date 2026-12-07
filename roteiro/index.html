@@ -294,6 +294,10 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
 .ent-resposta .btn { flex: 0 1 220px; }
 .ent-resposta textarea { display: block; width: 100%; min-height: 110px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 14px; background: var(--cinza); font-size: .95rem; resize: vertical; }
 .visor { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.86); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.ent-drive-video { width: min(100%, 360px); aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: var(--cinza); }
+.ent-drive-pasta { width: 100%; height: 480px; border-radius: 18px; overflow: hidden; border: 1px solid var(--linha, #e5e5e5); background: #fff; }
+.ent-drive-video iframe, .ent-drive-pasta iframe { display: block; width: 100%; height: 100%; border: 0; }
+.visor iframe { width: min(92vw, 48vh); aspect-ratio: 9 / 16; border: 0; border-radius: 14px; background: #000; }
 .visor video, .visor img { max-width: 100%; max-height: 86vh; border-radius: 14px; background: #000; }
 .visor button { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; font-size: 1.3rem; cursor: pointer; }
 
@@ -730,6 +734,16 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
     if (/\.(jpe?g|png|webp|gif|heic)$/.test(u)) return "imagem";
     return "arquivo";
   }
+  // Link do Drive: arquivo vira player (/preview), pasta vira grade (embeddedfolderview).
+  // Só funciona se o link estiver como "Qualquer pessoa com o link".
+  function driveInfo(u) {
+    u = urlSegura(u); if (!/drive\.google\.com/i.test(u)) return null;
+    let m = u.match(/\/folders\/([\w-]+)/);
+    if (m) return { tipo: "pasta", id: m[1], src: "https://drive.google.com/embeddedfolderview?id=" + m[1] + "#grid" };
+    m = u.match(/\/file\/d\/([\w-]+)/) || u.match(/[?&]id=([\w-]+)/);
+    if (m) return { tipo: "arquivo", id: m[1], src: "https://drive.google.com/file/d/" + m[1] + "/preview", thumb: "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w600" };
+    return null;
+  }
   function urlBaixar(a) {
     const u = urlSegura(a.url);
     if (/\/storage\/v1\/object\/public\//.test(u)) return u + (u.includes("?") ? "&" : "?") + "download=" + encodeURIComponent(txt(a.nome) || "arquivo");
@@ -760,12 +774,18 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
     }
     const cards = arquivos.map((a, i) => {
       const tipo = tipoArquivo(a), u = urlSegura(a.url), nome = txt(a.nome) || ("Arquivo " + (i + 1));
-      const quadro = tipo === "video" ? `<video src="${esc(u)}#t=0.1" muted playsinline preload="metadata"></video><span class="play"></span>`
+      const dv = driveInfo(u);
+      const quadro = dv && dv.tipo === "arquivo" ? `<img src="${esc(dv.thumb)}" alt="${esc(nome)}" loading="lazy" onerror="this.remove()"><span class="play"></span>`
+        : tipo === "video" ? `<video src="${esc(u)}#t=0.1" muted playsinline preload="metadata"></video><span class="play"></span>`
         : tipo === "imagem" ? `<img src="${esc(u)}" alt="${esc(nome)}" loading="lazy">` : `<span class="doc">Arquivo</span>`;
       return `<div class="ent-arq"><div class="quadro" data-ver="${i}">${quadro}</div><div class="nome" title="${esc(nome)}">${esc(nome)}</div>
-        <div class="acoes"><button type="button" class="btn-pill" data-ver="${i}">${tipo === "video" ? "Assistir" : tipo === "imagem" ? "Ver" : "Abrir"}</button><a class="btn-pill" href="${esc(urlBaixar(a))}" download="${esc(nome)}" target="_blank" rel="noopener">Baixar</a></div></div>`;
+        <div class="acoes"><button type="button" class="btn-pill" data-ver="${i}">${tipo === "video" || (dv && dv.tipo === "arquivo") ? "Assistir" : tipo === "imagem" ? "Ver" : "Abrir"}</button><a class="btn-pill" href="${esc(urlBaixar(a))}" download="${esc(nome)}" target="_blank" rel="noopener">Baixar</a></div></div>`;
     }).join("");
     const drive = urlSegura(e.drive_url);
+    const dDrive = driveInfo(drive);
+    const embutido = !dDrive ? "" : dDrive.tipo === "arquivo"
+      ? `<div class="ent-drive-video"><iframe src="${esc(dDrive.src)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Vídeo da entrega"></iframe></div>`
+      : `<div class="ent-drive-pasta"><iframe src="${esc(dDrive.src)}" loading="lazy" title="Pasta da entrega"></iframe></div>`;
     const legenda = txt(e.legenda) || txt(r.sugestao_legenda);
     const respondido = !!resp || !!txt(e.aprovado_em);
     area.innerHTML = `<div class="ent">
@@ -773,9 +793,9 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
         <h1>${esc(txt(e.titulo) || r.titulo || "Seu vídeo")}</h1>
         <p class="ent-sub">${esc([txt(r.marca), txt(r.subtitulo)].filter(Boolean).join(" · "))}</p></section>
       ${aviso}
-      <section class="ent-secao"><div class="ent-cab"><div><h3>Arquivos da entrega</h3><p>${arquivos.length ? "Assista aqui ou baixe cada arquivo." : "Os arquivos estão na pasta do Drive."}</p></div>
+      <section class="ent-secao"><div class="ent-cab"><div><h3>Arquivos da entrega</h3><p>${arquivos.length || dDrive ? "Assista aqui ou baixe cada arquivo." : "Os arquivos estão na pasta do Drive."}</p></div>
         ${drive ? `<a class="btn-pill escuro" href="${esc(drive)}" target="_blank" rel="noopener">Abrir no Drive ↗</a>` : ""}</div>
-        ${arquivos.length ? `<div class="ent-arquivos">${cards}</div>` : ""}</section>
+        ${arquivos.length ? `<div class="ent-arquivos">${cards}</div>` : embutido}</section>
       <div class="ent-duas">
         ${pedirData ? `<section class="ent-col"><h3>Data da postagem</h3><p>Os dias em verde estão livres na minha agenda.</p><div class="cal" id="cal"></div><p class="cal-escolha" id="cal-escolha"></p></section>` : "<div></div>"}
         ${legenda ? `<section class="ent-col"><h3>Legenda</h3><p>Vai no perfil da marca.</p><div class="legenda-box" id="legenda-txt">${esc(legenda)}</div><button type="button" class="btn-pill" id="copiar-legenda" style="margin-top:10px">Copiar legenda</button></section>` : ""}
@@ -845,7 +865,13 @@ h2 { font-size: clamp(1.6rem, 4.6vw, 2.2rem); font-weight: 700; letter-spacing: 
     const ver = e.target.closest("[data-ver]");
     if (ver) {
       const a = (area._arquivos || [])[Number(ver.dataset.ver)]; if (!a) return;
-      const tipo = tipoArquivo(a), u = urlSegura(a.url);
+      const tipo = tipoArquivo(a), u = urlSegura(a.url), dv = driveInfo(u);
+      if (dv && dv.tipo === "arquivo") {
+        const vz = document.createElement("div"); vz.className = "visor";
+        vz.innerHTML = `<iframe src="${esc(dv.src)}" allow="autoplay; fullscreen" allowfullscreen></iframe><button type="button" aria-label="Fechar">×</button>`;
+        vz.addEventListener("click", (ev) => { if (ev.target === vz || ev.target.tagName === "BUTTON") vz.remove(); });
+        document.body.appendChild(vz); return;
+      }
       if (tipo === "arquivo") { window.open(u, "_blank", "noopener"); return; }
       const visor = document.createElement("div");
       visor.className = "visor";
