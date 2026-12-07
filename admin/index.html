@@ -6143,7 +6143,7 @@
       "Oi! Vou deixar vocês em paz 😊 Se um dia quiserem conteúdo UGC, é só me chamar por aqui ou pelo {{meu_link}}. Obrigada!"
     ],
     email: [
-      "Assunto: Ideia de vídeo pra {{marca}}\n\nOi, {{contato}}! Tudo bem?\n\nSou a {{meu_nome}}, criadora de conteúdo UGC. Pensei numa ideia de vídeo com {{produto}} pra {{marca}}: {{ideia}}\n\nSão vídeos com cara de cliente real, feitos pra anúncio e pro perfil de vocês. Meu portfólio: {{meu_link}}\n\nSe fizer sentido, te mando a ideia completa e os valores.\n\nUm beijo,\n{{meu_nome}}\n{{meu_instagram}} · {{meu_telefone}}",
+      "Assunto: Ideia de vídeo para a {{marca}}\n\nOi, pessoal da {{marca}}, tudo bem?\n\n{{ideia}}\n\nEu sou a Talissa, de Santa Catarina. Crio vídeos e fotos pra marcas mostrarem o produto do jeito que uma cliente de verdade mostraria, com roteiro, gravação e edição, prontos pro Instagram, pro TikTok ou pra anúncio. Antes disso, passei seis anos cuidando do comercial de um estúdio, então eu monto cada vídeo pensando em venda.\n\nJá gravei pra marcas como Beyoung, Mare Beauty, Miallegra e Coala, e um dos meus vídeos orgânicos passou de 300 mil visualizações. O portfólio está aqui: talissamuller.com\n\nFaz sentido eu te mandar o mídia kit com os formatos e valores?\n\nSe não for o momento, é só responder \"agora não\" que eu não volto a escrever.\n\nUm abraço,\nTalissa Müller\ntalissamuller.com · @talissaamuller",
       "Assunto: Re: Ideia de vídeo pra {{marca}}\n\nOi, {{contato}}! Passando rapidinho pra saber se você conseguiu ver meu último e-mail e se a ideia faz sentido pra vocês.\n\nSe não for você quem cuida disso, me indica a pessoa certa? E se ficar mais fácil, a gente pode falar pelo WhatsApp: {{meu_telefone}}\n\nObrigada!\n{{meu_nome}}",
       "Assunto: Re: Ideia de vídeo pra {{marca}}\n\nOi, {{contato}}! Separei uma referência do formato que eu pensei pra vocês: {{referencia}}\n\nÉ o tipo de vídeo que prende nos primeiros segundos e funciona muito bem em anúncio. Quer que eu adapte pro {{produto}}?\n\n{{meu_nome}}",
       "Assunto: Re: Ideia de vídeo pra {{marca}}\n\nOi, {{contato}}! Esse é meu último e-mail por aqui, não quero lotar sua caixa 😊\n\nSe em algum momento vocês quiserem vídeos UGC, minha porta segue aberta: {{meu_link}}\n\nUm beijo,\n{{meu_nome}}"
@@ -6223,6 +6223,25 @@
     crmCarregado = true;
     await semearModelosCrm();
     await semearModelosPosVenda();
+    await atualizarModeloEm1();
+  }
+  // Uma vez só (flag crm_modelo_em1_v2): troca o texto salvo da 1ª mensagem por
+  // e-mail pelo modelo novo, com a ideia (coluna Abertura) como parágrafo próprio.
+  async function atualizarModeloEm1() {
+    const { data: flag, error } = await sb.from("configuracoes").select("valor").eq("chave", "crm_modelo_em1_v2").maybeSingle();
+    if (error || flag) return;
+    const cat = categoriaSeqCrm("email"), corpo = TEXTOS_PADRAO_CRM.email[0];
+    const linha = modelosCrm.find(m => m.categoria === cat && Number(m.ordem) === 0);
+    if (linha) {
+      const ok = await salvarSeguro("mensagens_modelos", sb.from("mensagens_modelos").update({ corpo: corpo }).eq("id", linha.id).select());
+      if (!ok) return;
+      linha.corpo = corpo;
+    } else {
+      const criados = await salvarSeguro("mensagens_modelos", sb.from("mensagens_modelos").insert([{ categoria: cat, titulo: SEQUENCIAS_CRM.email.passos[0].t, corpo: corpo, ordem: 0 }]).select());
+      if (!Array.isArray(criados)) return;
+      modelosCrm = modelosCrm.concat(criados);
+    }
+    await sb.from("configuracoes").upsert({ chave: "crm_modelo_em1_v2", valor: new Date().toISOString(), updated_at: new Date().toISOString() });
   }
   // Primeira vez: grava os textos padrão das sequências em mensagens_modelos
   // (só uma vez, flag crm_modelos_v1, pra não recriar o que ela apagar).
@@ -6294,9 +6313,19 @@
     const linha = modelosCrm.find(m => m.categoria === categoriaSeqCrm(seqId) && Number(m.ordem) === i);
     return linha ? linha.corpo : ((TEXTOS_PADRAO_CRM[seqId] || [])[i] || "");
   }
+  // Primeiro nome do contato, só se for nome de gente: vazio, só símbolo, e-mail,
+  // o próprio nome da marca ou "contato/sac/atendimento..." contam como sem nome.
+  const CONTATOS_GENERICOS = /^(contato|contatos|sac|atendimento|marketing|mkt|comercial|vendas|financeiro|equipe|time|pessoal|loja|suporte|adm|admin|administrativo|geral|info|oi|ola|olá|parcerias?|influencers?|imprensa|rh|-+|n\/?a|null|undefined)$/i;
+  function nomeContatoValido(lead) {
+    const bruto = String((lead && lead.contato_nome) || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
+    if (!bruto || bruto.indexOf("@") > -1 || !/\p{L}/u.test(bruto)) return "";
+    if (lead.marca && bruto.toLowerCase() === String(lead.marca).trim().toLowerCase()) return "";
+    const n = bruto.split(/\s+/)[0].replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "");
+    if (!n || CONTATOS_GENERICOS.test(n)) return "";
+    return n;
+  }
   function contatoDoLead(lead) {
-    const n = (lead.contato_nome || "").trim().split(/\s+/)[0];
-    return n || ("time da " + (lead.marca || "marca"));
+    return nomeContatoValido(lead) || ((lead && lead.marca) ? "pessoal da " + lead.marca : "pessoal");
   }
   function preencherMensagemCrm(texto, lead, st) {
     const v = {
@@ -6469,7 +6498,7 @@
     const usados = camposUsadosNoTexto(bruto);
     const rotulos = { produto: "Produto", ideia: "Ideia de vídeo", referencia: "Link da referência" };
     document.getElementById("crm-msg-campos").innerHTML =
-      '<div class="campo-form"><label>Nome do contato</label><input type="text" data-crm-campo="contato_nome" value="' + escH(lead.contato_nome || "") + '" placeholder="Vazio = “time da ' + escH(lead.marca || "") + '”"></div>' +
+      '<div class="campo-form"><label>Nome do contato</label><input type="text" data-crm-campo="contato_nome" value="' + escH(lead.contato_nome || "") + '" placeholder="Vazio = “pessoal da ' + escH(lead.marca || "") + '”"></div>' +
       usados.map(k => '<div class="campo-form"><label>' + rotulos[k] + '</label><input type="text" data-crm-campo="' + k + '" value="' + escH(k === "produto" ? (st.produto || (st.perguntas || {}).produto || "") : (st[k] || "")) + '"></div>').join("");
     const pronto = preencherMensagemCrm(bruto, lead, st);
     const partes = separarAssunto(pronto);
@@ -7219,7 +7248,7 @@
   function mensagemOrc(lead) {
     const o = orcAtual, c = calcularOrc(o), t = precificacao.tabela;
     const dir = direitoTabela(o.direito), exc = exclusTabela(o.exclusividade);
-    const contato = lead ? ((lead.contato_nome || "").trim().split(/\s+/)[0] || "") : "";
+    const contato = lead ? (nomeContatoValido(lead) || (lead.marca ? "pessoal da " + lead.marca : "")) : "";
     const marca = lead ? lead.marca : "[MARCA]";
     const itens = c.linhas.map(l => {
       const nome = itemTabela(l.item).nome;
@@ -7671,7 +7700,8 @@
     "site": "site", "website": "site",
     "instagram": "instagram", "insta": "instagram", "arroba": "instagram",
     "seguidores": "seguidores", "followers": "seguidores",
-    "email": "email", "e-mail": "email", "e mail": "email",
+    "email": "email", "e-mail": "email",
+    "abertura": "_ideia", "ideia": "_ideia", "ideia de video": "_ideia", "ideia do video": "_ideia",
     "whatsapp": "telefone", "telefone": "telefone", "tel": "telefone", "celular": "telefone", "fone": "telefone", "zap": "telefone",
     "contato": "contato_nome", "pessoa de contato": "contato_nome", "nome do contato": "contato_nome", "pessoa": "contato_nome",
     "nicho": "nicho",
@@ -7688,7 +7718,8 @@
   // A ORDEM importa: checa e-mail antes de contato, seguidores antes de
   // instagram, etc.
   function adivinharColunaCabecalho(h) {
-    if (/e-?mail/.test(h)) return "email";
+    // Coluna que só fala de e-mail (tipo_email, fonte_email...) NÃO é o e-mail: só "Email"/"E-mail" exatos.
+    if (/e-?mail/.test(h)) return null;
     if (/seguidor|follower/.test(h)) return "seguidores";
     if (/instagram|insta\b/.test(h) || h.includes("@")) return "instagram";
     if (/whats|zap|telefone|celular|\btel\b|\bfone\b/.test(h)) return "telefone";
@@ -7788,13 +7819,27 @@
       alert('Não encontrei a coluna do nome.\n\nA planilha precisa ter, no cabeçalho, uma coluna chamada "Nome" (ou "Empresa", "Marca" ou "Cliente").\n\nAs colunas que eu li na 1ª linha foram:\n' + colunasLidas);
       return;
     }
+    // Tem "Empresa"/"Marca" E "Nome"? Então o Nome é a pessoa de contato, não a marca.
+    const cabecalhos = linhas[linhaCabecalho].map(normalizarCabecalhoCSV);
+    if (cabecalhos.some((h, col) => indices[col] === "marca" && h !== "nome")) {
+      cabecalhos.forEach((h, col) => { if (h === "nome") indices[col] = "contato_nome"; });
+    }
+    const ehEmail = v => /^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[a-z]{2,}$/i.test(v);
     // Monta um registro por linha com SÓ os campos preenchidos da planilha.
+    // Se duas colunas caem no mesmo campo, vale a PRIMEIRA preenchida (a de trás não sobrescreve).
     const registros = [];
+    let emailsRecusados = 0;
     for (let i = linhaCabecalho + 1; i < linhas.length; i++) {
       const campos = {};
       indices.forEach((campo, col) => {
-        if (!campo) return;
-        const valor = (linhas[i][col] || "").trim();
+        if (!campo || campos[campo]) return;
+        let valor = (linhas[i][col] || "").trim();
+        if (campo === "email") {
+          valor = valor.replace(/^mailto:/i, "").trim();
+          if (valor && !ehEmail(valor)) { emailsRecusados++; return; }
+          valor = valor.toLowerCase();
+        }
+        if (campo === "contato_nome" && valor && !nomeContatoValido({ contato_nome: valor, marca: campos.marca || "" })) return;
         if (valor) campos[campo] = valor;
       });
       if (campos.marca) registros.push(campos);
@@ -7804,10 +7849,16 @@
     // Separa quem já existe (pelo nome da empresa) pra ATUALIZAR, de quem é
     // novo pra INSERIR — assim reimportar não cria duplicados, só completa.
     const nomeNorm = s => (s || "").trim().toLowerCase();
+    // A "Abertura"/"Ideia de vídeo" não é coluna da tabela marcas: guarda à parte e vai pro motor do CRM.
+    const ideiaPorNome = new Map();
+    registros.forEach(r => { if (r._ideia) ideiaPorNome.set(nomeNorm(r.marca), r._ideia); delete r._ideia; });
     const jaExistem = new Map();
     (listaMarcas || []).forEach(m => jaExistem.set(nomeNorm(m.marca), m));
     const novos = [], atualizacoes = [];
+    const vistosNaPlanilha = new Set();
     registros.forEach(r => {
+      if (vistosNaPlanilha.has(nomeNorm(r.marca))) return;   // marca repetida na planilha: fica a 1ª linha
+      vistosNaPlanilha.add(nomeNorm(r.marca));
       const existente = jaExistem.get(nomeNorm(r.marca));
       if (existente) {
         const campos = Object.assign({}, r);
@@ -7822,15 +7873,19 @@
     const partes = [];
     if (novos.length) partes.push(novos.length + (novos.length === 1 ? " novo lead" : " novos leads"));
     if (atualizacoes.length) partes.push(atualizacoes.length + (atualizacoes.length === 1 ? " já existente (vou completar)" : " já existentes (vou completar)"));
-    if (!confirm("Importar da planilha:\n• " + partes.join("\n• ") + "\n\nContinuar?")) return;
+    const extras = [];
+    if (ideiaPorNome.size) extras.push(ideiaPorNome.size + " com ideia de vídeo (coluna Abertura), que vai direto pro e-mail");
+    if (emailsRecusados) extras.push(emailsRecusados + " e-mail(s) ignorado(s) por não terem formato de e-mail (ex.: link de página)");
+    if (!confirm("Importar da planilha:\n• " + partes.join("\n• ") + (extras.length ? "\n\nAlém disso:\n• " + extras.join("\n• ") : "") + "\n\nContinuar?")) return;
 
     // Tenta de novo sem "seguidores" caso essa coluna ainda não exista no banco.
     const semSeg = obj => { const c = Object.assign({}, obj); delete c.seguidores; return c; };
     let erroMsg = null;
+    let inseridos = [];
     if (novos.length) {
-      let { error } = await sb.from("marcas").insert(novos);
-      if (error && /seguidores/i.test(error.message || "")) ({ error } = await sb.from("marcas").insert(novos.map(semSeg)));
-      if (error) erroMsg = error.message;
+      let { data, error } = await sb.from("marcas").insert(novos).select();
+      if (error && /seguidores/i.test(error.message || "")) ({ data, error } = await sb.from("marcas").insert(novos.map(semSeg)).select());
+      if (error) erroMsg = error.message; else inseridos = data || [];
     }
     for (const a of atualizacoes) {
       if (erroMsg) break;
@@ -7839,7 +7894,26 @@
       if (error) erroMsg = error.message;
     }
     if (erroMsg) { alert("Deu um problema na importação: " + erroMsg); return; }
-    alert("Prontinho! " + (partes.join(" e ")) + ". 🎉");
+    // Grava a ideia de cada marca no estado do CRM (o mesmo campo do "Ver mensagem").
+    let ideiasSalvas = 0;
+    if (ideiaPorNome.size) {
+      await carregarEstadoCrm();
+      const porNome = new Map();
+      (listaMarcas || []).concat(inseridos).forEach(m => porNome.set(nomeNorm(m.marca), m));
+      const linhasEstado = [];
+      ideiaPorNome.forEach((ideia, nome) => {
+        const lead = porNome.get(nome); if (!lead || !lead.id) return;
+        const st = estadoDoLead(lead); delete st.derivado;
+        st.ideia = ideia;
+        estadoCrm[lead.id] = st;
+        linhasEstado.push({ chave: "crm_lead_" + lead.id, valor: JSON.stringify(st), updated_at: new Date().toISOString() });
+      });
+      for (let i = 0; i < linhasEstado.length; i += 200) {
+        const ok = await salvarSeguro("configuracoes", sb.from("configuracoes").upsert(linhasEstado.slice(i, i + 200)).select());
+        if (ok) ideiasSalvas += Math.min(200, linhasEstado.length - i);
+      }
+    }
+    alert("Prontinho! " + (partes.join(" e ")) + "." + (ideiasSalvas ? "\n" + ideiasSalvas + " ideia(s) de vídeo já ficaram salvas em cada marca." : "") + (emailsRecusados ? "\n" + emailsRecusados + " e-mail(s) inválido(s) ficaram de fora." : "") + " 🎉");
     carregarMarcas();
   }
   document.getElementById("botao-importar-marcas").addEventListener("click", () => document.getElementById("arquivo-csv-marcas").click());
@@ -10040,10 +10114,7 @@
   function primeiroNome(nomeMarca) {
     return (nomeMarca || "").trim().split(/\s+/)[0] || "";
   }
-  function contatoProsp(marca) {
-    const n = (marca.contato_nome || "").trim().split(/\s+/)[0];
-    return n || ("time da " + (marca.marca || "marca"));
-  }
+  function contatoProsp(marca) { return contatoDoLead(marca); }
   // ---- O que é de cada marca: produto, ideia de vídeo e referência ----
   // Ficam salvos no estado do CRM de cada lead (os mesmos campos do "Ver mensagem").
   const CAMPOS_MARCA_PROSP = ["produto", "ideia", "referencia"];
