@@ -101,20 +101,6 @@ alter table roteiro_comentarios add column if not exists texto text;
 alter table roteiro_comentarios add column if not exists visto boolean not null default false;
 alter table roteiro_comentarios add column if not exists criado_em timestamptz not null default now();
 
--- Remove qualquer regra CHECK antiga herdada de uma tabela 'roteiros' de antes
--- (ex.: um status_check com valores diferentes). Os valores de status são
--- controlados pelo painel, então não precisamos de CHECK no banco.
-do $$
-declare c record;
-begin
-  for c in
-    select conname from pg_constraint
-    where conrelid = 'roteiros'::regclass and contype = 'c'
-  loop
-    execute 'alter table roteiros drop constraint ' || quote_ident(c.conname);
-  end loop;
-end $$;
-
 -- Mantém atualizado_em em dia quando você edita o roteiro.
 create or replace function roteiros_touch() returns trigger
 language plpgsql as $$
