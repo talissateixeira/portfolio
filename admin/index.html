@@ -5291,6 +5291,7 @@
     await carregarEstadoCrm(true);
     listaMarcas = await consultarSeguro("marcas", sb.from("marcas").select("*").order("created_at", { ascending: false }));
     await distribuirAbordadosSemData();
+    await moverImportadasParaSeqEmail();
     await processarPosVenda();
     marcarLeadsComoVistos();
     popularFiltrosLead();
@@ -6390,6 +6391,57 @@
       if (l) { renderMotorDoLead(l); if (!detalheLeadSujo) preencherFormDetalheLead(l); }
     }
     if (document.getElementById("aba-dashboard").classList.contains("ativa")) carregarDashboard();
+    atualizarProspeccaoSeAberta(false);
+  }
+  // A Prospecção carrega uma vez só: depois de trocar sequência ou importar,
+  // refaz a lista de destinos (e, com completo, os cartões também) sem recarregar a página.
+  function atualizarProspeccaoSeAberta(completo) {
+    if (!abasCarregadas.has("prospeccao")) return;
+    if (completo) { carregarProspeccao(); return; }
+    popularDestinos(); updateContagemDestino();
+  }
+
+  // ---- Marcas com e-mail + ideia vão direto pra "Prospectar por e-mail" ----
+  // Só quem ainda não foi abordada: etapa Lista, sem envio registrado e sem
+  // sequência escolhida por ela (ou na "pequena", que é o padrão de quem tem @).
+  function prontaPraSeqEmail(lead, st) {
+    if (!lead || !st || !temEmailLead(lead) || !String(st.ideia || "").trim()) return false;
+    if (etapaDoLead(lead.situacao) !== "Lista" || lead.enviado_em || lead.ultimo_contato) return false;
+    if ((st.enviados || []).length) return false;
+    if (st.seq === "email") return !lead.proximo_contato && !(st.passo > 0);
+    return !!st.derivado || !st.seq || st.seq === "pequena";
+  }
+  // Põe os leads no passo 1 (EM-1) da sequência de e-mail, com o envio pra hoje
+  // (assim já aparecem em "Follow-up de e-mail de hoje" na Prospecção). Devolve quantos foram.
+  async function moverParaSeqEmail(leads) {
+    const hoje = hojeISO();
+    let movidos = 0;
+    for (let i = 0; i < leads.length; i += 200) {
+      const lote = leads.slice(i, i + 200);
+      const linhas = lote.map(lead => {
+        const st = estadoDoLead(lead); delete st.derivado;
+        st.seq = "email"; st.passo = 0; st.inicio = null;
+        estadoCrm[lead.id] = st;
+        return { chave: "crm_lead_" + lead.id, valor: JSON.stringify(st), updated_at: new Date().toISOString() };
+      });
+      if (!(await salvarSeguro("configuracoes", sb.from("configuracoes").upsert(linhas).select("chave")))) break;
+      if (!(await salvarSeguro("marcas", sb.from("marcas").update({ proximo_contato: hoje }).in("id", lote.map(l => l.id)).select("id")))) break;
+      lote.forEach(l => { l.proximo_contato = hoje; });
+      movidos += lote.length;
+    }
+    return movidos;
+  }
+  // Uma vez só (flag crm_email_importadas_v1): as marcas importadas a partir de
+  // 07/12/2026 que têm e-mail + ideia e ainda não foram abordadas saem da
+  // "Prospectar marca pequena" e vão pra "Prospectar por e-mail", passo 1.
+  async function moverImportadasParaSeqEmail() {
+    const { data: flag, error } = await sb.from("configuracoes").select("valor").eq("chave", "crm_email_importadas_v1").maybeSingle();
+    if (error || flag) return;
+    const alvo = listaMarcas.filter(m => m.created_at && isoData(new Date(m.created_at)) >= "2026-12-07" && prontaPraSeqEmail(m, estadoDoLead(m)));
+    const movidos = alvo.length ? await moverParaSeqEmail(alvo) : 0;
+    if (movidos < alvo.length) return;   // deu erro no meio: tenta de novo na próxima vez
+    await sb.from("configuracoes").upsert({ chave: "crm_email_importadas_v1", valor: new Date().toISOString(), updated_at: new Date().toISOString() });
+    if (movidos && typeof mostrarToastFav === "function") mostrarToastFav(movidos + " marcas importadas hoje foram pra \"Prospectar por e-mail\" (passo 1)");
   }
 
   // "Já enviei": marca o passo atual e agenda o próximo.
@@ -7908,19 +7960,23 @@
       let { error } = await sb.from("marcas").update(a.campos).eq("id", a.id);
       if (error && /seguidores/i.test(error.message || "")) ({ error } = await sb.from("marcas").update(semSeg(a.campos)).eq("id", a.id));
       if (error) erroMsg = error.message;
+      else { const ex = (listaMarcas || []).find(m => m.id === a.id); if (ex) Object.assign(ex, a.campos); }
     }
     if (erroMsg) { alert("Deu um problema na importação: " + erroMsg); return; }
     // Grava a ideia de cada marca no estado do CRM (o mesmo campo do "Ver mensagem").
-    let ideiasSalvas = 0;
+    let ideiasSalvas = 0, foramProEmail = 0;
     if (ideiaPorNome.size) {
       await carregarEstadoCrm();
       const porNome = new Map();
       (listaMarcas || []).concat(inseridos).forEach(m => porNome.set(nomeNorm(m.marca), m));
-      const linhasEstado = [];
+      const linhasEstado = [], proEmail = [];
       ideiaPorNome.forEach((ideia, nome) => {
         const lead = porNome.get(nome); if (!lead || !lead.id) return;
-        const st = estadoDoLead(lead); delete st.derivado;
+        const st = estadoDoLead(lead);
         st.ideia = ideia;
+        // Com e-mail + Abertura e ainda não abordada: já entra em "Prospectar por e-mail", passo 1.
+        if (prontaPraSeqEmail(lead, st)) { st.seq = "email"; st.passo = 0; st.inicio = null; proEmail.push(lead); }
+        delete st.derivado;
         estadoCrm[lead.id] = st;
         linhasEstado.push({ chave: "crm_lead_" + lead.id, valor: JSON.stringify(st), updated_at: new Date().toISOString() });
       });
@@ -7928,9 +7984,16 @@
         const ok = await salvarSeguro("configuracoes", sb.from("configuracoes").upsert(linhasEstado.slice(i, i + 200)).select());
         if (ok) ideiasSalvas += Math.min(200, linhasEstado.length - i);
       }
+      // Agenda o EM-1 pra hoje, pra aparecer direto na Prospecção.
+      for (let i = 0; i < proEmail.length; i += 200) {
+        const lote = proEmail.slice(i, i + 200);
+        if (!(await salvarSeguro("marcas", sb.from("marcas").update({ proximo_contato: hojeISO() }).in("id", lote.map(l => l.id)).select("id")))) break;
+        foramProEmail += lote.length;
+      }
     }
-    alert("Prontinho! " + (partes.join(" e ")) + "." + (ideiasSalvas ? "\n" + ideiasSalvas + " ideia(s) de vídeo já ficaram salvas em cada marca." : "") + (emailsRecusados ? "\n" + emailsRecusados + " e-mail(s) inválido(s) ficaram de fora." : "") + " 🎉");
-    carregarMarcas();
+    alert("Prontinho! " + (partes.join(" e ")) + "." + (ideiasSalvas ? "\n" + ideiasSalvas + " ideia(s) de vídeo já ficaram salvas em cada marca." : "") + (foramProEmail ? "\n" + foramProEmail + " marca(s) com e-mail já entraram em \"Prospectar por e-mail\" (passo 1) e estão na Prospecção pra hoje." : "") + (emailsRecusados ? "\n" + emailsRecusados + " e-mail(s) inválido(s) ficaram de fora." : "") + " 🎉");
+    await carregarMarcas();
+    atualizarProspeccaoSeAberta(true);
   }
   document.getElementById("botao-importar-marcas").addEventListener("click", () => document.getElementById("arquivo-csv-marcas").click());
   document.getElementById("arquivo-csv-marcas").addEventListener("change", (evento) => {
@@ -10275,6 +10338,11 @@
     });
     html += '<option value="eu">Só pra mim (teste)</option>';
     const anterior = sel.value;
+    // Se o grupo de follow-up escolhido acabou de esvaziar (todos enviados), mantém ele (0) em vez de pular pra outro grupo.
+    if (anterior && anterior.indexOf("fu:email:") === 0 && html.indexOf('value="' + anterior + '"') === -1) {
+      const i = Number(anterior.slice(9));
+      if (SEQUENCIAS_CRM.email.passos[i]) html = '<option value="' + anterior + '">EM-' + (i + 1) + " · " + escH(SEQUENCIAS_CRM.email.passos[i].t) + " (0)</option>" + html;
+    }
     sel.innerHTML = html;
     if (anterior && [...sel.options].some(o => o.value === anterior)) sel.value = anterior;
   }
