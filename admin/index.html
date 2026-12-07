@@ -6143,7 +6143,7 @@
       "Oi! Vou deixar vocês em paz 😊 Se um dia quiserem conteúdo UGC, é só me chamar por aqui ou pelo {{meu_link}}. Obrigada!"
     ],
     email: [
-      "Assunto: Ideia de vídeo para a {{marca}}\n\nOi, pessoal da {{marca}}, tudo bem?\n\n{{ideia}}\n\nEu sou a Talissa, de Santa Catarina. Crio vídeos e fotos pra marcas mostrarem o produto do jeito que uma cliente de verdade mostraria, com roteiro, gravação e edição, prontos pro Instagram, pro TikTok ou pra anúncio. Antes disso, passei seis anos cuidando do comercial de um estúdio, então eu monto cada vídeo pensando em venda.\n\nJá gravei pra marcas como Beyoung, Mare Beauty, Miallegra e Coala, e um dos meus vídeos orgânicos passou de 300 mil visualizações. O portfólio está aqui: talissamuller.com\n\nFaz sentido eu te mandar o mídia kit com os formatos e valores?\n\nSe não for o momento, é só responder \"agora não\" que eu não volto a escrever.\n\nUm abraço,\nTalissa Müller\ntalissamuller.com · @talissaamuller",
+      "Assunto: Ideia de vídeo para a {{marca}}\n\nOi, pessoal da {{marca}}, tudo bem?\n\n{{ideia}}\n\nEu sou a Talissa, de Santa Catarina. Crio vídeos e fotos pra marcas mostrarem o produto do jeito que uma cliente de verdade mostraria, com roteiro, gravação e edição, prontos pro Instagram, pro TikTok ou pra anúncio. Antes disso, passei seis anos cuidando do comercial de um estúdio, então eu monto cada vídeo pensando em venda.\n\nJá gravei pra marcas como Beyoung, Coala e Full English, e um dos meus vídeos orgânicos passou de 300 mil visualizações. O portfólio está aqui: talissamuller.com\n\nFaz sentido eu te mandar o mídia kit com os formatos e valores?\n\nSe não for o momento, é só responder \"agora não\" que eu não volto a escrever.\n\nUm abraço,\nTalissa Müller\ntalissamuller.com · @talissaamuller",
       "Assunto: Re: Ideia de vídeo pra {{marca}}\n\nOi, {{contato}}! Passando rapidinho pra saber se você conseguiu ver meu último e-mail e se a ideia faz sentido pra vocês.\n\nSe não for você quem cuida disso, me indica a pessoa certa? E se ficar mais fácil, a gente pode falar pelo WhatsApp: {{meu_telefone}}\n\nObrigada!\n{{meu_nome}}",
       "Assunto: Re: Ideia de vídeo pra {{marca}}\n\nOi, {{contato}}! Separei uma referência do formato que eu pensei pra vocês: {{referencia}}\n\nÉ o tipo de vídeo que prende nos primeiros segundos e funciona muito bem em anúncio. Quer que eu adapte pro {{produto}}?\n\n{{meu_nome}}",
       "Assunto: Re: Ideia de vídeo pra {{marca}}\n\nOi, {{contato}}! Esse é meu último e-mail por aqui, não quero lotar sua caixa 😊\n\nSe em algum momento vocês quiserem vídeos UGC, minha porta segue aberta: {{meu_link}}\n\nUm beijo,\n{{meu_nome}}"
@@ -6224,6 +6224,7 @@
     await semearModelosCrm();
     await semearModelosPosVenda();
     await atualizarModeloEm1();
+    await atualizarMarcasEm1();
   }
   // Uma vez só (flag crm_modelo_em1_v2): troca o texto salvo da 1ª mensagem por
   // e-mail pelo modelo novo, com a ideia (coluna Abertura) como parágrafo próprio.
@@ -6242,6 +6243,21 @@
       modelosCrm = modelosCrm.concat(criados);
     }
     await sb.from("configuracoes").upsert({ chave: "crm_modelo_em1_v2", valor: new Date().toISOString(), updated_at: new Date().toISOString() });
+  }
+  // Uma vez só (flag crm_modelo_em1_v3): troca a lista de marcas no texto salvo do EM-1,
+  // sem mexer no resto do que ela tiver editado.
+  async function atualizarMarcasEm1() {
+    const { data: flag, error } = await sb.from("configuracoes").select("valor").eq("chave", "crm_modelo_em1_v3").maybeSingle();
+    if (error || flag) return;
+    const linha = modelosCrm.find(m => m.categoria === categoriaSeqCrm("email") && Number(m.ordem) === 0);
+    const antigo = "Beyoung, Mare Beauty, Miallegra e Coala";
+    if (linha && (linha.corpo || "").indexOf(antigo) > -1) {
+      const corpo = linha.corpo.split(antigo).join("Beyoung, Coala e Full English");
+      const ok = await salvarSeguro("mensagens_modelos", sb.from("mensagens_modelos").update({ corpo: corpo }).eq("id", linha.id).select());
+      if (!ok) return;
+      linha.corpo = corpo;
+    }
+    await sb.from("configuracoes").upsert({ chave: "crm_modelo_em1_v3", valor: new Date().toISOString(), updated_at: new Date().toISOString() });
   }
   // Primeira vez: grava os textos padrão das sequências em mensagens_modelos
   // (só uma vez, flag crm_modelos_v1, pra não recriar o que ela apagar).
