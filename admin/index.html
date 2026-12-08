@@ -1721,6 +1721,22 @@
   .central-dia.sel:not(.hoje) { background: var(--fundo-acento); }
   .central-pontos { display: flex; gap: 2px; height: 5px; }
   .central-pontos i { width: 5px; height: 5px; border-radius: 50%; }
+  .ccal-linhas { margin-top: 6px; }
+  .ccal-linha { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto 128px; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--borda); }
+  .ccal-quando { font-size: 13px; color: var(--texto-suave); white-space: nowrap; }
+  .ccal-quando.hoje { color: var(--acento-escuro); font-weight: 600; }
+  .ccal-tit { font-size: 14px; font-weight: 500; line-height: 1.35; min-width: 0; }
+  .ccal-tit small { display: block; font-size: 12px; font-weight: 400; color: var(--texto-suave); margin-top: 2px; }
+  .ccal-linha .dash-pill { justify-self: end; }
+  .ccal-linha.feito .ccal-tit { color: var(--texto-suave); }
+  .ccal-pausa { padding: 12px 0; border-top: 1px solid var(--borda); font-size: 13px; color: var(--texto-suave); }
+  .ccal-semana { margin: 26px 0 2px; font-size: 12px; font-weight: 600; color: var(--texto-suave); text-transform: uppercase; letter-spacing: .04em; }
+  .ccal-leg { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+  @media (max-width: 720px) {
+    .ccal-linha { grid-template-columns: 1fr auto; gap: 4px 10px; }
+    .ccal-quando { grid-column: 1 / -1; }
+    .ccal-linha .ccal-fmt { display: none; }
+  }
   .central-cal-leg { font-size: 12px; color: var(--texto-suave); margin: 10px 0 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .central-leg-ag { display: inline-block; width: 12px; height: 10px; border: 1.5px dashed var(--acento); border-radius: 3px; }
   .central-leg-sem { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: repeating-linear-gradient(45deg, var(--borda) 0 2px, transparent 2px 4px); }
@@ -3000,6 +3016,7 @@
       <p class="portfolio-subtitulo" id="central-status">Carregando a sua Central…</p>
       <div class="subtabs" id="central-subtabs" hidden>
         <button type="button" class="subtab-btn-central ativo" data-central-sub="visao">Visão geral</button>
+        <button type="button" class="subtab-btn-central" data-central-sub="calendario">Calendário</button>
         <button type="button" class="subtab-btn-central" data-central-sub="instagram">Instagram</button>
         <button type="button" class="subtab-btn-central" data-central-sub="tiktok">TikTok</button>
         <button type="button" class="subtab-btn-central" data-central-sub="threads">Threads</button>
@@ -3007,6 +3024,7 @@
         <button type="button" class="subtab-btn-central" data-central-sub="pautas">Pautas</button>
       </div>
       <div class="central-painel ativa" id="central-sub-visao"></div>
+      <div class="central-painel" id="central-sub-calendario"></div>
       <div class="central-painel" id="central-sub-instagram"></div>
       <div class="central-painel" id="central-sub-tiktok"></div>
       <div class="central-painel" id="central-sub-threads"></div>
@@ -11195,11 +11213,104 @@
     const qtdProd = (centralDados.VIRADA_PRODUCAO || []).length;
     const badge = document.getElementById("central-badge-producao");
     if (badge) badge.textContent = qtdProd ? " " + qtdProd : "";
-    ({ visao: renderCentralVisao, instagram: renderCentralInstagram, tiktok: () => renderCentralRede("tk"), threads: () => renderCentralRede("th"),
+    ({ visao: renderCentralVisao, calendario: renderCentralCalendario, instagram: renderCentralInstagram, tiktok: () => renderCentralRede("tk"), threads: () => renderCentralRede("th"),
       producao: renderCentralQuadro, pautas: renderCentralPautas })[centralSub]();
   }
   document.querySelectorAll("#central-subtabs [data-central-sub]").forEach(b => b.addEventListener("click", () => { centralSub = b.dataset.centralSub; renderCentral(); }));
   function centralIr(sub) { centralSub = sub; renderCentral(); document.querySelector(".conteudo").scrollTo({ top: 0, behavior: "smooth" }); }
+
+  // =================== CALENDÁRIO ===================
+  // O plano do mês vem de data/calendario.js (a Tali aprova no Mac). O status de cada linha é
+  // calculado aqui: publicado (Resultados) > agendado (Fila, mesmo dia e formato) > etapa do cartão
+  // do Quadro (slug) > etapa do plano. O que está na Fila ou nos Resultados e não está no plano
+  // também aparece, pra nada ficar de fora.
+  let centralCalMes = null;
+  const CCAL_STATUS = {
+    publicado: ["Publicado", "dash-pill-hoje"], auto: ["Sai sozinho", "central-pill-radar"], mao: ["Posta na mão", "dash-pill-amanha"],
+    pronto: ["Pronto pra postar", "dash-pill-hoje"], edicao: ["Em edição", "dash-pill-marca"], roteiro: ["Roteiro pronto", "dash-pill-marca"],
+    escrever: ["Falta escrever", "dash-pill-normal"], passou: ["Não saiu", "dash-pill-atrasado"]
+  };
+  function ccalCasaPost(p, i) {
+    if (p.data !== i.data) return false;
+    const f = String(i.formato || "").toLowerCase();
+    if (f === "threads") return p.rede === "th";
+    if (f === "reel") return (p.rede === "ig" && p.tipo === "Reel") || p.rede === "tk";
+    if (f === "carrossel") return p.rede === "ig" && p.tipo === "Carrossel";
+    return false;
+  }
+  function centralCalItens() {
+    const C = centralDados.VIRADA_CALENDARIO || {}, plano = C.itens || [];
+    const fila = centralDados.VIRADA_FILA || [], posts = centralPosts(), prod = centralDados.VIRADA_PRODUCAO || [];
+    const hoje = cISO(new Date()), usaF = new Set(), usaP = new Set(), out = [];
+    plano.forEach(i => {
+      if (i.pausa) { out.push({ pausa: i.pausa, data: i.data, ate: i.ate }); return; }
+      const o = Object.assign({}, i);
+      const pubs = posts.map((p, k) => [p, k]).filter(([p, k]) => !usaP.has(k) && ccalCasaPost(p, i));
+      const fk = fila.findIndex((f, k) => !usaF.has(k) && f.data === i.data && String(f.formato || "").toLowerCase() === String(i.formato || "").toLowerCase());
+      const card = i.slug ? prod.find(c => c.slug === i.slug) : null;
+      if (pubs.length) {
+        pubs.forEach(([p, k]) => usaP.add(k));
+        o.status = "publicado"; o.views = pubs.reduce((s, x) => s + (x[0].views || 0), 0); o.url = pubs[0][0].url;
+      } else if (fk >= 0) {
+        usaF.add(fk); o.status = fila[fk].status === "ok" ? "auto" : "mao";
+        if (i.data < hoje) o.status = "passou";
+      } else if (card) {
+        const soTema = /^Ainda é só o tema/i.test(card.pendencia || "");
+        o.status = soTema ? "escrever" : card.etapa === "edicao" ? "edicao" : card.etapa === "pronto" ? (card.pendencia ? "roteiro" : "pronto") : "roteiro";
+        if (!soTema && card.pendencia) o.falta = card.pendencia;
+      } else {
+        o.status = i.etapa === "roteiro" ? "roteiro" : "escrever";
+      }
+      if (i.data < hoje && !["publicado"].includes(o.status) && !(o.status === "auto" || o.status === "mao")) o.status = "passou";
+      out.push(o);
+    });
+    fila.forEach((f, k) => { if (!usaF.has(k) && f.data) out.push({ data: f.data, hora: f.quandoHora, formato: f.formato, redes: f.redes || [], titulo: f.titulo, status: f.status === "ok" ? "auto" : "mao", foraPlano: true }); });
+    posts.forEach((p, k) => { if (!usaP.has(k) && p.data) out.push({ data: p.data, hora: "", formato: p.rede === "th" ? "Threads" : p.tipo === "Vídeo" ? "Vídeo" : p.tipo, redes: [p.rede], titulo: p.titulo, status: "publicado", views: p.views, url: p.url, foraPlano: true }); });
+    return out.sort((a, b) => (a.data + (a.hora || "")).localeCompare(b.data + (b.hora || "")));
+  }
+  function renderCentralCalendario() {
+    const sec = document.getElementById("central-sub-calendario");
+    const C = centralDados.VIRADA_CALENDARIO;
+    const todos = centralCalItens();
+    const hojeD = new Date(), hoje = cISO(hojeD);
+    if (!centralCalMes) centralCalMes = new Date(hojeD.getFullYear(), hojeD.getMonth(), 1);
+    const ano = centralCalMes.getFullYear(), mes = centralCalMes.getMonth(), pre = ano + "-" + String(mes + 1).padStart(2, "0");
+    const doMes = todos.filter(i => (i.data || "").startsWith(pre));
+    const posts = doMes.filter(i => !i.pausa);
+    const conta = s => posts.filter(i => s.includes(i.status)).length;
+    const vagas = posts.reduce((s, i) => s + Math.max(1, (i.redes || []).length), 0), limite = (C && C.vagasMes) || 50;
+    const stat = (rot, num, sub) => '<div class="dash-stat central-stat"><span class="dash-stat-rot">' + rot + "</span><b>" + num + "</b><small>" + sub + "</small></div>";
+    const semana = iso => { const d = cDia(iso), seg = new Date(d); seg.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return cISO(seg); };
+    let linhas = "", semAtual = "";
+    doMes.forEach(i => {
+      const s = semana(i.data);
+      if (s !== semAtual) { semAtual = s; const fim = new Date(cDia(s)); fim.setDate(fim.getDate() + 6);
+        const ini = cDia(s); linhas += '<p class="ccal-semana">Semana de ' + ini.getDate() + (ini.getMonth() !== fim.getMonth() ? " de " + CENTRAL_MESES[ini.getMonth()] : "") + " a " + fim.getDate() + " de " + CENTRAL_MESES[fim.getMonth()] + "</p>"; }
+      if (i.pausa) { linhas += '<div class="ccal-pausa">' + cDia(i.data).getDate() + (i.ate ? " a " + cDia(i.ate).getDate() : "") + " · " + cEsc(i.pausa) + "</div>"; return; }
+      const st = CCAL_STATUS[i.status] || CCAL_STATUS.escrever, d = cDia(i.data);
+      const quando = CENTRAL_DIAS[d.getDay()].slice(0, 3) + " " + String(d.getDate()).padStart(2, "0") + (i.hora ? " · " + cEsc(i.hora) : "");
+      const redes = (i.redes || []).map(r => CENTRAL_REDES[r] || r).join(" + ");
+      const sub = [redes, i.status === "publicado" && i.views != null ? cNum(i.views) + " views" : "", i.falta ? "Falta: " + i.falta : "", i.foraPlano && i.status !== "publicado" ? "fora do plano" : ""].filter(Boolean).join(" · ");
+      const tit = i.url ? '<a href="' + cEsc(i.url) + '" target="_blank" rel="noopener">' + cEsc(i.titulo) + "</a>" : cEsc(i.titulo);
+      linhas += '<div class="ccal-linha' + (i.status === "publicado" ? " feito" : "") + '"><span class="ccal-quando' + (i.data === hoje ? " hoje" : "") + '">' + (i.data === hoje ? "hoje · " + cEsc(i.hora || "") : quando) + "</span>" +
+        '<span class="ccal-tit">' + tit + (sub ? "<small>" + cEsc(sub) + "</small>" : "") + "</span>" +
+        '<span class="dash-pill dash-pill-normal ccal-fmt">' + cEsc(i.formato || "") + '</span><span class="dash-pill ' + st[1] + '">' + st[0] + "</span></div>";
+    });
+    const leg = ["publicado", "auto", "mao", "roteiro", "escrever"].map(k => '<span class="dash-pill ' + CCAL_STATUS[k][1] + '">' + CCAL_STATUS[k][0] + "</span>").join("");
+    sec.innerHTML = '<p class="central-p">O plano do mês post por post. O status muda sozinho: quando um post é agendado no Metricool ou publicado, a linha acompanha.</p>' +
+      '<div class="dash-stats">' +
+        stat("Publicados", conta(["publicado"]), "neste mês") +
+        stat("Agendados", conta(["auto", "mao"]), conta(["auto"]) + " saem sozinhos") +
+        stat("Pra produzir", conta(["escrever", "roteiro", "edicao", "pronto"]), conta(["escrever"]) + " falta escrever") +
+        stat("Vagas do Metricool", vagas + " de " + limite, Math.max(0, limite - vagas) + " de folga") +
+      "</div>" +
+      '<section class="painel-branco dash-card central-card"><div class="dash-card-cab"><h3 class="dash-h2">Calendário</h3><div class="central-mes-nav">' +
+      '<button type="button" class="botao botao-secundario" data-calmes="-1" aria-label="Mês anterior">‹</button><span>' + CENTRAL_MESES[mes] + " " + ano + "</span>" +
+      '<button type="button" class="botao botao-secundario" data-calmes="1" aria-label="Próximo mês">›</button></div></div>' +
+      '<div class="ccal-leg">' + leg + "</div>" +
+      '<div class="ccal-linhas">' + (linhas || '<p class="texto-vazio">Nada planejado neste mês ainda. No Mac, peça pro Claude: planeja o mês.</p>') + "</div></section>";
+    sec.querySelectorAll("[data-calmes]").forEach(b => b.onclick = () => { centralCalMes = new Date(ano, mes + +b.dataset.calmes, 1); renderCentralCalendario(); });
+  }
 
   // =================== VISÃO GERAL ===================
   function renderCentralVisao() {
