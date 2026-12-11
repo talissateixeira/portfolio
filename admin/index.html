@@ -3837,6 +3837,10 @@
       <button type="button" class="botao-icone" data-fechar-modal title="Fechar"><span class="icone"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span></button>
     </div>
     <div class="campo-form" style="margin-bottom:10px"><label for="orc-img-marca">Para qual marca</label><input type="text" id="orc-img-marca" placeholder="Nome da marca"></div>
+    <div class="leads-view-switch" role="group" aria-label="Estilo da imagem" style="margin-bottom:12px">
+      <button type="button" class="seg-btn" data-arte-estilo="painel">Estilo do painel</button>
+      <button type="button" class="seg-btn" data-arte-estilo="site">Estilo do site</button>
+    </div>
     <img id="orc-img-previa" alt="Prévia do orçamento">
     <p class="crm-modal-sub" style="margin:10px 0 0">Manda a imagem e, se quiser, o texto junto. No celular, "Compartilhar" já abre o WhatsApp.</p>
     <div class="crm-canais" style="margin-top:12px">
@@ -7802,7 +7806,108 @@
     if (atual) linhas.push(atual);
     return linhas;
   }
-  async function gerarArteOrc(lead, nomeMarca) {
+  // Estilo da imagem: "painel" (claro, sálvia, fonte da Apple, igual ao painel) ou "site" (creme e marrom).
+  let estiloArteOrc = localStorage.getItem("arteOrcEstilo") || "painel";
+  function gerarArteOrc(lead, nomeMarca) {
+    return estiloArteOrc === "site" ? gerarArteOrcSite(lead, nomeMarca) : gerarArteOrcPainel(lead, nomeMarca);
+  }
+  function caixaArredondada(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  // Identidade do painel (SKIN APPLE): fundo #F5F5F7, cartão branco, texto #1D1D1F/#6E6E73, acento sálvia #5C7564.
+  async function gerarArteOrcPainel(lead, nomeMarca) {
+    const o = orcAtual, c = calcularOrc(o), t = precificacao.tabela;
+    const P = { fundo: "#F5F5F7", cartao: "#FFFFFF", texto: "#1D1D1F", suave: "#6E6E73", linha: "#E8E8ED", salvia: "#5C7564", salviaClara: "#EEF2EF" };
+    const dir = direitoTabela(o.direito), exc = exclusTabela(o.exclusividade);
+    const mostrar = o.mostrarValores !== false;
+    const FONTE = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, Inter, "Helvetica Neue", Arial, sans-serif';
+    const W = 1080, MO = 56, CX = MO, CW = W - 2 * MO, PAD = 72, X = CX + PAD, larg = CW - 2 * PAD;
+    const linhas = c.linhas.map(l => ({ rot: l.qtd + "x " + nomeItemOrc(l), val: mostrar || !precoUnitOrc(l) ? valorLinhaOrc(l) : "" }));
+    linhas.push({ rot: "Direito de uso · " + dir.nome, val: c.dir ? (mostrar ? formatarMoeda(c.dir) : "") : "incluso" });
+    if (exc.pct) linhas.push({ rot: exc.nome, val: mostrar ? formatarMoeda(c.exc) : "" });
+    if (c.expr) linhas.push({ rot: "Entrega expressa", val: mostrar ? formatarMoeda(c.expr) : "" });
+    if (c.desc) linhas.push({ rot: "Desconto de " + o.desconto + "%", val: "− " + formatarMoeda(c.desc), desc: true });
+    const detalhes = [
+      "Entrega em " + (o.expressa ? "até " + (t.expressaDias || 2) : (o.prazo || t.prazo)) + " dias úteis depois do roteiro aprovado",
+      t.alteracoes ? t.alteracoes + " alterações inclusas" : "",
+      o.pagamento ? "Pagamento: " + o.pagamento : "",
+      o.validade ? "Proposta válida até " + formatarData(o.validade) : "",
+    ].filter(Boolean);
+    const nomeEu = meusDados.nome && !/^talissa$/i.test(meusDados.nome.trim()) ? meusDados.nome : "Talissa Müller";
+    const rodape = [meusDados.instagram, (meusDados.link || "").replace(/^https?:\/\//, "").replace(/\/$/, "")].filter(Boolean).join("  ·  ");
+
+    const med = document.createElement("canvas").getContext("2d");
+    med.font = "400 30px " + FONTE;
+    const linhasQ = linhas.map(l => quebrarLinhas(med, l.rot, larg - (l.val ? 230 : 0)));
+    med.font = "400 26px " + FONTE;
+    const detQ = detalhes.map(d => quebrarLinhas(med, d, larg - 48));
+    let H = MO + PAD + 80 + 70 + 60 + 110 + 90;          // cabeçalho + "Proposta para" + nome
+    H += linhasQ.reduce((h, q) => h + (q.length - 1) * 40 + 76, 0) + 20;
+    H += 230 + 50;                                          // investimento
+    H += detQ.reduce((h, q) => h + q.length * 38 + 16, 0) + 40;
+    H += 150 + PAD + MO;                                    // rodapé
+    H = Math.max(1350, Math.ceil(H));
+
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    const ls = (v) => { if (ctx.letterSpacing !== undefined) ctx.letterSpacing = v; };
+    ctx.fillStyle = P.fundo; ctx.fillRect(0, 0, W, H);
+    // cartão branco com sombra suave
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.07)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
+    ctx.fillStyle = P.cartao; caixaArredondada(ctx, CX, MO, CW, H - 2 * MO, 44); ctx.fill(); ctx.restore();
+    ctx.textBaseline = "alphabetic";
+    let y = MO + PAD;
+    // cabeçalho: avatar "T" + nome · data
+    ctx.fillStyle = P.salvia; ctx.beginPath(); ctx.arc(X + 30, y + 30, 30, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "600 28px " + FONTE; ctx.textAlign = "center"; ctx.fillText((nomeEu.trim()[0] || "T").toUpperCase(), X + 30, y + 40);
+    ctx.textAlign = "left"; ctx.fillStyle = P.texto; ctx.font = "600 26px " + FONTE; ctx.fillText(nomeEu, X + 80, y + 26);
+    ctx.fillStyle = P.suave; ctx.font = "400 22px " + FONTE; ctx.fillText("UGC Creator", X + 80, y + 56);
+    ctx.textAlign = "right"; ctx.fillText(formatarData(hojeISO()), X + larg, y + 26); ctx.textAlign = "left";
+    y += 80 + 70;
+    ctx.fillStyle = P.salvia; ctx.font = "600 26px " + FONTE; ctx.fillText("Proposta de conteúdo UGC", X, y);
+    y += 60;
+    ctx.fillStyle = P.suave; ctx.font = "400 30px " + FONTE; ctx.fillText("Para", X, y);
+    y += 100;
+    const marca = (nomeMarca || "").trim() || (lead ? lead.marca : "") || "Sua marca";
+    let tam = 92; ls("-2px"); ctx.font = "700 " + tam + "px " + FONTE;
+    while (ctx.measureText(marca).width > larg && tam > 52) { tam -= 4; ctx.font = "700 " + tam + "px " + FONTE; }
+    ctx.fillStyle = P.texto; ctx.fillText(marca, X, y); ls("0px");
+    y += 110;
+    // itens
+    linhas.forEach((l, i) => {
+      ctx.font = "400 30px " + FONTE; ctx.fillStyle = l.desc ? P.salvia : P.texto;
+      linhasQ[i].forEach((tx, k) => ctx.fillText(tx, X, y + k * 40));
+      if (l.val) { ctx.textAlign = "right"; ctx.font = "600 30px " + FONTE; ctx.fillStyle = l.desc ? P.salvia : (l.val === "incluso" ? P.suave : P.texto); ctx.fillText(l.val, X + larg, y); ctx.textAlign = "left"; }
+      y += (linhasQ[i].length - 1) * 40 + 26;
+      ctx.fillStyle = P.linha; ctx.fillRect(X, y, larg, 2);
+      y += 50;
+    });
+    y -= 10;
+    // investimento (caixa sálvia clara)
+    const bh = 230;
+    ctx.fillStyle = P.salviaClara; caixaArredondada(ctx, X, y, larg, bh, 30); ctx.fill();
+    ctx.fillStyle = P.salvia; ctx.font = "600 26px " + FONTE; ctx.fillText("Investimento", X + 44, y + 70);
+    if (c.desc) { ctx.textAlign = "right"; ctx.fillStyle = P.suave; ctx.font = "400 24px " + FONTE; ctx.fillText("já com " + o.desconto + "% de desconto", X + larg - 44, y + 70); ctx.textAlign = "left"; }
+    ls("-3px"); ctx.fillStyle = P.texto; ctx.font = "700 96px " + FONTE; ctx.fillText(formatarMoeda(c.total), X + 40, y + 180); ls("0px");
+    y += bh + 66;
+    // detalhes com check sálvia
+    detQ.forEach(q => {
+      ctx.fillStyle = P.salviaClara; ctx.beginPath(); ctx.arc(X + 14, y - 9, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = P.salvia; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(X + 8, y - 9); ctx.lineTo(X + 12.5, y - 4.5); ctx.lineTo(X + 20.5, y - 13.5); ctx.stroke();
+      ctx.fillStyle = P.texto; ctx.font = "400 26px " + FONTE;
+      q.forEach((tx, k) => ctx.fillText(tx, X + 48, y + k * 38));
+      y += q.length * 38 + 16;
+    });
+    // rodapé (sempre no pé do cartão)
+    const yR = H - MO - PAD - 40;
+    ctx.fillStyle = P.linha; ctx.fillRect(X, yR - 60, larg, 2);
+    ctx.fillStyle = P.texto; ctx.font = "600 28px " + FONTE; ctx.fillText(nomeEu, X, yR);
+    ctx.fillStyle = P.suave; ctx.font = "400 23px " + FONTE; ctx.fillText(rodape || "UGC Creator", X, yR + 38);
+    return cv;
+  }
+  async function gerarArteOrcSite(lead, nomeMarca) {
     await fontesArteOrc();
     const o = orcAtual, c = calcularOrc(o), t = precificacao.tabela, C = ARTE_ORC;
     const dir = direitoTabela(o.direito), exc = exclusTabela(o.exclusividade);
@@ -7920,6 +8025,12 @@
     document.getElementById("orc-img-whats").hidden = false;
     document.getElementById("orc-img-whats").textContent = lead && lead.telefone ? "Abrir WhatsApp da marca" : "Abrir WhatsApp";
   }
+  function marcarEstiloArteOrc() { document.querySelectorAll("[data-arte-estilo]").forEach(b => b.classList.toggle("ativo", b.dataset.arteEstilo === estiloArteOrc)); }
+  marcarEstiloArteOrc();
+  document.querySelectorAll("[data-arte-estilo]").forEach(b => b.addEventListener("click", () => {
+    estiloArteOrc = b.dataset.arteEstilo; localStorage.setItem("arteOrcEstilo", estiloArteOrc); marcarEstiloArteOrc();
+    renderArteOrc().catch(() => {});
+  }));
   document.getElementById("orc-msg-imagem").addEventListener("click", async (e) => {
     const b = e.currentTarget, rot = b.textContent;
     b.disabled = true; b.textContent = "Gerando…";
