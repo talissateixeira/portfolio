@@ -7807,7 +7807,7 @@
     return linhas;
   }
   // Estilo da imagem: "painel" (claro, sálvia, fonte da Apple, igual ao painel) ou "site" (creme e marrom).
-  let estiloArteOrc = localStorage.getItem("arteOrcEstilo") || "painel";
+  let estiloArteOrc = localStorage.getItem("arteOrcEstilo2") || "site";
   function gerarArteOrc(lead, nomeMarca) {
     return estiloArteOrc === "site" ? gerarArteOrcSite(lead, nomeMarca) : gerarArteOrcPainel(lead, nomeMarca);
   }
@@ -7944,7 +7944,7 @@
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
-    ctx.fillStyle = C.creme; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#F5F5F7"; ctx.fillRect(0, 0, W, H);   // fundo do painel (antes: creme)
     ctx.strokeStyle = C.blush; ctx.lineWidth = 2; ctx.strokeRect(36, 36, W - 72, H - 72);
     ctx.textBaseline = "alphabetic";
     let y = M + 40;
@@ -8029,7 +8029,7 @@
   function marcarEstiloArteOrc() { document.querySelectorAll("[data-arte-estilo]").forEach(b => b.classList.toggle("ativo", b.dataset.arteEstilo === estiloArteOrc)); }
   marcarEstiloArteOrc();
   document.querySelectorAll("[data-arte-estilo]").forEach(b => b.addEventListener("click", () => {
-    estiloArteOrc = b.dataset.arteEstilo; localStorage.setItem("arteOrcEstilo", estiloArteOrc); marcarEstiloArteOrc();
+    estiloArteOrc = b.dataset.arteEstilo; localStorage.setItem("arteOrcEstilo2", estiloArteOrc); marcarEstiloArteOrc();
     renderArteOrc().catch(() => {});
   }));
   document.getElementById("orc-msg-imagem").addEventListener("click", async (e) => {
