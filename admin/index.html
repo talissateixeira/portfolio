@@ -10363,7 +10363,26 @@
       return pa && pa.seqId === "email" && (passo == null || pa.i === passo);
     });
   }
+  // Envios dos últimos 7 dias agrupados por dia + assunto ("quem recebeu aquele disparo").
+  function diaLocalISO(ts) { const d = new Date(ts); if (isNaN(d)) return ""; return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function gruposEnviosRecentes() {
+    const limite = somarDiasCorridosISO(hojeISO(), -7), grupos = new Map();
+    (listaEnvios || []).forEach(e => {
+      if (e.status !== "ok" || !e.email || !e.data) return;
+      const dia = diaLocalISO(e.data); if (!dia || dia < limite) return;
+      const chave = dia + "|" + (e.assunto || "");
+      if (!grupos.has(chave)) grupos.set(chave, { chave, dia, assunto: e.assunto || "(sem assunto)", emails: new Set() });
+      grupos.get(chave).emails.add(e.email.trim().toLowerCase());
+    });
+    return [...grupos.values()].sort((a, b) => a.dia < b.dia ? 1 : a.dia > b.dia ? -1 : 0);
+  }
+  // Destinos que são resposta/follow-up: não tiram quem teve contato recente.
+  const ehDestinoFollowupProsp = (modo) => document.getElementById("prosp-follow-up").checked || modo.indexOf("fu:") === 0 || modo.indexOf("env:") === 0;
   function baseDoDestinoProsp(modo) {
+    if (modo.indexOf("env:") === 0) {
+      const g = gruposEnviosRecentes().find(x => x.chave === decodeURIComponent(modo.slice(4)));
+      return g ? listaMarcas.filter(m => m.email && g.emails.has(m.email.trim().toLowerCase())) : [];
+    }
     if (modo === "selecionadas") return listaMarcas.filter(m => m.selecionada);
     if (modo === "favoritas") return listaMarcas.filter(m => m.favorita);
     if (modo === "com_email") return listaMarcas.slice();
@@ -10375,7 +10394,7 @@
     const modo = document.getElementById("prosp-destino").value;
     if (modo === "eu") return [{ marca: "Você (teste)", email: MEU_EMAIL }];
     // Follow-up da sequência: a marca recebeu e-mail há poucos dias de propósito, não filtra por "contato recente".
-    const incluirRecentes = document.getElementById("prosp-follow-up").checked || modo.indexOf("fu:") === 0;
+    const incluirRecentes = ehDestinoFollowupProsp(modo);
     const base = baseDoDestinoProsp(modo);
     const vistos = new Set(), out = [];
     base.forEach(m => {
@@ -10408,6 +10427,11 @@
       const n = listaMarcas.filter(m => m.situacao === s && temEmailLead(m)).length;
       html += '<option value="situacao:' + escaparAtributo(s) + '">Só: ' + escaparAtributo(s) + ' (' + n + ')</option>';
     });
+    const gruposEnv = gruposEnviosRecentes().map(g => ({ g, n: listaMarcas.filter(m => m.email && g.emails.has(m.email.trim().toLowerCase())).length })).filter(x => x.n);
+    if (gruposEnv.length) {
+      html += '<optgroup label="📬 Quem recebeu um envio (últimos 7 dias)">' + gruposEnv.map(({ g, n }) =>
+        '<option value="env:' + escaparAtributo(encodeURIComponent(g.chave)) + '">' + formatarData(g.dia).slice(0, 5) + " · " + escH(g.assunto) + " (" + n + ")</option>").join("") + "</optgroup>";
+    }
     html += '<option value="eu">Só pra mim (teste)</option>';
     const anterior = sel.value;
     // Se o grupo de follow-up escolhido acabou de esvaziar (todos enviados), mantém ele (0) em vez de pular pra outro grupo.
@@ -10425,7 +10449,7 @@
     const base = baseDoDestinoProsp(modo);
     const comEmail = destinatariosProsp().length;
     const semEmail = base.length - base.filter(temEmailLead).length;
-    const recentes = document.getElementById("prosp-follow-up").checked || modo.indexOf("fu:") === 0 ? 0 : base.filter(m => temEmailLead(m) && contatoRecenteProsp(m)).length;
+    const recentes = ehDestinoFollowupProsp(modo) ? 0 : base.filter(m => temEmailLead(m) && contatoRecenteProsp(m)).length;
     const semIdeia = destinatariosProsp().filter(m => faltaCampoProsp(m).length).length;
     alvo.textContent = (comEmail - semIdeia) + " marca(s) vão receber" + (semEmail > 0 ? " · " + semEmail + " sem e-mail ficaram de fora" : "") +
       (recentes > 0 ? " · " + recentes + " com contato nos últimos 30 dias ficaram de fora" : "");
@@ -10749,7 +10773,7 @@
       }
     }
     if (destinatarios.length === 0) {
-      const ehFu = document.getElementById("prosp-follow-up").checked || modo.indexOf("fu:") === 0;
+      const ehFu = ehDestinoFollowupProsp(modo);
       const recentes = ehFu ? 0 : baseDoDestinoProsp(modo).filter(m => temEmailLead(m) && contatoRecenteProsp(m)).length;
       if (recentes) alert("Essas marcas ficaram de fora porque você falou com elas nos últimos 30 dias.\n\nSe é um follow-up (ou uma resposta) pra elas, marque a caixinha \"É follow-up: incluir quem teve contato nos últimos 30 dias\" e clique em disparar de novo.");
       else alert("Não sobrou ninguém pra enviar (todos já receberam este assunto ou estão no descadastro).");
