@@ -10699,7 +10699,7 @@
     const ex = camposDaMarcaNoTextoProsp().length ? marcaDaPreviaProsp() : null;
     try {
       r = ex ? await chamarEnviarEmails([{ email: MEU_EMAIL, nome: "Talissa", marca: ex.marca || "", contato: contatoProsp(ex) }], "(teste " + (ex.marca || "") + ") " + aplicarVariaveisTexto(assunto, ex), aplicarVariaveis(html, ex))
-             : await chamarEnviarEmails([{ email: MEU_EMAIL, nome: "Talissa", marca: "Marca Exemplo" }], assunto, html);
+             : await chamarEnviarEmails([{ email: MEU_EMAIL, nome: "Talissa", marca: "Marca Exemplo" }], aplicarVariaveisTexto(assunto, { marca: "Marca Exemplo" }), aplicarVariaveis(html, { marca: "Marca Exemplo" }));
     }
     catch (e) { alert("Não consegui enviar o teste: " + e.message + "\n\nSe o Resend ainda não foi configurado, use o modo Rascunho (Gmail)."); return; }
     if (r.erro) { alert("Não consegui enviar o teste: " + r.erro); return; }
@@ -10768,8 +10768,11 @@
     const confirmados = [];   // por marca: só quem saiu de verdade
     const lotes = [];
     for (let i = 0; i < destinatarios.length; i += 100) lotes.push(destinatarios.slice(i, i + 100));
-    if (porMarca) {
-      // Cada marca tem o seu texto: monta aqui e manda um por um (a função do Supabase não precisa mudar).
+    // Sempre monta o e-mail de cada marca AQUI ({{contato}}, {{marca}}, {{produto}}...) e manda um por um:
+    // a função enviar-emails publicada no Supabase é antiga e só troca {{nome}}/{{marca}}
+    // (o {{contato}} saía cru). Assim não depende da versão que está lá.
+    const umPorUm = true;
+    if (umPorUm) {
       for (let i = 0; i < destinatarios.length; i++) {
         const m = destinatarios[i];
         let r;
@@ -10797,7 +10800,7 @@
       if (r.cotaAcabou) { cotaAcabou = true; break; }
     }
 
-    if (porMarca) {
+    if (umPorUm) {
       const ok = confirmados.filter(m => m.id);
       if (ok.length) {
         await salvarSeguro("marcas", sb.from("marcas").update({ enviado_em: hojeISO() }).in("id", ok.map(m => m.id)));
