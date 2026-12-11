@@ -7944,7 +7944,7 @@
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
-    ctx.fillStyle = "#F5F5F7"; ctx.fillRect(0, 0, W, H);   // fundo do painel (antes: creme)
+    ctx.fillStyle = C.creme; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = C.blush; ctx.lineWidth = 2; ctx.strokeRect(36, 36, W - 72, H - 72);
     ctx.textBaseline = "alphabetic";
     let y = M + 40;
