@@ -10417,7 +10417,8 @@
     return [...grupos.values()].sort((a, b) => a.dia < b.dia ? 1 : a.dia > b.dia ? -1 : 0);
   }
   // Destinos que são resposta/follow-up: não tiram quem teve contato recente.
-  const ehDestinoFollowupProsp = (modo) => document.getElementById("prosp-follow-up").checked || modo.indexOf("fu:") === 0 || modo.indexOf("env:") === 0;
+  // Selecionadas e favoritadas também: foi você que escolheu uma por uma, então vão mesmo com contato recente.
+  const ehDestinoFollowupProsp = (modo) => document.getElementById("prosp-follow-up").checked || modo.indexOf("fu:") === 0 || modo.indexOf("env:") === 0 || modo === "selecionadas" || modo === "favoritas";
   function baseDoDestinoProsp(modo) {
     if (modo.indexOf("env:") === 0) {
       const g = gruposEnviosRecentes().find(x => x.chave === decodeURIComponent(modo.slice(4)));
