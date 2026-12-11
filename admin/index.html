@@ -2146,6 +2146,38 @@
   .crm-seq-passo-txt { font-size: 0.8rem; color: var(--texto-suave); white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   .crm-seq-passo-acoes { margin-top: auto; }
 
+  /* === TAREFAS (to-do além da produção, 2026-12) === */
+  #aba-tarefas .todo-wrap { max-width: 860px; }
+  .todo-add { display: grid; grid-template-columns: minmax(0, 1fr) 170px 150px auto; gap: 10px; align-items: center; background: var(--branco); border: 1px solid var(--borda); border-radius: 18px; padding: 12px; margin-bottom: 16px; }
+  .todo-add input, .todo-add select, .todo-linha input, .todo-linha select { min-width: 0; border: 1px solid var(--borda); border-radius: 10px; background: var(--branco); padding: 9px 10px; font: inherit; font-size: 0.9rem; color: var(--preto); }
+  .todo-add #todo-novo { border: none; font-size: 1rem; padding: 10px 6px; background: transparent; }
+  .todo-add #todo-novo:focus { outline: none; }
+  .todo-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .todo-grupo { margin-bottom: 18px; }
+  .todo-grupo-tit { font-size: 0.78rem; font-weight: 600; color: var(--texto-suave); margin: 0 4px 8px; display: flex; gap: 8px; align-items: center; }
+  .todo-grupo-tit.atrasado { color: var(--erro, #C0533A); }
+  .todo-caixa { background: var(--branco); border: 1px solid var(--borda); border-radius: 18px; overflow: hidden; }
+  .todo-linha { display: grid; grid-template-columns: 22px minmax(0, 1fr) 150px 140px 26px; gap: 10px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--borda); }
+  .todo-linha:first-child { border-top: none; }
+  .todo-linha .todo-tit { border-color: transparent; background: transparent; font-size: 0.95rem; padding: 7px 6px; }
+  .todo-linha .todo-tit:hover, .todo-linha .todo-tit:focus { border-color: var(--borda); background: var(--branco); outline: none; }
+  .todo-linha select, .todo-linha input[type="date"] { font-size: 0.8rem; padding: 6px 8px; border-color: transparent; background: var(--fundo-sutil, rgba(0,0,0,0.04)); }
+  .todo-linha.feita .todo-tit { text-decoration: line-through; color: var(--texto-suave); }
+  .todo-linha.feita .dash-check { background: var(--acento); border-color: var(--acento); }
+  .todo-x { border: none; background: none; color: var(--texto-suave); font-size: 1.1rem; cursor: pointer; padding: 0; line-height: 1; }
+  .todo-x:hover { color: var(--erro, #C0533A); }
+  .todo-feitas { margin-top: 10px; }
+  .todo-feitas summary { cursor: pointer; font-size: 0.85rem; color: var(--texto-suave); margin: 0 4px 10px; }
+  .todo-feitas-acoes { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .todo-vazio { padding: 22px; text-align: center; color: var(--texto-suave); font-size: 0.9rem; }
+  @media (max-width: 780px) {
+    .todo-add { grid-template-columns: 1fr 1fr; }
+    .todo-add #todo-novo { grid-column: 1 / -1; }
+    .todo-add button { grid-column: 1 / -1; padding: 11px 16px; font-size: 0.9rem; }
+    .todo-linha { grid-template-columns: 22px minmax(0, 1fr) 26px; row-gap: 4px; }
+    .todo-linha select, .todo-linha input[type="date"] { grid-column: 2; }
+    .todo-linha .todo-x { grid-column: 3; grid-row: 1; }
+  }
 </style>
 <!-- Aplica o tema salvo (claro/escuro) antes da página desenhar, sem flash. -->
 <script>
@@ -2174,6 +2206,11 @@
       <button class="nav-item" data-aba="dashboard" title="Início">
         <span class="icone"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span>
         <span class="rotulo-nav">Início</span>
+      </button>
+      <button class="nav-item" data-aba="tarefas" title="Tarefas">
+        <span class="icone"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg></span>
+        <span class="rotulo-nav">Tarefas</span>
+        <span class="nav-badge" id="badge-tarefas" title="Tarefas pra hoje ou atrasadas" hidden>0</span>
       </button>
       <button class="nav-item" data-aba="producao" data-nav-producao-raiz title="Produção">
         <span class="icone"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.3"/><rect x="9.5" y="4" width="5" height="10" rx="1.3"/><rect x="16" y="4" width="5" height="13" rx="1.3"/></svg></span>
@@ -2637,6 +2674,25 @@
     </section>
 
     <!-- ===================== ABA PRECIFICAÇÃO ===================== -->
+    <!-- ===================== ABA TAREFAS ===================== -->
+    <section class="aba" id="aba-tarefas">
+      <div class="todo-wrap">
+        <form class="todo-add" id="todo-form" autocomplete="off">
+          <input type="text" id="todo-novo" placeholder="Nova tarefa… (ex.: Gerar NF da Collum)" aria-label="Nova tarefa">
+          <select id="todo-cat" aria-label="Categoria"></select>
+          <input type="date" id="todo-data" aria-label="Data (opcional)" title="Data (opcional)">
+          <button type="submit" class="botao prosp-btn-disparar crm-btn-mini">Adicionar</button>
+        </form>
+        <div class="todo-filtros" id="todo-filtros"></div>
+        <div id="todo-lista"></div>
+        <details class="todo-feitas" id="todo-feitas" hidden>
+          <summary id="todo-feitas-tit">Concluídas</summary>
+          <div class="todo-caixa" id="todo-feitas-lista"></div>
+          <div class="todo-feitas-acoes"><button type="button" class="link-acao" id="todo-limpar">Apagar as concluídas</button></div>
+        </details>
+      </div>
+    </section>
+
     <section class="aba" id="aba-precificacao">
       <div class="prosp-cards" id="orc-cards"></div>
       <div class="leads-view-switch orc-switch" role="group" aria-label="Precificação">
@@ -4135,8 +4191,8 @@
   }
 
   // ---- Navegação (abas + gaveta no celular) ----
-  const TITULOS_ABA = { dashboard: "👋 Início", portfolio: "Suas Métricas", marcas: "Leads", prospeccao: "Prospecção", precificacao: "Precificação", calendario: "Calendário", campanhas: "Campanhas", central: "Central de Conteúdo", producao: "Produção", checklist: "Checklist", roteiros: "Roteiros", transcricoes: "Transcrições", mensagens: "Mensagens" };
-  const CARREGADORES_ABA = { dashboard: carregarDashboard, portfolio: carregarPortfolio, marcas: carregarMarcas, prospeccao: carregarProspeccao, precificacao: carregarPrecificacao, calendario: carregarCalendario, campanhas: carregarCampanhas, central: carregarCentral, producao: carregarProducao, checklist: carregarChecklist, roteiros: carregarRoteiros, transcricoes: carregarTranscricoes, mensagens: carregarMensagens };
+  const TITULOS_ABA = { dashboard: "👋 Início", tarefas: "Tarefas", portfolio: "Suas Métricas", marcas: "Leads", prospeccao: "Prospecção", precificacao: "Precificação", calendario: "Calendário", campanhas: "Campanhas", central: "Central de Conteúdo", producao: "Produção", checklist: "Checklist", roteiros: "Roteiros", transcricoes: "Transcrições", mensagens: "Mensagens" };
+  const CARREGADORES_ABA = { dashboard: carregarDashboard, tarefas: carregarTarefasTodo, portfolio: carregarPortfolio, marcas: carregarMarcas, prospeccao: carregarProspeccao, precificacao: carregarPrecificacao, calendario: carregarCalendario, campanhas: carregarCampanhas, central: carregarCentral, producao: carregarProducao, checklist: carregarChecklist, roteiros: carregarRoteiros, transcricoes: carregarTranscricoes, mensagens: carregarMensagens };
   const abasCarregadas = new Set();
 
   function abrirAba(nome) {
@@ -4556,6 +4612,11 @@
     marcasTodas.map(marcaAtual).filter(followupAtivoCrm).forEach(m => {
       itensProducaoDash.push({ id: "crm::" + m.id, tarefaId: m.id, data: m.proximo_contato, marca: m.marca, tipo: "Follow-up", titulo: escH(tituloFollowupCrm(m)), origem: "crm" });
     });
+    // Tarefas da aba Tarefas que têm data.
+    (await lerTodos()).filter(t => !t.feito && t.data).forEach(t => {
+      itensProducaoDash.push({ id: "todo::" + t.id, tarefaId: t.id, data: t.data, marca: "", tipo: nomeCatTodo(t.cat), titulo: escH(t.titulo), origem: "todo" });
+    });
+    atualizarBadgeTodo();
     const tarefasHoje = tarefasHojeRaw.concat(itensProducaoDash.filter(i => i.data === hoje));
     const tarefasAtrasadas = tarefasAtrasadasRaw.concat(itensProducaoDash.filter(i => i.data < hoje)).sort((a, b) => a.data < b.data ? -1 : 1);
     const tarefasProximas = tarefasProximasRaw.concat(itensProducaoDash.filter(i => i.data > hoje)).sort((a, b) => a.data < b.data ? -1 : 1).slice(0, 8);
@@ -4881,7 +4942,10 @@
     alvo.querySelectorAll(".botao-concluir-tarefa-dash").forEach(botao => {
       botao.addEventListener("click", async (evento) => {
         evento.stopPropagation();
-        if (botao.dataset.origem === "crm") {
+        if (botao.dataset.origem === "todo") {
+          await concluirTodo(botao.dataset.tarefaId, true);
+          if (abasCarregadas.has("tarefas")) renderTodos();
+        } else if (botao.dataset.origem === "crm") {
           // ✓ num follow-up = "Já enviei" (o motor agenda o próximo passo).
           if (!listaMarcas.length) await carregarMarcas();
           const lead = listaMarcas.find(m => m.id === botao.dataset.tarefaId);
@@ -4932,6 +4996,7 @@
   // Clicar numa linha de "Precisa de você" leva direto pro card (Produção)
   // ou pro item da agenda (Calendário), já abrindo o card/modal certo.
   async function abrirTarefaDoDashboard(id, origem, projetoId) {
+    if (origem === "todo") { abrirAba("tarefas"); if (abasCarregadas.has("tarefas")) renderTodos(); return; }
     if (origem === "crm") {
       if (!listaMarcas.length) await carregarMarcas();
       abrirMensagemCrm(listaMarcas.find(m => m.id === id));
@@ -7195,6 +7260,136 @@
       mostrarToastFav("Agendei o follow-up de " + alvo.length + " marcas em Abordado: " + POR_DIA + " por dia útil, até " + formatarData(ultimoDia));
     }
   }
+
+  // ====================================================================
+  // TAREFAS (to-do além da produção): NF, cobrar cliente, portfólio, meu Instagram...
+  // Guardado em configuracoes, chave "minhas_tarefas" = JSON [{id, titulo, cat, data, feito, feito_em, criado}].
+  // As que têm data entram no "Precisa de você" da Início (origem "todo").
+  // ====================================================================
+  const CATEGORIAS_TODO = [
+    { id: "financeiro", nome: "💰 Financeiro" },
+    { id: "portfolio", nome: "🎞️ Portfólio" },
+    { id: "instagram", nome: "📱 Meu Instagram" },
+    { id: "admin", nome: "📋 Administrativo" },
+    { id: "outros", nome: "✨ Outros" }
+  ];
+  const nomeCatTodo = (id) => (CATEGORIAS_TODO.find(c => c.id === id) || CATEGORIAS_TODO[CATEGORIAS_TODO.length - 1]).nome;
+  let listaTodos = [];
+  let filtroTodo = "todas";
+  let timerTodo = null;
+  async function lerTodos() {
+    const { data, error } = await sb.from("configuracoes").select("valor").eq("chave", "minhas_tarefas").maybeSingle();
+    if (error) return listaTodos;
+    try { listaTodos = data && data.valor ? JSON.parse(data.valor) : []; } catch (e) { listaTodos = []; }
+    if (!Array.isArray(listaTodos)) listaTodos = [];
+    return listaTodos;
+  }
+  async function salvarTodos() {
+    clearTimeout(timerTodo); timerTodo = null;
+    await salvarSeguro("configuracoes", sb.from("configuracoes").upsert({ chave: "minhas_tarefas", valor: JSON.stringify(listaTodos), updated_at: new Date().toISOString() }));
+    atualizarBadgeTodo();
+  }
+  function salvarTodosDepois() { clearTimeout(timerTodo); timerTodo = setTimeout(salvarTodos, 600); }
+  function atualizarBadgeTodo() {
+    const b = document.getElementById("badge-tarefas"); if (!b) return;
+    const n = listaTodos.filter(t => !t.feito && t.data && t.data <= hojeISO()).length;
+    b.textContent = n; b.hidden = !n;
+  }
+  async function carregarTarefasTodo() {
+    document.getElementById("todo-cat").innerHTML = CATEGORIAS_TODO.map(c => '<option value="' + c.id + '">' + escH(c.nome) + "</option>").join("");
+    await lerTodos();
+    renderTodos();
+  }
+  function rotuloDataTodo(d) {
+    if (!d) return "";
+    const dt = new Date(d + "T00:00:00");
+    const sem = dt.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
+    return sem.charAt(0).toUpperCase() + sem.slice(1) + ", " + String(dt.getDate()).padStart(2, "0") + "/" + String(dt.getMonth() + 1).padStart(2, "0");
+  }
+  function linhaTodoHtml(t) {
+    return '<div class="todo-linha' + (t.feito ? " feita" : "") + '" data-todo="' + escH(t.id) + '">' +
+      '<button type="button" class="dash-check" data-todo-check title="' + (t.feito ? "Desmarcar" : "Concluir") + '" aria-label="Concluir"></button>' +
+      '<input type="text" class="todo-tit" data-todo-campo="titulo" value="' + escH(t.titulo) + '" aria-label="Tarefa">' +
+      '<select data-todo-campo="cat" aria-label="Categoria">' + CATEGORIAS_TODO.map(c => '<option value="' + c.id + '"' + (c.id === t.cat ? " selected" : "") + ">" + escH(c.nome) + "</option>").join("") + "</select>" +
+      '<input type="date" data-todo-campo="data" value="' + escH(t.data || "") + '" aria-label="Data" title="' + (t.data ? escH(rotuloDataTodo(t.data)) : "Sem data") + '">' +
+      '<button type="button" class="todo-x" data-todo-apagar title="Apagar">×</button>' +
+    "</div>";
+  }
+  function renderTodos() {
+    const hoje = hojeISO(), em7 = somarDiasCorridosISO(hoje, 7);
+    const abertas = listaTodos.filter(t => !t.feito);
+    const filtradas = abertas.filter(t => filtroTodo === "todas" || t.cat === filtroTodo);
+    // Filtros com contagem
+    document.getElementById("todo-filtros").innerHTML =
+      '<button type="button" class="pill-filtro' + (filtroTodo === "todas" ? " ativo" : "") + '" data-todo-filtro="todas">Todas (' + abertas.length + ")</button>" +
+      CATEGORIAS_TODO.map(c => { const n = abertas.filter(t => t.cat === c.id).length; return n || filtroTodo === c.id ? '<button type="button" class="pill-filtro' + (filtroTodo === c.id ? " ativo" : "") + '" data-todo-filtro="' + c.id + '">' + escH(c.nome) + " (" + n + ")</button>" : ""; }).join("");
+    const porData = (a, b) => (a.data || "") < (b.data || "") ? -1 : (a.data || "") > (b.data || "") ? 1 : 0;
+    const grupos = [
+      { tit: "Atrasadas", cls: "atrasado", itens: filtradas.filter(t => t.data && t.data < hoje).sort(porData) },
+      { tit: "Hoje", cls: "", itens: filtradas.filter(t => t.data === hoje) },
+      { tit: "Próximos 7 dias", cls: "", itens: filtradas.filter(t => t.data && t.data > hoje && t.data <= em7).sort(porData) },
+      { tit: "Mais pra frente", cls: "", itens: filtradas.filter(t => t.data && t.data > em7).sort(porData) },
+      { tit: "Sem data", cls: "", itens: filtradas.filter(t => !t.data) }
+    ].filter(g => g.itens.length);
+    document.getElementById("todo-lista").innerHTML = grupos.length
+      ? grupos.map(g => '<div class="todo-grupo"><div class="todo-grupo-tit ' + g.cls + '">' + g.tit + " · " + g.itens.length + '</div><div class="todo-caixa">' + g.itens.map(linhaTodoHtml).join("") + "</div></div>").join("")
+      : '<div class="todo-caixa"><div class="todo-vazio">' + (abertas.length ? "Nada nessa categoria. 🎉" : "Nenhuma tarefa pendente. Escreva a primeira ali em cima. ✨") + "</div></div>";
+    const feitas = listaTodos.filter(t => t.feito).sort((a, b) => (a.feito_em || "") < (b.feito_em || "") ? 1 : -1);
+    const det = document.getElementById("todo-feitas");
+    det.hidden = !feitas.length;
+    document.getElementById("todo-feitas-tit").textContent = "Concluídas (" + feitas.length + ")";
+    document.getElementById("todo-feitas-lista").innerHTML = feitas.slice(0, 50).map(linhaTodoHtml).join("");
+    atualizarBadgeTodo();
+  }
+  async function concluirTodo(id, feito) {
+    if (!listaTodos.length) await lerTodos();
+    const t = listaTodos.find(x => x.id === id); if (!t) return;
+    t.feito = feito; t.feito_em = feito ? new Date().toISOString() : null;
+    await salvarTodos();
+  }
+  document.getElementById("todo-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const campo = document.getElementById("todo-novo");
+    const titulo = campo.value.trim(); if (!titulo) { campo.focus(); return; }
+    listaTodos.unshift({ id: "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), titulo, cat: document.getElementById("todo-cat").value,
+      data: document.getElementById("todo-data").value || null, feito: false, feito_em: null, criado: new Date().toISOString() });
+    campo.value = ""; document.getElementById("todo-data").value = "";
+    renderTodos(); campo.focus();
+    await salvarTodos();
+  });
+  const abaTodo = document.getElementById("aba-tarefas");
+  abaTodo.addEventListener("click", async (e) => {
+    const f = e.target.closest("[data-todo-filtro]");
+    if (f) { filtroTodo = f.dataset.todoFiltro; renderTodos(); return; }
+    const linha = e.target.closest("[data-todo]"); if (!linha) return;
+    const id = linha.dataset.todo, t = listaTodos.find(x => x.id === id); if (!t) return;
+    if (e.target.closest("[data-todo-check]")) {
+      t.feito = !t.feito; t.feito_em = t.feito ? new Date().toISOString() : null;
+      renderTodos(); await salvarTodos();
+    } else if (e.target.closest("[data-todo-apagar]")) {
+      if (!confirm("Apagar a tarefa \"" + t.titulo + "\"?")) return;
+      listaTodos = listaTodos.filter(x => x.id !== id); renderTodos(); await salvarTodos();
+    }
+  });
+  abaTodo.addEventListener("input", (e) => {
+    const linha = e.target.closest("[data-todo]"); if (!linha || !e.target.dataset.todoCampo) return;
+    const t = listaTodos.find(x => x.id === linha.dataset.todo); if (!t) return;
+    if (e.target.dataset.todoCampo === "titulo") { t.titulo = e.target.value; salvarTodosDepois(); }
+  });
+  abaTodo.addEventListener("change", async (e) => {
+    const linha = e.target.closest("[data-todo]"); if (!linha || !e.target.dataset.todoCampo) return;
+    const t = listaTodos.find(x => x.id === linha.dataset.todo); if (!t) return;
+    const k = e.target.dataset.todoCampo;
+    if (k === "titulo") { t.titulo = e.target.value.trim() || t.titulo; await salvarTodos(); return; }
+    t[k] = e.target.value || (k === "data" ? null : t[k]);
+    renderTodos(); await salvarTodos();   // data/categoria mudam o grupo
+  });
+  abaTodo.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches(".todo-tit")) e.target.blur(); });
+  document.getElementById("todo-limpar").addEventListener("click", async () => {
+    const n = listaTodos.filter(t => t.feito).length;
+    if (!n || !confirm("Apagar as " + n + " tarefas concluídas?")) return;
+    listaTodos = listaTodos.filter(t => !t.feito); renderTodos(); await salvarTodos();
+  });
 
   // ====================================================================
   // PRECIFICAÇÃO (fase 2): tabela de preços, pacotes prontos e orçamento
