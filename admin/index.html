@@ -2655,6 +2655,7 @@
           <div class="prosp-rot">Itens <span>quantidade e preço de cada (vazio = preço da tabela)</span></div>
           <div id="orc-itens"></div>
           <button type="button" class="orc-mais" id="orc-add-item">+ Adicionar item</button>
+          <button type="button" class="orc-mais" id="orc-add-livre">✏️ Escrever um item</button>
           <div class="orc-duas">
             <div><div class="prosp-rot">Direito de uso</div><select id="orc-direito" class="campo-busca prosp-campo"></select></div>
             <div><div class="prosp-rot">Exclusividade</div><select id="orc-exclus" class="campo-busca prosp-campo"></select></div>
@@ -7210,14 +7211,24 @@
   const itemTabela = (id) => precificacao.tabela.itens.find(i => i.id === id);
   const direitoTabela = (id) => precificacao.tabela.direitos.find(d => d.id === id) || { nome: "—", pct: 0 };
   const exclusTabela = (id) => precificacao.tabela.exclusividades.find(d => d.id === id) || { nome: "Sem exclusividade", pct: 0 };
+  // Item escrito à mão no orçamento (fora da tabela): { item: "livre", nome, qtd, preco }
+  const ITEM_LIVRE = "livre";
+  const ehItemLivre = (l) => l && l.item === ITEM_LIVRE;
+  function nomeItemOrc(l) {
+    if (ehItemLivre(l)) return String(l.nome || "").trim();
+    const it = itemTabela(l.item); return it ? it.nome : "";
+  }
+  // Valor da linha pra mostrar: item sem preço aparece como "incluso"
+  const valorLinhaOrc = (l) => { const v = precoUnitOrc(l) * Number(l.qtd); return v ? formatarMoeda(v) : "incluso"; };
   // Preço de cada unidade: o digitado na linha, senão o da tabela (combo a partir de 2).
   function precoUnitOrc(linha) {
     if (linha.preco != null && linha.preco !== "") return Number(linha.preco) || 0;
+    if (ehItemLivre(linha)) return 0;
     const it = itemTabela(linha.item); if (!it) return 0;
     return Number(linha.qtd) >= 2 && it.combo ? Number(it.combo) : Number(it.preco) || 0;
   }
   function calcularOrc(o) {
-    const linhas = (o.itens || []).filter(l => itemTabela(l.item) && Number(l.qtd) > 0);
+    const linhas = (o.itens || []).filter(l => (ehItemLivre(l) ? nomeItemOrc(l) : itemTabela(l.item)) && Number(l.qtd) > 0);
     const sub = linhas.reduce((t, l) => t + precoUnitOrc(l) * Number(l.qtd), 0);
     const dir = sub * (direitoTabela(o.direito).pct || 0) / 100;
     const exc = sub * (o.exclusividade ? exclusTabela(o.exclusividade).pct || 0 : 0) / 100;
@@ -7230,12 +7241,11 @@
   // "2 vídeos UGC + 3 fotos do produto"
   function escopoOrc(o) {
     return calcularOrc(o).linhas.map(l => {
-      const nome = itemTabela(l.item).nome;
-      return l.qtd + "x " + nome;
+      return l.qtd + "x " + nomeItemOrc(l);
     }).join(" + ");
   }
   function orcDoPacote(p) {
-    return Object.assign(novoOrcamento(), { itens: p.itens.map(i => ({ item: i.item, qtd: i.qtd, preco: null })), direito: p.direito || "", desconto: p.desconto || 0, pacote: p.id });
+    return Object.assign(novoOrcamento(), { itens: p.itens.map(i => ({ item: i.item, qtd: i.qtd, preco: null, nome: i.nome })), direito: p.direito || "", desconto: p.desconto || 0, pacote: p.id });
   }
 
   async function carregarPrecificacao() {
@@ -7287,8 +7297,10 @@
     document.getElementById("orc-pacote").innerHTML = '<option value="">Montar do zero</option>' +
       precificacao.pacotes.map(p => '<option value="' + p.id + '"' + (o.pacote === p.id ? " selected" : "") + ">" + escH(p.nome) + " · " + formatarMoeda(calcularOrc(orcDoPacote(p)).total) + "</option>").join("");
     document.getElementById("orc-itens").innerHTML = o.itens.length ? o.itens.map((l, i) =>
-      '<div class="orc-item-linha" data-i="' + i + '">' +
-        '<select data-orc-campo="item">' + t.itens.map(it => '<option value="' + it.id + '"' + (it.id === l.item ? " selected" : "") + ">" + escH(it.nome) + "</option>").join("") + "</select>" +
+      '<div class="orc-item-linha' + (ehItemLivre(l) ? " orc-item-livre" : "") + '" data-i="' + i + '">' +
+        (ehItemLivre(l)
+          ? '<input type="text" data-orc-campo="nome" value="' + escH(l.nome || "") + '" placeholder="Escreva o item (ex.: 1 story de divulgação)" aria-label="Item escrito por você">'
+          : '<select data-orc-campo="item">' + t.itens.map(it => '<option value="' + it.id + '"' + (it.id === l.item ? " selected" : "") + ">" + escH(it.nome) + "</option>").join("") + "</select>") +
         '<input type="number" min="1" step="1" data-orc-campo="qtd" value="' + escH(l.qtd) + '" aria-label="Quantidade">' +
         '<div class="orc-preco"><span>R$</span><input type="number" min="0" step="1" data-orc-campo="preco" value="' + (l.preco == null ? "" : escH(l.preco)) + '" placeholder="' + precoUnitOrc(Object.assign({}, l, { preco: null })) + '" aria-label="Preço de cada"></div>' +
         '<button type="button" class="orc-x" data-orc-remover="' + i + '" title="Tirar">×</button>' +
@@ -7318,7 +7330,7 @@
     let html = "";
     if (!c.linhas.length) html = '<p class="orc-vazio">O resumo aparece aqui.</p>';
     else {
-      c.linhas.forEach(l => { html += linha(l.qtd + "x " + escH(itemTabela(l.item).nome) + ' <em>' + formatarMoeda(precoUnitOrc(l)) + " cada</em>", formatarMoeda(precoUnitOrc(l) * l.qtd)); });
+      c.linhas.forEach(l => { html += linha(l.qtd + "x " + escH(nomeItemOrc(l)) + (precoUnitOrc(l) ? ' <em>' + formatarMoeda(precoUnitOrc(l)) + " cada</em>" : ""), valorLinhaOrc(l)); });
       if (c.dir) html += linha("Direito de uso · " + escH(dir.nome) + " (+" + dir.pct + "%)", formatarMoeda(c.dir));
       else html += linha("Direito de uso · " + escH(dir.nome), "incluso");
       if (c.exc) html += linha(escH(exc.nome) + " (+" + exc.pct + "%)", formatarMoeda(c.exc));
@@ -7336,7 +7348,9 @@
     const o = orcAtual;
     document.querySelectorAll("#orc-itens .orc-item-linha").forEach(el => {
       const l = o.itens[Number(el.dataset.i)]; if (!l) return;
-      l.item = el.querySelector('[data-orc-campo="item"]').value;
+      const campoItem = el.querySelector('[data-orc-campo="item"]');
+      if (campoItem) l.item = campoItem.value;
+      else { l.item = ITEM_LIVRE; l.nome = el.querySelector('[data-orc-campo="nome"]').value; }
       l.qtd = Math.max(1, parseInt(el.querySelector('[data-orc-campo="qtd"]').value, 10) || 1);
       const p = el.querySelector('[data-orc-campo="preco"]').value;
       l.preco = p === "" ? null : Number(p);
@@ -7357,8 +7371,7 @@
     const contato = lead ? (nomeContatoValido(lead) || (lead.marca ? "pessoal da " + lead.marca : "")) : "";
     const marca = lead ? lead.marca : "[MARCA]";
     const itens = c.linhas.map(l => {
-      const nome = itemTabela(l.item).nome;
-      return "• " + l.qtd + "x " + nome + (o.mostrarValores !== false ? " — " + formatarMoeda(precoUnitOrc(l) * l.qtd) : "");
+      return "• " + l.qtd + "x " + nomeItemOrc(l) + (o.mostrarValores !== false ? " — " + valorLinhaOrc(l) : "");
     });
     const linhas = [
       "Assunto: Proposta de conteúdo UGC · " + marca,
@@ -7493,6 +7506,13 @@
     orcAtual.itens.push({ item: (precificacao.tabela.itens[0] || {}).id, qtd: 1, preco: null });
     renderOrcamento();
   });
+  document.getElementById("orc-add-livre").addEventListener("click", () => {
+    lerFormOrc();
+    orcAtual.itens.push({ item: ITEM_LIVRE, nome: "", qtd: 1, preco: null });
+    renderOrcamento();
+    const campos = document.querySelectorAll('#orc-itens [data-orc-campo="nome"]');
+    if (campos.length) campos[campos.length - 1].focus();
+  });
   const formOrc = document.getElementById("orc-view-montar");
   formOrc.addEventListener("input", (e) => {
     if (e.target.closest("#orc-lead, #orc-pacote")) return;
@@ -7554,7 +7574,7 @@
     const mostrar = o.mostrarValores !== false;
     const W = 1080, M = 96, larg = W - 2 * M;
     const SERIF = '"The Seasons", "Playfair Display", Georgia, serif', SANS = '"Open Sauce One", Inter, system-ui, sans-serif', ASS = '"Snell Roundhand", "Apple Chancery", cursive';
-    const linhas = c.linhas.map(l => ({ rot: l.qtd + "x " + itemTabela(l.item).nome, val: mostrar ? formatarMoeda(precoUnitOrc(l) * l.qtd) : "" }));
+    const linhas = c.linhas.map(l => ({ rot: l.qtd + "x " + nomeItemOrc(l), val: mostrar || !precoUnitOrc(l) ? valorLinhaOrc(l) : "" }));
     linhas.push({ rot: "Direito de uso · " + dir.nome, val: c.dir ? (mostrar ? formatarMoeda(c.dir) : "") : "incluso" });
     if (exc.pct) linhas.push({ rot: exc.nome, val: mostrar ? formatarMoeda(c.exc) : "" });
     if (c.expr) linhas.push({ rot: "Entrega expressa", val: mostrar ? formatarMoeda(c.expr) : "" });
