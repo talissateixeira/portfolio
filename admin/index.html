@@ -10748,7 +10748,13 @@
         destinatarios = destinatarios.filter(m => !faltaCampoProsp(m).length);
       }
     }
-    if (destinatarios.length === 0) { alert("Não sobrou ninguém pra enviar (todos já receberam este assunto, estão no descadastro ou tiveram contato nos últimos 30 dias)."); return; }
+    if (destinatarios.length === 0) {
+      const ehFu = document.getElementById("prosp-follow-up").checked || modo.indexOf("fu:") === 0;
+      const recentes = ehFu ? 0 : baseDoDestinoProsp(modo).filter(m => temEmailLead(m) && contatoRecenteProsp(m)).length;
+      if (recentes) alert("Essas marcas ficaram de fora porque você falou com elas nos últimos 30 dias.\n\nSe é um follow-up (ou uma resposta) pra elas, marque a caixinha \"É follow-up: incluir quem teve contato nos últimos 30 dias\" e clique em disparar de novo.");
+      else alert("Não sobrou ninguém pra enviar (todos já receberam este assunto ou estão no descadastro).");
+      return;
+    }
     const textoAtual = document.getElementById(modoEscrita === "html" ? "prosp-corpo-html" : "prosp-corpo-texto").value + " " + assunto;
     if (/\[[A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{3,}\]/.test(textoAtual) && !confirm("O e-mail ainda tem um [COLCHETE] pra preencher (ex.: [IDEIA DE VÍDEO]). Quer disparar mesmo assim?")) return;
 
