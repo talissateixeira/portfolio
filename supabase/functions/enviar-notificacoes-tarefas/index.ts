@@ -2,7 +2,8 @@
 // Edge Function: enviar-notificacoes-tarefas
 //
 // Lê as tarefas do dia (calendario + tarefas_producao + follow-ups do CRM em
-// marcas.proximo_contato, com o passo do motor), monta um resumo e
+// marcas.proximo_contato, com o passo do motor + as "Minhas tarefas" da aba
+// Tarefas, em configuracoes.minhas_tarefas), monta um resumo e
 // envia uma notificação push para cada dispositivo inscrito em
 // push_subscriptions. É chamada todo dia de manhã pelo agendador (pg_cron).
 //
@@ -61,7 +62,7 @@ Deno.serve(async (req) => {
   const hoje = hojeNoFuso();
 
   // Pega as tarefas até hoje (inclui atrasadas) que ainda não foram concluídas.
-  const [calRes, prodRes, crmRes, passosRes] = await Promise.all([
+  const [calRes, prodRes, crmRes, passosRes, todoRes] = await Promise.all([
     sb.from("calendario")
       .select("titulo,marca,tipo,data")
       .eq("status", "a_fazer")
@@ -80,6 +81,8 @@ Deno.serve(async (req) => {
       .lte("proximo_contato", hoje)
       .neq("situacao", "Perdido"),
     sb.from("configuracoes").select("chave,valor").like("chave", "crm_lead_%"),
+    // To-do da aba Tarefas (NF, cobrar cliente, portfólio, Instagram...).
+    sb.from("configuracoes").select("valor").eq("chave", "minhas_tarefas").maybeSingle(),
   ]);
 
   // Nome do passo de cada lead (ex.: "Follow-up curto"), guardado pelo painel.
@@ -118,6 +121,18 @@ Deno.serve(async (req) => {
     if (t.prazo === hoje) deHoje.push(texto);
     else atrasadas++;
   }
+  // Minhas tarefas com data até hoje e ainda não feitas.
+  let minhas = 0;
+  try {
+    const lista = todoRes.data && todoRes.data.valor ? JSON.parse(todoRes.data.valor) : [];
+    for (const t of Array.isArray(lista) ? lista : []) {
+      if (!t || t.feito || !t.data || t.data > hoje) continue;
+      minhas++;
+      const texto = `✅ ${t.titulo}`;
+      if (t.data === hoje) deHoje.push(texto);
+      else atrasadas++;
+    }
+  } catch (_) { /* JSON quebrado: ignora */ }
   let followups = 0;
   for (const m of crmRes.data ?? []) {
     if (m.situacao === "Fechado" && !["antigo", "direito"].includes(seqDoLead[m.id])) continue;
@@ -167,5 +182,5 @@ Deno.serve(async (req) => {
     await sb.from("push_subscriptions").delete().in("endpoint", expiradas);
   }
 
-  return responder({ enviadas, total, atrasadas, followups, hoje, limpas: expiradas.length });
+  return responder({ enviadas, total, atrasadas, followups, minhas, hoje, limpas: expiradas.length });
 });
