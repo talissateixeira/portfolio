@@ -10293,6 +10293,12 @@
   function autolink(s) {
     // 1) links http(s) viram clicáveis
     s = s.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#5C7564;">$1</a>');
+    // 1b) site sem http ("talissamuller.com", "www.loja.com.br/x") também vira link.
+    //     Não pega e-mail (vem depois de @) nem o que já está dentro de um link http.
+    s = s.replace(/(^|[^\w@\/.:\-"'=])((?:www\.)?[a-z0-9][a-z0-9\-]*(?:\.[a-z0-9\-]+)*\.(?:com\.br|net\.br|org\.br|com|br|net|org|io|me|co|app|link|bio|site|store|shop)(?![\w\-])(?:\/[^\s<]*)?)/gi, function (m, pre, url) {
+      const limpo = url.replace(/[.,;:!?)]+$/, ""), resto = url.slice(limpo.length);
+      return pre + '<a href="https://' + limpo + '" style="color:#5C7564;">' + limpo + "</a>" + resto;
+    });
     // 2) @usuario (do Instagram) vira link. Só quando vem depois de espaço,
     //    início de linha ou "(", pra NÃO pegar o @ de um e-mail.
     s = s.replace(/(^|[\s(>])@([A-Za-z0-9_.]{1,30})/g, function (m, pre, user) {
