@@ -5311,6 +5311,7 @@
     listaMarcas = await consultarSeguro("marcas", sb.from("marcas").select("*").order("created_at", { ascending: false }));
     await distribuirAbordadosSemData();
     await moverImportadasParaSeqEmail();
+    await consertarCliquesReferencia();
     await processarPosVenda();
     marcarLeadsComoVistos();
     popularFiltrosLead();
@@ -6481,6 +6482,45 @@
     if (movidos < alvo.length) return;   // deu erro no meio: tenta de novo na próxima vez
     await sb.from("configuracoes").upsert({ chave: "crm_email_importadas_v1", valor: new Date().toISOString(), updated_at: new Date().toISOString() });
     if (movidos && typeof mostrarToastFav === "function") mostrarToastFav(movidos + " marcas importadas hoje foram pra \"Prospectar por e-mail\" (passo 1)");
+  }
+
+  // Conserto único (flag crm_conserto_em3_v1, 2026-12-11): ela clicou "Já enviei" no
+  // "Follow-up com uma referência" achando que era o lembrete curto. Desfaz esses cliques
+  // (passo 3 ou 4 da seq e-mail marcados a partir de 11/12): volta pro passo 3
+  // "Follow-up com uma referência", com a data certa, e apaga o registro na linha do tempo.
+  async function consertarCliquesReferencia() {
+    const CHAVE = "crm_conserto_em3_v1", DESDE = "2026-12-11";
+    const { data: flag, error } = await sb.from("configuracoes").select("valor").eq("chave", CHAVE).maybeSingle();
+    if (error || flag) return;
+    const seq = SEQUENCIAS_CRM.email;
+    const errados = (st) => (st.enviados || []).filter(e => e.seq === "email" && Number(e.passo) >= 2 && String(e.data || "") >= DESDE);
+    const alvo = listaMarcas.filter(m => errados(estadoDoLead(m)).length);
+    let ok = 0;
+    for (const lead of alvo) {
+      const st = Object.assign({}, estadoDoLead(lead)); delete st.derivado;
+      const tirar = errados(st);
+      st.enviados = (st.enviados || []).filter(e => tirar.indexOf(e) === -1);
+      st.seq = "email"; st.passo = 2;
+      if (!st.inicio) { const prim = st.enviados.find(e => e.seq === "email" && Number(e.passo) === 0); st.inicio = prim ? prim.data : null; }
+      const campos = { proximo_contato: proximaDataCrm(seq, st, 2) };
+      if (etapaDoLead(lead.situacao) === "Perdido") campos.situacao = "Abordado";
+      const { error: e1 } = await sb.from("configuracoes").upsert({ chave: "crm_lead_" + lead.id, valor: JSON.stringify(st), updated_at: new Date().toISOString() });
+      if (e1) continue;
+      estadoCrm[lead.id] = st;
+      const { error: e2 } = await sb.from("marcas").update(campos).eq("id", lead.id);
+      if (e2) continue;
+      Object.assign(lead, campos);
+      ok++;
+    }
+    if (alvo.length) {
+      try {
+        await sb.from("atividades").delete().in("marca_id", alvo.map(m => m.id)).gte("data", new Date(DESDE + "T00:00:00").toISOString())
+          .in("descricao", [seq.nome + " · " + seq.passos[2].t, seq.nome + " · " + seq.passos[3].t, seq.nome + " · " + seq.passos[3].t + " (sequência encerrada)"]);
+      } catch (e) { /* linha do tempo é só registro */ }
+    }
+    if (ok < alvo.length) return;   // algo falhou: tenta de novo na próxima vez
+    await sb.from("configuracoes").upsert({ chave: CHAVE, valor: new Date().toISOString(), updated_at: new Date().toISOString() });
+    if (ok && typeof mostrarToastFav === "function") mostrarToastFav(ok + " marca(s) voltaram pro passo \"Follow-up com uma referência\"");
   }
 
   // "Já enviei": marca o passo atual e agenda o próximo.
