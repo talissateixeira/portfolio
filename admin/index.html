@@ -2574,6 +2574,7 @@
             <p class="prosp-sel-vazio" id="prosp-sel-vazio" hidden>Nenhuma marca selecionada ainda. <button type="button" class="link-acao" id="prosp-ir-selecionar">Selecionar na aba Leads</button></p>
             <label class="prosp-check-linha"><input type="checkbox" id="prosp-pular-recebidos" checked> Pular quem já recebeu este mesmo assunto</label>
             <label class="prosp-check-linha"><input type="checkbox" id="prosp-follow-up"> É follow-up: incluir quem teve contato nos últimos 30 dias</label>
+            <label class="prosp-check-linha"><input type="checkbox" id="prosp-limitar" checked> Mandar no máximo <input type="number" id="prosp-limite" min="1" value="100" style="width:4.5em;margin:0 4px;padding:2px 6px;border-radius:8px;border:1px solid #ddd;font:inherit"> por dia (o que já saiu hoje conta; o resto fica pro dia seguinte)</label>
           </div>
 
           <div class="prosp-bloco">
@@ -11162,8 +11163,23 @@
 
     if (metodoEnvio === "rascunho") { abrirFilaRascunho(destinatarios, assunto); return; }
 
+    // Limite diário do Resend: conta o que já saiu hoje e manda só o que cabe.
+    let avisoLimite = "";
+    if (document.getElementById("prosp-limitar").checked) {
+      const limite = Math.max(1, parseInt(document.getElementById("prosp-limite").value, 10) || 100);
+      const meiaNoite = new Date(); meiaNoite.setHours(0, 0, 0, 0);
+      const { count, error: eCont } = await sb.from("email_envios").select("id", { count: "exact", head: true }).eq("status", "ok").gte("data", meiaNoite.toISOString());
+      const jaHoje = eCont ? 0 : (count || 0);
+      const cabem = limite - jaHoje;
+      if (cabem <= 0) { alert("Hoje já saíram " + jaHoje + " e-mails, e o seu limite é " + limite + " por dia.\n\nVolte amanhã e dispare de novo com a caixinha \"Pular quem já recebeu este mesmo assunto\" marcada: vai só pra quem faltou."); return; }
+      if (destinatarios.length > cabem) {
+        avisoLimite = "\n\nPelo seu limite de " + limite + " por dia" + (jaHoje ? " (já saíram " + jaHoje + " hoje)" : "") + ", vão agora só " + cabem + " das " + destinatarios.length + ". As outras " + (destinatarios.length - cabem) + " ficam pra amanhã: é só disparar de novo com \"Pular quem já recebeu\" marcado.";
+        destinatarios = destinatarios.slice(0, cabem);
+      }
+    }
+
     const nomeLista = document.getElementById("prosp-destino").selectedOptions[0].textContent;
-    if (!confirm("Vai para " + destinatarios.length + " marcas, da lista \"" + nomeLista + "\", e não dá pra desfazer.\n\nContinuar?")) return;
+    if (!confirm("Vai para " + destinatarios.length + " marcas, da lista \"" + nomeLista + "\", e não dá pra desfazer." + avisoLimite + "\n\nContinuar?")) return;
 
     const progresso = document.getElementById("prosp-progresso");
     const fill = document.getElementById("prosp-progresso-fill");
@@ -11248,6 +11264,12 @@
   }
 
   // ---- Fios da aba Prospecção (uma vez só) ----
+  (function () {
+    const lim = document.getElementById("prosp-limite"), chk = document.getElementById("prosp-limitar");
+    try { const v = localStorage.getItem("prosp_limite_dia"); if (v) lim.value = v; if (localStorage.getItem("prosp_limitar") === "0") chk.checked = false; } catch (e) { /* sem localStorage */ }
+    lim.addEventListener("change", () => { try { localStorage.setItem("prosp_limite_dia", lim.value); } catch (e) {} });
+    chk.addEventListener("change", () => { try { localStorage.setItem("prosp_limitar", chk.checked ? "1" : "0"); } catch (e) {} });
+  })();
   document.getElementById("prosp-destino").addEventListener("change", (evento) => {
     updateContagemDestino();
     const v = evento.target.value;
