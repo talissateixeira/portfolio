@@ -4178,6 +4178,19 @@
       return [];
     }
   }
+  // O Supabase devolve no máximo 1000 linhas por consulta. Pra tabelas que passam
+  // disso (marcas, crm_lead_<id>), busca de 1000 em 1000 até acabar.
+  // "montar" precisa criar a consulta do zero a cada página e ter uma ordem fixa.
+  async function consultarTodas(nomeTabela, montar) {
+    const PAGINA = 1000;
+    let todas = [];
+    for (let de = 0; ; de += PAGINA) {
+      const parte = await consultarSeguro(nomeTabela, montar().range(de, de + PAGINA - 1));
+      todas = todas.concat(parte);
+      if (parte.length < PAGINA) break;
+    }
+    return todas;
+  }
   async function salvarSeguro(nomeTabela, promessa) {
     try {
       const { data, error } = await promessa;
@@ -5377,7 +5390,7 @@
   async function carregarMarcas() {
     await migrarFunilCrm();
     await carregarEstadoCrm(true);
-    listaMarcas = await consultarSeguro("marcas", sb.from("marcas").select("*").order("created_at", { ascending: false }));
+    listaMarcas = await consultarTodas("marcas", () => sb.from("marcas").select("*").order("created_at", { ascending: false }).order("id", { ascending: true }));
     await distribuirAbordadosSemData();
     await moverImportadasParaSeqEmail();
     await consertarCliquesReferencia();
@@ -6299,7 +6312,7 @@
   async function carregarEstadoCrm(forcar) {
     if (crmCarregado && !forcar) return;
     const [linhas, modelos, dados] = await Promise.all([
-      consultarSeguro("configuracoes", sb.from("configuracoes").select("chave,valor").ilike("chave", "crm_lead_%")),
+      consultarTodas("configuracoes", () => sb.from("configuracoes").select("chave,valor").ilike("chave", "crm_lead_%").order("chave", { ascending: true })),
       consultarSeguro("mensagens_modelos", sb.from("mensagens_modelos").select("*").ilike("categoria", "Sequência · %").order("ordem", { ascending: true })),
       consultarSeguro("configuracoes", sb.from("configuracoes").select("chave,valor").in("chave", Object.values(CHAVES_MEUS_DADOS)))
     ]);
@@ -6961,7 +6974,7 @@
       try {
         await carregarPrecificacaoDados();
         await carregarEstadoCrm();
-        marcasPosVenda = listaMarcas.length ? listaMarcas : await consultarSeguro("marcas", sb.from("marcas").select("*").order("created_at", { ascending: false }));
+        marcasPosVenda = listaMarcas.length ? listaMarcas : await consultarTodas("marcas", () => sb.from("marcas").select("*").order("created_at", { ascending: false }).order("id", { ascending: true }));
         await carregarPosVenda();
         campanhasPosVenda = await consultarSeguro("campanhas", sb.from("campanhas").select("*"));
         const hoje = hojeISO();
@@ -8399,10 +8412,21 @@
       });
       let salvouTudo = true;
       for (let i = 0; i < linhasEstado.length; i += 200) {
-        const ok = await salvarSeguro("configuracoes", sb.from("configuracoes").upsert(linhasEstado.slice(i, i + 200)).select());
+        const ok = await salvarSeguro("configuracoes", sb.from("configuracoes").upsert(linhasEstado.slice(i, i + 200), { onConflict: "chave" }).select("chave"));
         if (!ok) salvouTudo = false;
       }
-      if (salvouTudo) ideiasSalvas = comIdeia;
+      // Confere no banco: lê de volta o que foi gravado e conta quantas ideias estão lá de verdade.
+      let conferidas = 0;
+      for (let i = 0; i < linhasEstado.length; i += 200) {
+        const chaves = linhasEstado.slice(i, i + 200).map(l => l.chave);
+        const voltou = await consultarSeguro("configuracoes", sb.from("configuracoes").select("chave,valor").in("chave", chaves));
+        voltou.forEach(l => { try { if (String(JSON.parse(l.valor).ideia || "").trim()) conferidas++; } catch (e) { /* linha quebrada */ } });
+      }
+      if (conferidas < comIdeia) {
+        salvouTudo = false;
+        alert("Atenção: das " + comIdeia + " ideias de vídeo da planilha, só " + conferidas + " ficaram gravadas no banco. Tenta importar de novo; se repetir, me chama.");
+      }
+      if (salvouTudo) ideiasSalvas = conferidas;
       // Agenda o EM-1 pra hoje, pra aparecer direto na Prospecção.
       for (let i = 0; i < proEmail.length; i += 200) {
         const lote = proEmail.slice(i, i + 200);
