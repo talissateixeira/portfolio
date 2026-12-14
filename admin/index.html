@@ -890,6 +890,7 @@
   .prosp-contagem { font-size: 0.8rem; color: var(--acento-escuro); font-weight: 600; margin: -6px 0 14px; }
   .prosp-check-linha { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--texto); margin-bottom: 4px; cursor: pointer; }
   .prosp-check-linha input { accent-color: var(--acento); width: 16px; height: 16px; }
+  .prosp-check-linha input#prosp-limite { width: 72px; height: auto; margin: 0 4px; padding: 5px 8px; border: 1px solid var(--borda); border-radius: 8px; background: var(--branco); color: var(--preto); font: inherit; font-size: 0.85rem; line-height: 1.3; text-align: center; vertical-align: middle; }
   .prosp-subtitulo { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--texto-suave); margin: 20px 0 8px; }
   .prosp-modo-toggle, .prosp-metodo-toggle { display: inline-flex; gap: 4px; background: var(--creme); border: 1px solid var(--borda); border-radius: 999px; padding: 3px; margin-bottom: 8px; }
   .prosp-modo-btn, .prosp-metodo-btn { border: none; background: none; cursor: pointer; font-family: var(--fonte); font-size: 0.8rem; font-weight: 600; color: var(--texto-suave); padding: 6px 14px; border-radius: 999px; }
@@ -2574,7 +2575,7 @@
             <p class="prosp-sel-vazio" id="prosp-sel-vazio" hidden>Nenhuma marca selecionada ainda. <button type="button" class="link-acao" id="prosp-ir-selecionar">Selecionar na aba Leads</button></p>
             <label class="prosp-check-linha"><input type="checkbox" id="prosp-pular-recebidos" checked> Pular quem já recebeu este mesmo assunto</label>
             <label class="prosp-check-linha"><input type="checkbox" id="prosp-follow-up"> É follow-up: incluir quem teve contato nos últimos 30 dias</label>
-            <label class="prosp-check-linha"><input type="checkbox" id="prosp-limitar" checked> Mandar no máximo <input type="number" id="prosp-limite" min="1" value="100" style="width:4.5em;margin:0 4px;padding:2px 6px;border-radius:8px;border:1px solid #ddd;font:inherit"> por dia (o que já saiu hoje conta; o resto fica pro dia seguinte)</label>
+            <label class="prosp-check-linha"><input type="checkbox" id="prosp-limitar" checked> <span>Mandar no máximo <input type="number" id="prosp-limite" min="1" value="100"> por dia (o que já saiu hoje conta; o resto fica pro dia seguinte)</span></label>
           </div>
 
           <div class="prosp-bloco">
