@@ -5,7 +5,7 @@ insert into videos (titulo, marca, nicho, link, capa_url, preview_url, ordem, vi
 select n.titulo, n.marca, n.nicho, n.link, n.capa_url, n.preview_url,
        (select coalesce(max(ordem), 0) from videos) + n.pos, true
 from (values
-  (1, 'D''Bianco', 'D''Bianco', 'Hair Care', 'https://youtu.be/1I9fqTjXjek', 'capas-portfolio/dbianco.jpg', null),
+  (1, 'D''Bianco', 'D''Bianco', 'Hair Care', 'https://youtu.be/1I9fqTjXjek', 'capas-portfolio/dbianco.jpg', 'videos-portfolio/dbianco.mp4'),
   (2, 'Rejuv Kit', 'Rejuv', 'Skincare', 'https://youtu.be/e85ahe6MhlI', 'capas-portfolio/rejuv-kit.jpg', 'videos-portfolio/rejuv-kit.mp4'),
   (3, 'Rejuv Dense', 'Rejuv', 'Skincare', 'https://youtu.be/hYb2mpMyn0U', 'capas-portfolio/rejuv-dense.jpg', 'videos-portfolio/rejuv-dense.mp4'),
   (4, 'Mente nas Vendas', 'Mente nas Vendas', 'Educação e Negócios', 'https://youtu.be/K8sfRg0vsy8', 'capas-portfolio/mente-nas-vendas.jpg', 'videos-portfolio/mente-nas-vendas.mp4'),
