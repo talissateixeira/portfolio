@@ -2121,6 +2121,14 @@
   .prosp-faltam { font-size: 0.84rem; background: var(--fundo-laranja); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; line-height: 1.5; }
   .prosp-faltam[hidden], #modal-prosp-ideias [hidden] { display: none !important; }
   .prosp-faltam .link-acao { font-weight: 600; }
+  .prosp-refnicho { background: var(--fundo-suave, rgba(92,117,100,0.07)); border-radius: var(--raio); padding: 12px 14px; margin-bottom: 14px; }
+  .prosp-refnicho-cab { margin-bottom: 10px; }
+  .prosp-refnicho-cab strong { display: block; font-size: 0.92rem; }
+  .prosp-refnicho-cab span { font-size: 0.78rem; color: var(--texto-suave); }
+  .prosp-refnicho-linha { display: grid; grid-template-columns: minmax(130px, 34%) 1fr; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .prosp-refnicho-linha label { font-size: 0.84rem; font-weight: 600; }
+  .prosp-refnicho-linha label span { display: block; font-weight: 400; font-size: 0.74rem; color: var(--texto-suave); }
+  @media (max-width: 600px) { .prosp-refnicho-linha { grid-template-columns: 1fr; gap: 4px; } }
   .prosp-ideia-item { border: 1px solid var(--borda); border-radius: var(--raio); padding: 12px 14px; margin-bottom: 10px; }
   .prosp-ideia-item.ok { border-color: var(--sucesso); }
   .prosp-ideia-topo { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 8px; }
@@ -6472,7 +6480,7 @@
     const v = {
       contato: contatoDoLead(lead, porEmail), marca: (porEmail ? marcaParaEmail(lead) : lead.marca) || "[MARCA]", nicho: lead.nicho || "[NICHO]",
       produto: st.produto || (st.perguntas && st.perguntas.produto) || "[PRODUTO]",
-      ideia: st.ideia || "[IDEIA DE VÍDEO]", referencia: st.referencia || "[LINK DA REFERÊNCIA]",
+      ideia: st.ideia || "[IDEIA DE VÍDEO]", referencia: st.referencia || refDoNichoProsp(lead) || "[LINK DA REFERÊNCIA]",
       campanha: (st.pos && st.pos.campanha) || "[CAMPANHA]",
       vence: st.pos && st.pos.vence ? formatarData(st.pos.vence) : "[DATA]",
       renovacao: st.pos && st.pos.renovacao ? formatarMoeda(st.pos.renovacao) : "[VALOR]"
@@ -10650,10 +10658,50 @@
   const CAMPOS_MARCA_PROSP = ["produto", "ideia", "referencia"];
   const ROTULOS_CAMPOS_PROSP = { produto: "Produto", ideia: "Ideia de vídeo", referencia: "Link da referência" };
   const VAZIO_CAMPOS_PROSP = { produto: "os produtos de vocês", ideia: "[IDEIA DE VÍDEO]", referencia: "[LINK DA REFERÊNCIA]" };
-  function valorCampoProsp(m, k) {
+  function valorProprioProsp(m, k) {
     if (!m || !m.id) return "";
     const st = estadoDoLead(m);
     return String(k === "produto" ? (st.produto || (st.perguntas || {}).produto || "") : (st[k] || "")).trim();
+  }
+  function valorCampoProsp(m, k) {
+    const proprio = valorProprioProsp(m, k);
+    return k === "referencia" ? (proprio || refDoNichoProsp(m)) : proprio;
+  }
+  // ---- Referência por nicho + link padrão ----
+  // Um link por nicho vale pra todas as marcas daquele nicho sem link próprio; o padrão cobre quem sobrar.
+  // Salvo em configuracoes (chave prosp_ref_nicho) pra valer no Mac e no iPhone.
+  const SEM_NICHO_PROSP = "Sem nicho";
+  let refNichoProsp = { padrao: "", nichos: {} }, timerRefNichoProsp = null;
+  function nichoDoLeadProsp(m) { return ((m && m.nicho) || "").trim() || SEM_NICHO_PROSP; }
+  function refDoNichoProsp(m) {
+    if (!m) return "";
+    return String(refNichoProsp.nichos[nichoDoLeadProsp(m)] || refNichoProsp.padrao || "").trim();
+  }
+  async function carregarRefNichoProsp() {
+    const { data, error } = await sb.from("configuracoes").select("valor").eq("chave", "prosp_ref_nicho").maybeSingle();
+    if (error || !data || timerRefNichoProsp) return;
+    try {
+      const v = JSON.parse(data.valor) || {};
+      refNichoProsp = { padrao: String(v.padrao || ""), nichos: (v.nichos && typeof v.nichos === "object") ? v.nichos : {} };
+    } catch (e) { return; }
+    updatePreview();
+  }
+  function salvarRefNichoProsp() {
+    timerRefNichoProsp = null;
+    return sb.from("configuracoes").upsert({ chave: "prosp_ref_nicho", valor: JSON.stringify(refNichoProsp), updated_at: new Date().toISOString() }).then(() => {});
+  }
+  function blocoRefNichoProsp() {
+    const lista = destinatariosProsp().filter(m => m.id);
+    const cont = {};
+    lista.forEach(m => { const n = nichoDoLeadProsp(m); cont[n] = (cont[n] || 0) + 1; });
+    const nichos = Object.keys(cont).sort((a, b) => (a === SEM_NICHO_PROSP) - (b === SEM_NICHO_PROSP) || cont[b] - cont[a] || a.localeCompare(b, "pt-BR"));
+    const linha = (rot, chave, valor, sub) => '<div class="prosp-refnicho-linha"><label>' + escH(rot) + (sub ? " <span>" + escH(sub) + "</span>" : "") + "</label>" +
+      '<input type="text" class="campo-busca" data-ref-nicho="' + escH(chave) + '" value="' + escH(valor || "") + '" placeholder="https://..."></div>';
+    return '<div class="prosp-refnicho">' +
+      '<div class="prosp-refnicho-cab"><strong>Referência por nicho</strong><span>Um link por nicho vale pra todas as marcas dele. Se a marca tiver link próprio (lá embaixo), vale o dela.</span></div>' +
+      nichos.map(n => linha(n, n, refNichoProsp.nichos[n], cont[n] + " marca" + (cont[n] > 1 ? "s" : ""))).join("") +
+      linha("Link padrão", "__padrao__", refNichoProsp.padrao, "pra quem o nicho estiver sem link") +
+    "</div>";
   }
   // Quais desses campos o e-mail escrito usa (assunto + corpo).
   function camposDaMarcaNoTextoProsp() {
@@ -10884,21 +10932,32 @@
     if (filtroIdeiasProsp === "faltam") lista = lista.filter(m => faltaCampoProsp(m).length);
     document.getElementById("prosp-ideias-titulo").textContent = "Ideias de cada marca · " + (faltamN ? faltamN + " faltando" : "tudo preenchido ✓");
     const cont = document.getElementById("prosp-ideias-conteudo");
-    if (!lista.length) { cont.innerHTML = '<p class="texto-vazio">' + (filtroIdeiasProsp === "faltam" ? "Nenhuma marca faltando. Pode disparar 🎉" : "Nenhuma marca nessa lista.") + "</p>"; return; }
-    cont.innerHTML = lista.slice(0, 200).map(m => {
+    const topo = campos.indexOf("referencia") > -1 ? blocoRefNichoProsp() : "";
+    if (!lista.length) { cont.innerHTML = topo + '<p class="texto-vazio">' + (filtroIdeiasProsp === "faltam" ? "Nenhuma marca faltando. Pode disparar 🎉" : "Nenhuma marca nessa lista.") + "</p>"; return; }
+    cont.innerHTML = topo + lista.slice(0, 200).map(m => {
       const sub = [m.instagram ? "@" + (handleInstagramLead(m.instagram) || m.instagram.trim().replace(/^@/, "")) : "", m.nicho || ""].filter(Boolean).join(" · ");
       return '<div class="prosp-ideia-item' + (faltaCampoProsp(m).length ? "" : " ok") + '" data-ideia-lead="' + m.id + '">' +
         '<div class="prosp-ideia-topo"><strong>' + escH(m.marca || m.email) + "</strong><span>" + escH(sub) + "</span></div>" +
         campos.map(k => '<div class="campo-form"><label>' + ROTULOS_CAMPOS_PROSP[k] + (k === "produto" ? ' <span style="font-weight:400;color:var(--texto-suave)">(vazio = “os produtos de vocês”)</span>' : "") + "</label>" +
           (k === "ideia"
             ? '<textarea rows="2" data-ideia-campo="ideia" placeholder="Ex: um vídeo mostrando a rotina de manhã com o sérum, antes e depois em 15s">' + escH(valorCampoProsp(m, k)) + "</textarea>"
-            : '<input type="text" class="campo-busca" data-ideia-campo="' + k + '" value="' + escH(valorCampoProsp(m, k)) + '" placeholder="' + (k === "produto" ? "Ex: o sérum de vitamina C" : "https://...") + '">') +
+            : '<input type="text" class="campo-busca" data-ideia-campo="' + k + '" value="' + escH(valorProprioProsp(m, k)) + '" placeholder="' + escH(k === "produto" ? "Ex: o sérum de vitamina C" : (refDoNichoProsp(m) ? "vazio = " + refDoNichoProsp(m) : "https://...")) + '">') +
           "</div>").join("") +
         "</div>";
     }).join("") + (lista.length > 200 ? '<p class="texto-vazio">Mostrando as primeiras 200.</p>' : "");
   }
   const timersIdeiasProsp = {};
   document.getElementById("prosp-ideias-conteudo").addEventListener("input", (evento) => {
+    const chaveNicho = evento.target.dataset.refNicho;
+    if (chaveNicho !== undefined) {
+      const v = evento.target.value.trim();
+      if (chaveNicho === "__padrao__") refNichoProsp.padrao = v;
+      else if (v) refNichoProsp.nichos[chaveNicho] = v;
+      else delete refNichoProsp.nichos[chaveNicho];
+      clearTimeout(timerRefNichoProsp); timerRefNichoProsp = setTimeout(salvarRefNichoProsp, 600);
+      atualizarContagemIdeiasProsp();
+      return;
+    }
     const campo = evento.target.dataset.ideiaCampo; if (!campo) return;
     const caixa = evento.target.closest("[data-ideia-lead]");
     const lead = listaMarcas.find(m => m.id === caixa.dataset.ideiaLead); if (!lead) return;
@@ -10906,11 +10965,25 @@
     st[campo] = evento.target.value.trim();
     estadoCrm[lead.id] = st;
     caixa.classList.toggle("ok", !faltaCampoProsp(lead).length);
+    atualizarContagemIdeiasProsp();
     clearTimeout(timersIdeiasProsp[lead.id]);
     timersIdeiasProsp[lead.id] = setTimeout(() => salvarEstadoCrm(lead.id, estadoCrm[lead.id]), 600);
   });
   document.querySelectorAll("[data-prosp-ideias-filtro]").forEach(b => b.addEventListener("click", () => abrirIdeiasProsp(b.dataset.prospIdeiasFiltro)));
+  // Atualiza título e bordas verdes sem redesenhar (pra não perder o cursor no meio da digitação).
+  function atualizarContagemIdeiasProsp() {
+    const faltamN = destinatariosProsp().filter(m => m.id && faltaCampoProsp(m).length).length;
+    document.getElementById("prosp-ideias-titulo").textContent = "Ideias de cada marca · " + (faltamN ? faltamN + " faltando" : "tudo preenchido ✓");
+    document.querySelectorAll("#prosp-ideias-conteudo [data-ideia-lead]").forEach(caixa => {
+      const lead = listaMarcas.find(m => m.id === caixa.dataset.ideiaLead);
+      if (!lead) return;
+      caixa.classList.toggle("ok", !faltaCampoProsp(lead).length);
+      const inp = caixa.querySelector('[data-ideia-campo="referencia"]');
+      if (inp) { const r = refDoNichoProsp(lead); inp.placeholder = r ? "vazio = " + r : "https://..."; }
+    });
+  }
   async function fecharIdeiasProsp() {
+    if (timerRefNichoProsp) { clearTimeout(timerRefNichoProsp); await salvarRefNichoProsp(); }
     // Salva o que ainda estava esperando o timer.
     const pendentes = Object.keys(timersIdeiasProsp);
     pendentes.forEach(id => clearTimeout(timersIdeiasProsp[id]));
@@ -10991,6 +11064,7 @@
 
     popularDestinos();
     await carregarAssinaturaProsp();
+    await carregarRefNichoProsp();
     await popularModelosProsp();
     const destinoSel = document.getElementById("prosp-destino");
     if (destinoSel.value.indexOf("fu:email:") === 0 && !document.getElementById("prosp-modelo").value && !document.getElementById("prosp-corpo-texto").value.trim()) {
